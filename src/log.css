@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Nunito", sans-serif;
+    
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    
+  }
+
+  .container {
+    width: 90%;
+    max-width: 750px;
+    height: 154vw;
+    max-height: 580px;
+    background-color: #ffffffde;
+    border: 0.2rem solid #000000;
+    border-radius: 1rem;
+    color: #000000;
+    padding: 2rem;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, .2);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 5rem; 
+    
+  }
+
+.input-box{
+width: 100%;
+position: relative;
+margin:2rem 0;
+}
+  
+.men{
+    width: 20vw;         
+    max-width: 600px;
+    height: 18vw;
+    max-height: 150px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+   
+
+    
+}

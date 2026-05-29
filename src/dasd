@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+*{
+    margin:0;
+    padding: 0;
+    box-sizing:border-box;
+    font-family: "Nunito", sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    min-height: 100vh;
+    background:url(./img/Background.png);
+    background-size: cover;
+    background-position: center;
+}
+.logo{
+    width: 200px;
+    height: 150px;
+    display: flex;  
+    position: absolute; 
+    top:1%;   
+    left:1%;
+    transition: 1s;   
+    
+    
+}
+.logo:hover{
+    transform: scale(1.1);
+    transition: 1s;
+}
+
+.container{
+    width: 750px;
+    height: 580px;
+    background-color: #ffffffde;
+    border: 2px solid #2706fb;
+    border-radius: 15px;
+    color:#2706fb;
+    padding:30px 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    backdrop-filter: blur(20px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+}
+
+.container h1{
+    font-size:40px;
+    text-align: center;
+    color: #160066;
+    margin-top:15%;
+
+}
+
+   
+
+.container h5{
+    text-align: center;
+    color: #000000b0;
+}
+
+
+.container > i{
+    font-size: 35px;
+    position: absolute;
+    top: 20px;       
+    left: 50%;       
+    transform: translateX(-50%);
+    background-color:  rgb(79, 22, 250);
+    color: #e3e3e3;
+    border-radius: 100%;
+    padding:15px;
+    transition: 1s;
+
+    
+}
+.container > i:hover{
+    transform: scale(1.1);
+    transition: 1s;
+    translate: -50%;
+    color:black;
+}
+
+.input-box{
+    
+    right:13%;
+    position: relative;
+    width: 140%;
+    height: 11%;
+    margin: 40px 0;
+   
+    
+
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border:2px solid  rgba(55, 15, 255, 0.328);
+    border-radius: 10px;
+    outline: none;
+    font-size: 20px;
+    padding: 20px 45px 20px 20px;
+    color:#000000;
+    padding-left: 45px; 
+  
+
+}
+
+.input-box input:hover{
+    box-shadow: 0 0 8px #530fff;
+}
+.input-box input:focus{
+    border-color: #530fff;
+    box-shadow: 
+        0 0 5px #530fff,
+        0 0 15px #530fff,
+        0 0 25px #530fff;
+}
+.labels{
+    position: relative;
+    left: 1%;
+    color:#000000;
+
+
+}
+
+.input-box input::placeholder{
+    color: #919191;
+}
+
+.input-box i{
+    position: absolute;
+    right: 92%;
+    font-size:34px;
+    top:87%;
+    transform: translateY(-50%);
+    background-color: #5b24e857;
+    border-radius: 5px;
+    pointer-events: none; 
+
+}
+
+
+.remember-forgot{
+  display: flex;
+    justify-content: space-between;
+    margin: -10px 0 15px;
+    width: 130%;         
+    position: relative;
+    left: 55%;
+    transform: translateX(-50%); 
+    color:#303030;
+ 
+}
+
+.remember-forgot label input{
+    accent-color:#a2a2a2;
+    margin-right: 5px;
+   
+   
+  
+
+}
+
+.remember-forgot a{
+    text-decoration: none;
+    color:#2706fb;
+}
+.remember-forgot a:hover{
+    text-decoration: underline;
+}
+
+.login{
+    
+    background: #f18633;
+    width: 100%;
+    height: 50px;
+    border:none;
+    border-radius: 40px;
+    cursor:pointer;
+    color:#ffffff;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    margin-top:20px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:10px;
+    transition: 1s;
+    
+}
+
+.login i{
+    
+    font-size: 26px;
+  
+    
+
+}
+
+.login:hover{
+    transform: scale(1.1);
+    background-color: #f18633;
+    border: 2px solid  rgba(255, 255, 255, 0.2);
+    color:#000000;
+    transition: 1s;
+   
+}
+
+.wrapper{
+
+
+background: linear-gradient(45deg, #3300ff,#fc713e,#ba35fd,#3301f8);
+background-size: 600%,100%;
+animation: gradient 10s linear infinite;
+animation-direction: alternate;
+}
+
+@keyframes gradient{
+    0% {background-position: 0%}
+      100% {background-position: 100%}
+}
+
+
+

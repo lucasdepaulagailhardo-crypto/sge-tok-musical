@@ -17,7 +17,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: url(./img/Background.png) center/cover no-repeat;
+  background: url(../assets/images/background/Background.png) center/cover no-repeat;
   padding: 2rem;
   
 }

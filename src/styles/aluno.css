@@ -23,28 +23,13 @@ body {
 }
 
 
-.logo {
-  width: 12vw;         
-  max-width: 200px;     
-  height: 18vw;
-  max-height: 150px;
-  position: absolute;
-  display: flex;
-  top: 1%;
-  left: 1%;
-  transition: 1s;
-}
-.logo:hover {
-  transform: scale(1.1);
-  transition: 1s;
-}
-
 
 .container {
+  margin-top: 8vh;
   width: 90%;
-  max-width: 750px;
-  height: 160vw;
-  max-height: 780px;
+  max-width: 1000px;
+  height: auto;        /* era: 160vw */
+  max-height: none;  
   background-color: #ffffffde;
   border: 0.2rem solid #2706fb;
   border-radius: 1rem;
@@ -60,12 +45,25 @@ body {
   
 }
 
+.form-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 2rem;
+  width: 100%;
+}
+
+.form-grid .input-box {
+  width: 100%;
+  margin: 0;
+}
+
 
 .container h1 {
   font-size: clamp(1.5rem, 5vw, 2.5rem); 
   text-align: center;
   color: #160066;
-  margin-top: 10%;
+  margin-top: 1%;
   
   
 }
@@ -96,18 +94,18 @@ body {
 
 .input-box {
   width: 100%;
-  margin: 2rem 0;
+  margin: 1rem 0;
   position: relative;
 }
 .input-box input {
   width: 100%;
-  padding: 1rem 3rem 1rem 1rem;
+    padding: 1rem 1rem 1rem 2.8rem; 
   font-size: 1rem;
   border: 0.15rem solid rgba(55, 15, 255, 0.328);
   border-radius: 0.5rem;
   background: transparent;
   color: #000;
-  padding-left: 45px; 
+ 
 }
 .input-box input:hover{
     box-shadow: 0 0 8px #530fff;
@@ -131,32 +129,15 @@ body {
 }
 
 
-.remember-forgot {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin: 2rem 0;
-  color:#303030;
-}
-.remember-forgot a {
-  color: #2706fb;
-  text-decoration: none;
-}
-.remember-forgot a:hover {
-  text-decoration: underline;
-}
 
-.remember-forgot label input{
-    accent-color:#a2a2a2;
-    margin-right: 5px;
-}
 .labels{
  
     color:#000000;
 
 }
-.login {
-  width: 100%;
+.register {
+  margin-top: 5%;
+  width: 55%;
   height: 3rem;
   border: none;
   border-radius: 2rem;
@@ -169,15 +150,17 @@ body {
   justify-content: center;
   gap: 0.5rem;
   transition:1s;
+  margin-left: auto;
+  margin-right: auto;
 }
-.login:hover {
+.register:hover {
   transform: scale(1.05);
   color: #000;
   transition: 1s;
 }
 
 .back{
-  margin-top:5%;
+  margin-top:2%;
   width: 44%;
   margin-left: auto;
   margin-right: auto;
@@ -234,6 +217,18 @@ body {
     padding: 0.8rem 2rem 0.8rem 1rem;
     padding-left: 45px;
    
+  }
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 por linha em telas médias */
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr; /* 1 por linha no celular */
   }
 }
 

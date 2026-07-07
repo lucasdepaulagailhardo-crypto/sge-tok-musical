@@ -3,15 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Usuário</title><link
+    <title>Cadastro de Aluno</title><link
 href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
 <link rel="stylesheet" href="../styles/aluno.css">
+<link rel="stylesheet" href="../styles/Tok.css">
 
 
 
 </head>
 <body>
+
+      <nav>
+            <a class="logo" href="/">Tok Musical</a>
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+                <div class="line4"></div>
+            </div>
+
+
+            <ul class="nav-list">
+                <li>
+                    <a href="TokMusication.html">Início</a>
+                </li>
+                <li>
+                    <a href="Cadastro_aluno.html">Cadastrar Aluno</a>
+                </li>
+                <li>
+                    <a href="sobre.html">Cadastrar Professor</a>
+                </li>
+                <li>
+                    <a href="Tabelas.html">Relatórios</a>
+                </li>
+                  <li>
+                    <a href="Login.html" onclick="return confirmarSaida();">Sair</a>
+                </li>
+            </ul>
+         </nav>
+   
+   
+    
      
    
   
@@ -22,7 +55,7 @@ rel='stylesheet'>
             <h5>Preencha os dados do alunos</h5>
             
             
-           
+           <div class="form-grid">
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do aluno </b></label>
                 <input placeholder="Digite o nome completo do aluno" type="text" id="nome" required>
@@ -77,10 +110,10 @@ rel='stylesheet'>
                 <input placeholder="(11) 99999-9999" type="tel" id="telr">
                     <i class='bx bx-phone'></i>
             </div>
-
+            </div>
         
           
-            <button type="submit" class="login wrapper">Registrar Aluno
+            <button type="submit" class="register wrapper">Registrar Aluno
                 <i class='bx bx-save'></i>
             </button>
              <button type="button" class="back ">Voltar
@@ -91,4 +124,6 @@ rel='stylesheet'>
     </main>
     
 </body>
+ <script src="/src/js/mobile-navbar.js"></script>
+ <script src="/src/js/logout.js"></script>
 </html>

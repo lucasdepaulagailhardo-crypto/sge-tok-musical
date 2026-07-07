@@ -25,30 +25,59 @@ rel='stylesheet'>
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do aluno </b></label>
-                <input placeholder="Digite o nome completo do aluno" type="text" id="nome">
-                <i class="bx bx-envelope"></i>
+                <input placeholder="Digite o nome completo do aluno" type="text" id="nome" required>
+                <i class='bx bx-edit-alt'></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel">
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" required>
                     <i class='bx bx-phone'></i>
             </div>
 
             <div class="input-box">
                     <label class="labels" for="date"><b>Data da Matrícula</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="date">
+                <input placeholder="dd/mm/aaaa" type="date" id="date" required>
                     <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">
-                <label class="labels" for="born"><b>Data de Aniversário</b></label>
+                <label class="labels" for="born"><b>Data de Nascimento</b></label>
                 <input placeholder="dd/mm/aaaa" type="date" id="born">
                 <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
-                <input placeholder="Digite o endereço do aluno" type="text" id="end">
+                <input placeholder="Digite o endereço do aluno" type="text" id="end" required>
                     <i class='bx bx-map'></i>
             </div>
+
+             <div class="input-box">
+                    <label class="labels" for="cpf"><b>CPF</b></label>
+                <input placeholder="Digite o CPF do aluno" type="text" id="cpf" inputmode="numeric"
+                maxlength="14"
+                 pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
+                   <i class='bx bx-id-card'></i>
+            </div>
+
+              <div class="input-box">
+                    <label class="labels" for="rg"><b>RG</b></label>
+                <input placeholder="Digite o RG do aluno" type="text" id="rg" inputmode="numeric"
+                maxlength="14" required>
+            
+                   <i class='bx bxs-id-card'></i>
+            </div>
+
+             <div class="input-box">
+                <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
+                <input placeholder="Digite o nome completo do responsável" type="text" id="nomer">
+                <i class='bx bx-user-circle'></i>
+            </div>
+
+            <div class="input-box">
+                    <label class="labels" for="telr"><b>Telefone Responsável</b></label>
+                <input placeholder="(11) 99999-9999" type="tel" id="telr">
+                    <i class='bx bx-phone'></i>
+            </div>
+
         
           
             <button type="submit" class="login wrapper">Registrar Aluno

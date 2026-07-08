@@ -43,8 +43,8 @@ body {
 .container {
   width: 90%;
   max-width: 750px;
-  height: 154vw;
-  max-height: 580px;
+  height: auto;
+  max-height: none;
   background-color: #ffffffde;
   border: 0.2rem solid #2706fb;
   border-radius: 1rem;

@@ -97,13 +97,7 @@ h1 {
     flex-wrap: wrap; 
 }
 
-.btn{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-}
+
 
 .btn a{
     width: 200px;

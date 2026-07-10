@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de alunos</title>
+   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+rel='stylesheet'> 
+ <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
+ <link rel="stylesheet" href="../styles/lista_aluno.css">
+
+<link rel="stylesheet" href="../styles/Tok.css">
+</head>
+<body>
+
+    
+      <nav>
+            <a class="logo" href="/">Tok Musical</a>
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+                <div class="line4"></div>
+            </div>
+             <ul class="nav-list">
+                <li>
+                    <a href="TokMusication.html">Início</a>
+                </li>
+                <li>
+                    <a href="Cadastro_aluno.html">Cadastrar Aluno</a>
+                </li>
+                <li>
+                    <a href="Cadastro_professor.html">Cadastrar Professor</a>
+                </li>
+               <li>
+                    <a href="Cadastro_curso.html">Cadastrar Curso</a>
+                </li>
+                
+                  <li>
+                    <a href="Login.html" onclick="return confirmarSaida();">Sair</a>
+                </li>
+
+                </ul> </nav>
+               <main>
+
+    <div class="container-students">
+
+        <div class="list">
+
+            <h2>  Alunos <i class='bx bx-group'></i></h2>
+
+            <table class="table-students">
+                <tbody>
+                    <tr><td>Victor Hugo</td></tr>
+                    <tr><td>Ana Oliveira</td></tr>
+                    <tr><td>Lucas Paula</td></tr>
+                    <tr><td>Beatriz Costa</td></tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="info">
+
+            <h2>Informações do aluno <i class='bx bx-id-card'></i></h2>
+
+            <div class="data">
+                <p><strong>Nome:</strong> Victor Hugo</p>
+                <p><strong>Curso:</strong> Guitarra</p>
+                <p><strong>CPF:</strong> 123.456.789-00</p>
+                <p><strong>Professor:</strong> Miguel Amendola</p>
+                <p><strong>Telefone:</strong> (17) 99999-9999</p>
+                <p><strong>E-mail:</strong> joao@email.com</p>
+                <p><strong>Mensalidade:</strong> R$ 200,00</p>
+                <p><strong>Status:</strong> Pago</p>
+                <p><strong>Matrícula:</strong> 22/01/2026</p>
+                <p><strong>Nascimento:</strong> 21/01/2026</p>
+                <p><strong>Endereço:</strong> Rua Exemplo, 123</p>
+            </div>
+
+        </div>
+
+    </div>
+    <div class= "btn">
+        <a href="Cadastro_aluno.html" class="add">Adicionar aluno</a>
+        <a href="Cadastro_aluno.html" class="edit">Editar aluno</a>
+        <a href="Cadastro_aluno.html" class="delete">Excluir aluno</a>
+        </div>
+</main>
+    
+
+
+
+</body>
+<script src="/src/js/mobile-navbar.js"></script>
+ <script src="/src/js/logout.js"></script>
+</html>

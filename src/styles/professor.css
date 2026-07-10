@@ -125,7 +125,7 @@ body {
 }
 .register {
   margin-top: 5%;
-  width: 55%;
+  width: 65%;
   height: 3rem;
   border: none;
   border-radius: 2rem;
@@ -148,8 +148,8 @@ body {
 }
 
 .back{
-  margin-top:2%;
-  width: 44%;
+ margin-top:2%;
+  width: 55%;
   margin-left: auto;
   margin-right: auto;
   height: 3rem;
@@ -164,6 +164,8 @@ body {
   justify-content: center;
   gap: 0.5rem;
   transition:1s; 
+   white-space: nowrap;
+   overflow: hidden;
 
 }
 .back:hover{

@@ -1,0 +1,186 @@
+.report-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top, rgba(45, 9, 152, 0.833), rgb(6, 8, 40) 70%);
+  padding: calc(8vh + 3rem) 3rem 4rem 3rem;
+}
+
+.report-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem auto;
+  color: #fff;
+}
+
+.report-header i {
+  font-size: 3rem;
+  color: rgb(190, 150, 255);
+  margin-bottom: 1rem;
+}
+
+.report-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 0.6rem;
+}
+
+.report-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+
+.report {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+
+.report-left {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.report-left:hover {
+  border-color: rgba(190, 150, 255, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.report-left h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.report-left h3 i {
+  color: rgb(190, 150, 255);
+  font-size: 1.1rem;
+}
+
+.report-side{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+  
+}
+
+
+
+
+
+.report-right {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: 0.25s;
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  min-height: 200px;
+  align-items: center;
+
+}
+
+.report-right h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  
+}
+
+.report-right h3 i {
+  color: rgb(190, 150, 255);
+  font-size: 1rem;
+}
+
+
+.input-box {
+  width: 100%;
+  position: relative;
+}
+
+.input-box input,
+.input-box select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.9rem 2.6rem 0.9rem 1rem;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  appearance: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input-box input:not([type="date"]) {
+  cursor: text;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  outline: none;
+  border-color: rgb(190, 150, 255);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.input-box select option {
+  background: rgb(20, 25, 100);
+  color: #fff;
+}
+
+.input-box > i {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: rgba(190, 150, 255, 0.7);
+  pointer-events: none;
+}
+
+
+
+
+@media (max-width: 900px) {
+  .report {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .report-page {
+    padding: calc(8vh + 2rem) 1.5rem 3rem 1.5rem;
+  }
+}

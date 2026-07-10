@@ -222,13 +222,13 @@ body {
 
 @media (max-width: 900px) {
   .form-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 por linha em telas médias */
+    grid-template-columns: repeat(2, 1fr); 
   }
 }
 
 @media (max-width: 600px) {
   .form-grid {
-    grid-template-columns: 1fr; /* 1 por linha no celular */
+    grid-template-columns: 1fr; 
   }
 }
 

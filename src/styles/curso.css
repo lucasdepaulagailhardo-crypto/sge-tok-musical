@@ -150,6 +150,7 @@ body {
   transform: scale(1.05);
   color: #000;
   transition: 1s;
+  cursor: pointer;
 }
 
 .back{

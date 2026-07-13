@@ -14,13 +14,28 @@ a:hover{
     font-size: 24px;
     text-transform: uppercase;
     letter-spacing: 4px;
+    border: 2px solid #ae6119c8;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-family: 'League Spartan', sans-serif;
+    
+    
+   
+    
+
+}
+.orange{
+    color:orange;
+    text-shadow: 0 0 5px #a0581c, 0 0 10px #ff8c00bc, 0 0 20px #ff8c00b8;
+
 }
 
 nav{
     display: flex;
     justify-content: space-around;
     align-items: center;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family:'League Spartan', sans-serif;
     background: radial-gradient(circle at top, rgba(36, 8, 147, 0.833), rgb(6, 14, 54) 70%);
     height: 8vh;
     position: fixed;
@@ -28,6 +43,11 @@ nav{
     left: 0;
     right: 0;
     z-index: 1000;
+    border: 2px solid #ae6119c8;
+    color: white;
+    box-shadow: 0 0 20px #ae6119a5;
+    
+    
 }
 
 .nav-list{
@@ -52,6 +72,19 @@ nav{
     margin: 8px;
 }
 
+.welcome{
+    color: #b15d1d;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome:hover{
+    color: #33b11d;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
 
 
 
@@ -67,13 +100,23 @@ nav{
 .dashboard-hero {
   max-width: 1200px;
   margin: 0 auto 2rem auto;
-  color: #fff;
+  color: #ffffff;
 }
 
 .dashboard-hero h1 {
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   margin-bottom: 0.3rem;
 }
+.painel::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 4px;
+    background: #ff8c00;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+}
+
 
 .dashboard-hero p {
   color: rgba(255, 255, 255, 0.6);
@@ -245,7 +288,7 @@ nav{
 }
 
 .panel h3 i {
-  color: rgb(190, 150, 255);
+  color: rgb(223, 143, 44);
   font-size: 1.2rem;
 }
 
@@ -316,13 +359,62 @@ nav{
 .payment-report:hover {
   transform: scale(1.05);
   transition: 0.3s;
-  box-shadow: 0 0.6rem 1.2rem rgb(15, 42, 179);
+  box-shadow: 0 0.6rem 1.2rem rgba(194, 123, 37, 0.35);
   opacity: 1;
   
 }
 
+@media (max-width:999px){
+    body{
+        overflow-x:hidden ;
+    }
+    .nav-list{
+        position:absolute;
+        top:8vh;
+        right: 0;
+        width: 50vw;
+        height: 90vh;
+        background: radial-gradient(circle at top, rgb(36, 8, 147), rgb(6, 14, 54) 70%);
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in;
+        border: 2px solid #ae6119c8;
+        color: white;
+        box-shadow: 0 0 20px #ae6119a5;
+         
+      
+    }
+    .nav-list li{
+        margin-left: 0;
+        opacity: 0;
+        text-align: center;
+    }
+ 
+    .mobile-menu{
+        display: block;
+    }
+}
 
-/* Responsivo */
+.nav-list.active{
+    transform: translateX(0);
+
+}
+
+@keyframes navLinkFade {
+    from{
+     opacity: 0;   
+     transform: translateX(50px);
+    }
+    to{
+      opacity: 1;  
+      transform: translateX(0);
+    }
+}
+
+
+
 @media (max-width: 1000px) {
   .summary-grid {
     grid-template-columns: repeat(2, 1fr);

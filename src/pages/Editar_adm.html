@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Professor</title><link
+href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+rel='stylesheet'> 
+ <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
+<link rel="stylesheet" href="../styles/professor.css">
+<link rel="stylesheet" href="../styles/Tok.css">
+
+
+
+</head>
+<body>
+    
+    
+       <nav>
+        <a class="logo" href="/src/pages/Dashboard_adm.html">T<span class="orange">o</span>k Musical</a>
+        <div class="mobile-menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+            <div class="line4"></div>
+        </div>
+
+        <ul class="nav-list">
+            <li><a href="Dashboard_adm.html">Início</a></li>
+            <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
+            <li><a href="Cadastro_professor.html">Cadastrar Professor</a></li>
+            <li><a href="Cadastro_curso.html">Cadastrar Curso</a></li>
+            <li><a href="Relatorio.html">Relatórios</a></li>
+            <li><a href="Pagamento.html"> Pagamento</a></li>
+            <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_adm.html" class="welcome">Olá, Admin-Miguel Amendola</a></li>
+        </ul>
+    </nav>
+   
+   
+    
+     
+   
+  
+    <main class="container">
+     <i class='bx bx-edit wrapper'></i>
+        <form>
+            <h1>Editar Administrador</h1>
+            <h5>Atualize seus dados</h5>
+            
+            
+           
+            <div class="input-box">
+                <label class="labels" for="nome"><b>Nome do administrador </b></label>
+                <input value="Miguel Amendola" type="text" id="nome" required>
+                <i class='bx bx-edit-alt'></i>
+            </div>
+                 <div class="input-box">
+                    <label class="labels" for="tel"><b>Telefone</b></label>
+                <input value="(11) 99999-9999" type="tel" id="tel" required>
+                    <i class='bx bx-phone'></i>
+                 </div>
+                  <div class="input-box">
+                <label class="labels" for="email"><b>Email </b></label>
+                <input value="miguel.amendola@example.com" type="email" id="email">
+                <i class="bx bx-envelope"></i>
+            </div>
+            <div class="input-box">
+                    <label class="labels" for="senha"><b>Senha</b></label>
+                <input value="senha123" type="password" id="senha">
+                    <i class="bx bx-lock-alt"></i>
+            </div>
+
+           
+        
+          
+            <button type="submit" class="register wrapper">Salvar
+                <i class='bx bx-save'></i>
+            </button>
+       
+         
+        </form>
+    </main>
+    
+</body>
+ <script src="/src/js/mobile-navbar.js"></script>
+ <script src="/src/js/logout.js"></script>
+</html>

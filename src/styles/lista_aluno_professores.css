@@ -19,6 +19,20 @@ h1 {
     font-size: clamp(1.8rem, 4vw, 2.8rem);
    
 }
+h1::after {
+    content: "";
+    display: block;
+    width: 150px;
+    height: 4px;
+    margin: 12px auto 0;
+    background: #ff8c00;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+}
+
+i{
+    color:rgb(223, 143, 44);
+}
 
 
 .table-students {
@@ -40,6 +54,7 @@ h1 {
 
 .table-students tbody tr:hover {
     background: rgba(190,150,255,.08);
+    color: rgba(231, 174, 61, 0.8);
     transform: scale(1.01);
     cursor: pointer;
 }

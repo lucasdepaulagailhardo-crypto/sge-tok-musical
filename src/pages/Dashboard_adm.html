@@ -10,7 +10,7 @@
 </head>
 <body>
     <nav>
-        <a class="logo" href="/">Tok Musical</a>
+        <a class="logo" href="/src/pages/Dashboard_adm.html">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -19,30 +19,33 @@
         </div>
 
         <ul class="nav-list">
-            <li><a href="TokMusication.html">Início</a></li>
+            <li><a href="Dashboard_adm.html">Início</a></li>
             <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.html">Cadastrar Professor</a></li>
             <li><a href="Cadastro_curso.html">Cadastrar Curso</a></li>
+            <li><a href="Relatorio.html">Relatórios</a></li>
+            <li><a href="Pagamento.html"> Pagamento</a></li>
             <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_adm.html" class="welcome">Olá, Admin-Miguel Amendola</a></li>
         </ul>
     </nav>
 
     <main class="dashboard-page">
 
-        <!-- Cabeçalho -->
+       
         <div class="dashboard-hero">
-            <h1>Bem-vindo, Admin</h1>
+            <h1 class="painel">Bem-vindo, Admin</h1>
             <p>Aqui está um resumo geral do Tok Musical</p>
         </div>
 
-        <!-- Cards de resumo (números) -->
+        
         <div class="summary-grid">
             <div class="summary-card">
                 <div class="summary-icon icon-blue">
                     <i class='bx bx-group'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">128</span>
+                    <span class="summary-number">58</span>
                     <span class="summary-label">Alunos Ativos</span>
                 </div>
             </div>
@@ -52,7 +55,7 @@
                     <i class='bx bx-chalkboard'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">14</span>
+                    <span class="summary-number">6</span>
                     <span class="summary-label">Professores</span>
                 </div>
             </div>
@@ -62,7 +65,7 @@
                     <i class='bx bx-check-circle'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">R$ 18.450</span>
+                    <span class="summary-number">R$ 2.000,00</span>
                     <span class="summary-label">Recebido no Mês</span>
                 </div>
             </div>
@@ -78,7 +81,7 @@
             </div>
         </div>
 
-        <!-- Cards de navegação rápida -->
+       
         <div class="dashboard-container">
 
             <div class="dashboard-card">
@@ -116,7 +119,7 @@
 
         </div>
 
-        <!-- Painéis inferiores -->
+        
         <div class="dashboard-bottom">
 
             <div class="panel">
@@ -124,17 +127,17 @@
                 <ul class="list">
                     <li>
                         <span class="list-name">João Pedro</span>
-                        <span class="list-value">R$ 250,00</span>
+                        <span class="list-value">R$ 200,00</span>
                         <span class="badge badge-ok">Pago</span>
                     </li>
                     <li>
                         <span class="list-name">Maria Clara</span>
-                        <span class="list-value">R$ 300,00</span>
+                        <span class="list-value">R$ 220,00</span>
                         <span class="badge badge-ok">Pago</span>
                     </li>
                     <li>
-                        <span class="list-name">Lucas Souza</span>
-                        <span class="list-value">R$ 250,00</span>
+                        <span class="list-name">Victor Hugo</span>
+                        <span class="list-value">R$ 200,00</span>
                         <span class="badge badge-pending">Pendente</span>
                     </li>
                 </ul>
@@ -152,7 +155,7 @@
                         <span class="list-value">18/07/2026</span>
                     </li>
                     <li>
-                        <span class="list-name">Carla Mendes</span>
+                        <span class="list-name">Eduardo Felipe</span>
                         <span class="list-value">20/07/2026</span>
                     </li>
                 </ul>

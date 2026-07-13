@@ -15,7 +15,7 @@
 
 .payment i {
   font-size: 3rem;
-  color: rgb(190, 150, 255);
+  color:  rgb(223, 143, 44);
   margin-bottom: 1rem;
 }
 
@@ -23,6 +23,9 @@
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   margin-bottom: 0.6rem;
 }
+
+
+
 
 .payment p {
   color: rgba(255, 255, 255, 0.6);
@@ -69,7 +72,7 @@
 }
 
 .form-left h3 i {
-  color: rgb(190, 150, 255);
+  color: rgb(223, 143, 44);
   font-size: 1.1rem;
 }
 
@@ -99,7 +102,7 @@
 }
 
 .form-right h3 i {
-  color: rgb(190, 150, 255);
+  color: rgb(223, 143, 44);
   font-size: 1rem;
 }
 

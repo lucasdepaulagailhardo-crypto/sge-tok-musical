@@ -14,6 +14,21 @@ a:hover{
     font-size: 24px;
     text-transform: uppercase;
     letter-spacing: 4px;
+    border: 2px solid #ae6119c8;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-family: 'League Spartan', sans-serif;
+    
+    
+   
+    
+
+}
+.orange{
+    color:orange;
+    text-shadow: 0 0 5px #a0581c, 0 0 10px #ff8c00bc, 0 0 20px #ff8c00b8;
+
 }
 
 nav{
@@ -28,7 +43,13 @@ nav{
     left: 0;
     right: 0;
     z-index: 1000;
+    border: 2px solid #ae6119c8;
+    color: white;
+    box-shadow: 0 0 20px #ae6119a5;
+    
+    
 }
+
 
 .nav-list{
  list-style: none;   

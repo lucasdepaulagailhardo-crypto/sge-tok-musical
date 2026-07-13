@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Curso</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+ <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
+<link rel="stylesheet" href="../styles/curso.css">
+<link rel="stylesheet" href="../styles/Tok.css">
+</head>
+<body>
+    
+    
+      <nav>
+            <a class="logo" href="/">Tok Musical</a>
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+                <div class="line4"></div>
+            </div>
+             <ul class="nav-list">
+                <li>
+                    <a href="TokMusication.html">Início</a>
+                </li>
+                <li>
+                    <a href="Cadastro_aluno.html">Cadastrar Aluno</a>
+                </li>
+                <li>
+                    <a href="Cadastro_professor.html">Cadastrar Professor</a>
+                </li>
+               <li>
+                    <a href="Cadastro_curso.html">Cadastrar Curso</a>
+                </li>
+                
+                  <li>
+                    <a href="Login.html" onclick="return confirmarSaida();">Sair</a>
+                </li>
+            </ul>
+         </nav>
+
+         <main class="container">
+     <i class='bx bx-edit wrapper'></i>
+        <form>
+            <h1>Editar Curso</h1>
+            <h5>Atualize o nome do instrumento</h5>
+            
+            
+           
+            <div class="input-box">
+                <label class="labels" for="nome"><b>Nome do instrumento </b></label>
+                <input placeholder="Digite o nome do instrumento musical" type="text" id="nome" required>
+              <i class='bx bxs-piano'></i>
+            </div>
+
+               <button type="submit" class="register wrapper">Salvar
+                <i class='bx bx-save'></i>
+            </button>
+             <a href="Lista_cursos.html" class="back">Lista de Cursos
+                <i class='bx bx-list-ul'></i>
+             
+            </a>
+   </form>
+         </main>
+         
+    
+</body>
+ <script src="/src/js/mobile-navbar.js"></script>
+ <script src="/src/js/logout.js"></script>
+</html>

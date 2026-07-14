@@ -6,9 +6,9 @@
     <title>Cadastro de Professor</title><link
 href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
-<link rel="stylesheet" href="../styles/professor.css">
-<link rel="stylesheet" href="../styles/Tok.css">
+ <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+<link rel="stylesheet" href="../../styles/professor.css">
+<link rel="stylesheet" href="../../styles/Tok.css">
 
 
 
@@ -16,8 +16,8 @@ rel='stylesheet'>
 <body>
     
     
-     <nav>
-        <a class="logo" href="/src/pages/Dashboard_adm.html">T<span class="orange">o</span>k Musical</a>
+       <nav>
+        <a class="logo" href="/src/pages/Adm/Dashboard_adm.html">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -45,45 +45,39 @@ rel='stylesheet'>
     <main class="container">
      <i class='bx bx-edit wrapper'></i>
         <form>
-            <h1>Editar Professor</h1>
-            <h5>Atualize os dados do professor</h5>
+            <h1>Editar Administrador</h1>
+            <h5>Atualize seus dados</h5>
             
             
            
             <div class="input-box">
-                <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome completo do professor" type="text" id="nome" required>
+                <label class="labels" for="nome"><b>Nome do administrador </b></label>
+                <input value="Miguel Amendola" type="text" id="nome" required>
                 <i class='bx bx-edit-alt'></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" required>
+                <input value="(11) 99999-9999" type="tel" id="tel" required>
                     <i class='bx bx-phone'></i>
                  </div>
                   <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email">
+                <input value="miguel.amendola@example.com" type="email" id="email">
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha">
+                <input value="senha123" type="password" id="senha">
                     <i class="bx bx-lock-alt"></i>
             </div>
 
-            <div class="checkbox">
-                <label class="labels"><b>Habilitar como administrador</b></label> 
-                <input type="checkbox" id="adm">
-            </div>
            
         
           
             <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
-             <a href="Lista_professores.html" class="back">Lista de Professores
-                <i class='bx bx-list-ul'></i>
-            </a>
+       
          
         </form>
     </main>

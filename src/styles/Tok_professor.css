@@ -130,11 +130,11 @@ nav{
   margin: 0 auto 2rem auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 2.5rem;
 }
 
 .summary-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(6, 15, 74, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
   padding: 1.5rem;
@@ -147,7 +147,7 @@ nav{
 
 .summary-card:hover {
   border-color: rgba(190, 150, 255, 0.4);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(3, 8, 77, 0.365);
   transform: translateY(-3px);
 }
 
@@ -163,11 +163,10 @@ nav{
 
 .summary-icon i {
   font-size: 1.5rem;
-  color: #fff;
+  color: #000000;
 }
 
 .icon-blue   { background: linear-gradient(135deg, #4facfe, #00c6fb); }
-.icon-purple { background: linear-gradient(135deg, rgb(190, 150, 255), rgb(120, 60, 250)); }
 .icon-green  { background: linear-gradient(135deg, #4ade80, #22c55e); }
 .icon-red    { background: linear-gradient(135deg, #f87171, #ef4444); }
 
@@ -177,7 +176,7 @@ nav{
 }
 
 .summary-number {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #fff;
 }
@@ -192,12 +191,12 @@ nav{
   max-width: 1200px;
   margin: 0 auto 2rem auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   gap: 1.5rem;
 }
 
 .dashboard-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(6, 15, 74, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
   padding: 2rem;
@@ -211,7 +210,7 @@ nav{
 
 .dashboard-card:hover {
   border-color: rgba(190, 150, 255, 0.4);
-  background: rgba(255, 255, 255, 0.07);
+  background:rgba(3, 8, 77, 0.365);
   transform: translateY(-4px);
 }
 
@@ -227,7 +226,7 @@ nav{
 
 .card-icon i {
   font-size: 1.8rem;
-  color: #fff;
+  color: #000000;
 }
 
 .dashboard-card h2 {
@@ -247,7 +246,7 @@ nav{
   align-items: center;
   gap: 0.4rem;
   background: linear-gradient(135deg, rgb(194, 123, 37), rgb(237, 106, 35));
-  color: #fff;
+  color: #000000;
   text-decoration: none;
   padding: 0.7rem 1.4rem;
   border-radius: 0.6rem;
@@ -272,7 +271,7 @@ nav{
 }
 
 .panel {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(6, 15, 74, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
   padding: 4.6rem;
@@ -340,28 +339,30 @@ nav{
 }
 
 .payment-report {
-  max-width: 1200px;
+   max-width: 500px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1.5rem;
+  align-items: center;
   background: linear-gradient(135deg, rgb(194, 123, 37), rgb(237, 106, 35));
-  color: #fff;
   text-decoration: none;
-  padding: 0.4rem 1.2rem;
+  padding: 0.7rem 1.4rem;
   border-radius: 0.6rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  white-space: nowrap;
+  color:#000000;
   
 }
+
 
 .payment-report:hover {
   transform: scale(1.05);
   transition: 0.3s;
   box-shadow: 0 0.6rem 1.2rem rgba(194, 123, 37, 0.35);
   opacity: 1;
+
   
 }
 

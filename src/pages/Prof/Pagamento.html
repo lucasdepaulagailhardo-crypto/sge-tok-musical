@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Pagamento</title>
+    <link rel="stylesheet" href="../../styles/Tok.css">
+    <link rel="stylesheet" href="../../styles/pagamento.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+</head>
+<body>
+     <nav>
+        <a class="logo" href="/src/pages/Prof/Dashboard_professor.html">T<span class="orange">o</span>k Musical</a>
+        <div class="mobile-menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+            <div class="line4"></div>
+        </div>
+
+        <ul class="nav-list">
+            <li><a href="Dashboard_professor.html">Início</a></li>
+            <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
+            <li><a href="Relatorio_professor.html">Relatórios</a></li>
+            <li><a href="Pagamento.html"> Pagamento</a></li>
+            <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_professor.html" class="welcome">Olá, Professor-Miguel Amendola</a></li>
+        </ul>
+    </nav>
+
+    <main class="payment-page">
+
+        <div class="payment">
+            <i class='bx bxs-receipt'></i>
+            <h1>Registro de Pagamento</h1>
+            <p>Preencha os dados abaixo para confirmar o pagamento do aluno</p>
+        </div>
+
+        <form class="payment-form">
+
+            <div class="form-left">
+                <h3><i class='bx bx-user'></i> Aluno</h3>
+                <div class="input-box">
+                    <select name="aluno" id="aluno" required>
+                        <option value="">Selecione o aluno</option>
+                        <option value="aluno1">Aluno 1</option>
+                        <option value="aluno2">Aluno 2</option>
+                        <option value="aluno3">Aluno 3</option>
+                    </select>
+                    <i class='bx bx-chevron-down'></i>
+                </div>
+            </div>
+
+            <div class="form-right">
+                <h3><i class='bx bx-money'></i> Valor</h3>
+                <div class="input-box">
+                    <input placeholder="R$ 0,00" type="text" id="valor" inputmode="decimal" required>
+                    <i class='bx bx-money'></i>
+                </div>
+            
+
+           
+                <h3><i class='bx bx-calendar'></i> Referência</h3>
+                <div class="input-box">
+                    <input type="date" id="referencia" required>
+                    <i class='bx bx-calendar'></i>
+                </div>
+           
+
+            
+                <h3><i class='bx bx-calendar-check'></i> Data do Pagamento</h3>
+                <div class="input-box">
+                    <input type="date" id="dataPagamento" required>
+                    <i class='bx bx-calendar-check'></i>
+                </div>
+            
+
+           
+                <h3><i class='bx bx-calendar-exclamation'></i> Vencimento</h3>
+                <div class="input-box">
+                    <input type="date" id="vencimento" required>
+                    <i class='bx bx-calendar-exclamation'></i>
+                </div>
+            
+        </div>
+
+            <div class="payment-actions">
+                <button type="submit" class="register">
+                    <i class='bx bx-check-circle'></i>
+                    Confirmar Pagamento
+                </button>
+                <button type="button" class="back">
+                    <i class='bx bx-eraser'></i>
+                    Limpar Campos
+                </button>
+                
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="/src/js/mobile-navbar.js"></script>
+    <script src="/src/js/logout.js"></script>
+</body>
+</html>

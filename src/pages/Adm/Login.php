@@ -11,23 +11,39 @@ rel='stylesheet'>
 
 </head>
 <body>
+
+
     
     <main class="container">
         <i class="bx bx-user wrapper"></i>
-        <form>
+        <form action="../../php/painel.php" method="POST">
             <h1>Login do Usuário</h1>
             <h5>Acesse sua conta para continuar</h5>
             
             
             <div class="logo">  </div>
             <div class="input-box">
+<?php
+session_start();
+
+if (isset($_SESSION['nao_autenticado'])) {
+    echo "<p class='error' id='erro_login'>Email ou senha inválidos.</p>";
+    unset($_SESSION['nao_autenticado']);
+}
+if (isset($_SESSION['empty'])) {
+    echo "<p class='error' id='erro_login'>Preencha todos os campos.</p>";
+    unset($_SESSION['empty']);
+}
+
+
+?>
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email">
+                <input placeholder="Digite seu email" type="email" id="email" name="email">
                 <i class="bx bx-envelope"></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha">
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha">
                     <i class="bx bx-lock-alt"></i>
             </div>
             <div class="remember-forgot">
@@ -35,7 +51,7 @@ rel='stylesheet'>
                 <input type="checkbox">
                 Lembrar-me
                 </label>
-                <a href="#">Esqueci a senha </a>
+                <a href="../../php/senha.php">Esqueci a senha </a>
             </div>
             <button type="submit" class="login wrapper">Entrar
                 <i class="bx bx-log-in "></i>
@@ -43,6 +59,19 @@ rel='stylesheet'>
            
         </form>
     </main>
-    
+    <script>
+const erro = document.getElementById("erro_login");
+
+if (erro) {
+    setTimeout(() => {
+        erro.classList.add("ocultar");
+
+        setTimeout(() => {
+            erro.remove();
+        }, 500);
+
+    }, 3000);
+}
+</script>
 </body>
 </html>

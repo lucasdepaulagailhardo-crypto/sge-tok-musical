@@ -1,3 +1,14 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location:../Adm/Login.php");
+    exit();
+}
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -10,7 +21,7 @@
 </head>
 <body>
    <nav>
-        <a class="logo" href="/src/pages/Prof/Dashboard_professor.html">T<span class="orange">o</span>k Musical</a>
+        <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -19,12 +30,12 @@
         </div>
 
         <ul class="nav-list">
-            <li><a href="Dashboard_professor.html">Início</a></li>
-            <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
-            <li><a href="Relatorio_professor.html">Relatórios</a></li>
-            <li><a href="Pagamento.html"> Pagamento</a></li>
-            <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_professor.html" class="welcome">Olá, Professor-Miguel Amendola</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
+            <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
+            <li><a href="Pagamento.php"> Pagamento</a></li>
+            <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Professor-Miguel Amendola</a></li>
         </ul>
     </nav>
 
@@ -79,7 +90,7 @@
                 </div>
                 <h2>Alunos</h2>
                 <p>Gerencie os alunos cadastrados</p>
-                <a href="Lista_aluno_professor.html" class="dashboard-btn">
+                <a href="Lista_aluno_professor.php" class="dashboard-btn">
                     Ver Alunos <i class='bx bx-right-arrow-alt'></i>
                 </a>
             </div>
@@ -131,13 +142,13 @@
             </div>
 
             <div>
-                <a href="Relatorio_professor.html" class="payment-report" >
+                <a href="Relatorio_professor.php" class="payment-report" >
                     Ver Relatório
                 </a>
             </div>
 
             <div>
-                <a href="Pagamento.html" class="payment-report" >
+                <a href="Pagamento.php" class="payment-report" >
                     Registrar Pagamento
                 </a>
 
@@ -147,8 +158,8 @@
 
     </main>
 
+    <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/logout.js"></script>
     
 </body>
-<script src="/src/js/mobile-navbar.js"></script>
-    <script src="/src/js/logout.js"></script>
 </html>

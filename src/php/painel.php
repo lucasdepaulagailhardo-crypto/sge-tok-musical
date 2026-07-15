@@ -13,6 +13,8 @@ $_SESSION['empty'] =true;
 $email = htmlspecialchars($_POST['email']);
 $senha = htmlspecialchars($_POST['senha']);
 
+ 
+
 $sql = "SELECT * FROM Professor WHERE Email_professor = '$email'";
 
 $retorno = $conexao->query($sql);
@@ -20,23 +22,24 @@ $retorno = $conexao->query($sql);
 if ($retorno->num_rows > 0) {
 
     $professor = $retorno->fetch_assoc();
-
     
-    if ($senha == $professor['Senha_professor']) {
+   if ($senha == $professor['Senha_professor']) {
 
-        $_SESSION['usuario'] = $professor['Nome_professor'];
-        $_SESSION['id_professor'] = $professor['ID_professor'];
+    $_SESSION['usuario'] = $professor['Nome_professor'];
+    $_SESSION['id_professor'] = $professor['ID_professor'];
 
+    if ($professor['Tipo_professor'] == 'ADM') {
         header("Location: ../pages/Adm/Dashboard_adm.php");
-        exit();
-
-
     } else {
-
-        $_SESSION['nao_autenticado'] = true;
-        header("Location: ../pages/Adm/Login.php");
-        exit();
+        header("Location: ../pages/Prof/Dashboard_professor.php");
     }
+
+    exit();
+}else{
+    $_SESSION['nao_autenticado'] = true;
+    header("Location: ../pages/Adm/Login.php");
+    exit();
+}
 
 } else {
 

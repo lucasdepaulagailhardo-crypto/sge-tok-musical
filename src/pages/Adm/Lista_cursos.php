@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location:../Adm/Login.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +24,7 @@ rel='stylesheet'>
 
     
        <nav>
-        <a class="logo" href="/src/pages/Adm/Dashboard_adm.html">T<span class="orange">o</span>k Musical</a>
+        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -24,14 +33,14 @@ rel='stylesheet'>
         </div>
 
         <ul class="nav-list">
-            <li><a href="Dashboard_adm.html">Início</a></li>
-            <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.html">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.html">Cadastrar Curso</a></li>
-            <li><a href="Relatorio.html">Relatórios</a></li>
-            <li><a href="Pagamento.html"> Pagamento</a></li>
-            <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.html" class="welcome">Olá, Admin-Miguel Amendola</a></li>
+            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
+            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
+            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
+            <li><a href="Relatorio.php">Relatórios</a></li>
+            <li><a href="Pagamento.php"> Pagamento</a></li>
+            <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-Miguel Amendola</a></li>
         </ul>
     </nav>
                <main>
@@ -66,17 +75,16 @@ rel='stylesheet'>
 
     </div>
      <div class= "btn">
-        <a href="Cadastro_curso.html" class="add">Adicionar curso</a>
-        <a href="Editar_curso.html" class="edit">Editar curso</a>
-        <a href="Cadastro_curso.html" class="delete">Excluir curso</a>
+        <a href="Cadastro_curso.php" class="add">Adicionar curso</a>
+        <a href="Editar_curso.php" class="edit">Editar curso</a>
+        <a href="Cadastro_curso.php" class="delete">Excluir curso</a>
         </div>
  
 </main>
     
 
-
+    <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/logout.js"></script>
 
 </body>
-<script src="/src/js/mobile-navbar.js"></script>
- <script src="/src/js/logout.js"></script>
 </html>

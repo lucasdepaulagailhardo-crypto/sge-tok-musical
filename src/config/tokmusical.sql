@@ -28,7 +28,8 @@ Senha_professor VARCHAR(30) NOT NULL,
 Email_professor VARCHAR(35) NOT NULL,
 Nome_professor VARCHAR(30) NOT NULL,
 Telefone_professor VARCHAR(15) NOT NULL,
-Status_professor VARCHAR(7) NOT NULL
+Status_professor VARCHAR(7) NOT NULL,
+Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS Aula (
@@ -49,3 +50,41 @@ Data_pagamento DATE NOT NULL,
 Status_pagamento VARCHAR(8) NOT NULL,
 COD_aula INT NOT NULL REFERENCES Aula (ID_aula)
 )ENGINE=INNODB;
+
+
+INSERT INTO Professor (
+    Senha_professor,
+    Email_professor,
+    Nome_professor,
+    Telefone_professor,
+    Status_professor,
+    Tipo_professor
+)
+VALUES (
+    '123456',
+    'miguel@email.com',
+    'Miguel Amendola',
+    '(17)99999-9999',
+    'ATIVO',
+    'ADM'
+);
+
+
+
+INSERT INTO Professor (
+    Senha_professor,
+    Email_professor,
+    Nome_professor,
+    Telefone_professor,
+    Status_professor,
+    Tipo_professor
+)
+VALUES (
+    '12345',
+    'miguel2@email.com',
+    'Miguel Amendola',
+    '(17)99999-9999',
+    'ATIVO',
+    'PROF'
+);
+

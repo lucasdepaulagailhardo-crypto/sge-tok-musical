@@ -1,3 +1,12 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location:../Adm/Login.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -15,8 +24,8 @@ rel='stylesheet'>
 </head>
 <body>
 
-      <nav>
-        <a class="logo" href="/src/pages/Prof/Dashboard_professor.html">T<span class="orange">o</span>k Musical</a>
+       <nav>
+        <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -25,14 +34,15 @@ rel='stylesheet'>
         </div>
 
         <ul class="nav-list">
-            <li><a href="Dashboard_professor.html">Início</a></li>
-            <li><a href="Cadastro_aluno.html">Cadastrar Aluno</a></li>
-            <li><a href="Relatorio_professor.html">Relatórios</a></li>
-            <li><a href="Pagamento.html"> Pagamento</a></li>
-            <li><a href="Login.html" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_professor.html" class="welcome">Olá, Professor-Miguel Amendola</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
+            <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
+            <li><a href="Pagamento.php"> Pagamento</a></li>
+             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Professor-Miguel Amendola</a></li>
         </ul>
     </nav>
+
    
    
     
@@ -40,10 +50,10 @@ rel='stylesheet'>
    
   
     <main class="container">
-        <i class='bx bx-user-plus wrapper'></i>
+        <i class='bx bx-edit wrapper'></i>
         <form>
-            <h1>Cadastro de Aluno</h1>
-            <h5>Preencha os dados do alunos</h5>
+            <h1>Editar Aluno</h1>
+            <h5>Atualize os dados do aluno</h5>
             
             
            <div class="form-grid">
@@ -104,18 +114,16 @@ rel='stylesheet'>
             </div>
         
           
-            <button type="submit" class="register wrapper">Registrar Aluno
+            <button type="submit" class="register wrapper">Salvar 
                 <i class='bx bx-save'></i>
             </button>
-             <a href="Lista_aluno_professor.html" class="back ">Lista de Alunos
-                <i class='bx bx-list-ul'></i>
-             
-            </a>
+          
          
         </form>
     </main>
     
+    <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/logout.js"></script>
+
 </body>
- <script src="/src/js/mobile-navbar.js"></script>
- <script src="/src/js/logout.js"></script>
 </html>

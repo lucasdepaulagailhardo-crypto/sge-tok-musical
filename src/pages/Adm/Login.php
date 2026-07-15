@@ -12,7 +12,6 @@ rel='stylesheet'>
 </head>
 <body>
 
-
     
     <main class="container">
         <i class="bx bx-user wrapper"></i>
@@ -38,12 +37,12 @@ if (isset($_SESSION['empty'])) {
 
 ?>
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email" name="email">
+                <input placeholder="Digite seu email" type="email" id="email" name="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha" name="senha">
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha" required>
                     <i class="bx bx-lock-alt"></i>
             </div>
             <div class="remember-forgot">

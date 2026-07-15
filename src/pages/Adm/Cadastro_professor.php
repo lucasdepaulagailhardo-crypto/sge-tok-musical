@@ -25,7 +25,58 @@ rel='stylesheet'>
 
 </head>
 <body>
-    
+    <?php 
+    include('../../php/conexao.php');
+    $mensagem = "";
+    if($_SERVER['REQUEST_METHOD']=='POST'){
+        $professor = htmlspecialchars($_POST['professor']);
+        $telefone = htmlspecialchars($_POST['telefone']);
+        $email = htmlspecialchars($_POST['email']);
+        $senha = htmlspecialchars($_POST['senha']);
+      
+
+      if (isset($_POST['tipo'])) {
+    $tipo = "ADM";
+} else {
+    $tipo = "PROF";
+}
+     
+
+        $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor)
+        VALUES (?, ?, ?, ?, ?)";
+
+         $stmt = $conexao->prepare($sql);
+
+         $stmt->bind_param(
+        "sssss",
+        $professor,
+        $telefone,
+        $email,
+        $senha,
+        $tipo
+    );
+
+           if ($stmt->execute()) {
+        $mensagem = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+    } else {
+        $mensagem = "<p class='error' id='erro_login'>Erro: ".$conexao->error."</p>";
+    }
+   if ($stmt->execute()) {
+
+    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+
+} else {
+
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
+
+}
+
+header("Location: Cadastro_professor.php");
+exit();
+
+
+}
+?>
     
        <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
@@ -44,7 +95,7 @@ rel='stylesheet'>
             <li><a href="Relatorio.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-Miguel Amendola</a></li>
+            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
    
@@ -55,36 +106,42 @@ rel='stylesheet'>
   
     <main class="container">
      <i class='bx bx-briefcase wrapper'></i>
-        <form>
+        <form method="POST">
             <h1>Cadastro de Professor</h1>
             <h5>Preencha os dados do professor</h5>
             
-            
+    <?php
+if (isset($_SESSION['mensagem'])) {
+    echo $_SESSION['mensagem'];
+    unset($_SESSION['mensagem']);
+}
+?>
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome completo do professor" type="text" id="nome" required>
+                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" required>
                 <i class='bx bx-edit-alt'></i>
             </div>
+
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" required>
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" required>
                     <i class='bx bx-phone'></i>
                  </div>
                   <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email">
+                <input placeholder="Digite seu email" type="email" id="email" name="email">
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha">
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha">
                     <i class="bx bx-lock-alt"></i>
             </div>
 
             <div class="checkbox">
-                <label class="labels"><b>Habilitar como administrador</b></label> 
-                <input type="checkbox" id="adm">
+                <label class="labels" ><b>Habilitar como administrador</b></label> 
+                <input type="checkbox" id="adm" name="tipo">
             </div>
            
         
@@ -101,6 +158,7 @@ rel='stylesheet'>
     
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
 </body>
  
 </html>

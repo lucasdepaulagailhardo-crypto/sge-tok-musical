@@ -1,5 +1,6 @@
 *{margin: 0%;
-padding: 0%;}
+padding: 0%;
+}
 
 a{
     color:#FFF;
@@ -19,16 +20,29 @@ a:hover{
     border-radius: 8px;
     font-weight: 800;
     font-family: 'League Spartan', sans-serif;
-    
-    
-   
-    
 
 }
 .orange{
     color:orange;
     text-shadow: 0 0 5px #a0581c, 0 0 10px #ff8c00bc, 0 0 20px #ff8c00b8;
 
+}
+
+.ok{
+    position: absolute;
+    white-space: nowrap;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #1eb143;
+    background: #ffe5e5;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition:opacity 0.5s;
+}
+
+.ok.ocultar {
+    opacity: 0;
 }
 
 nav{

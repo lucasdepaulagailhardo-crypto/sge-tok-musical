@@ -41,7 +41,7 @@ rel='stylesheet'>
             <li><a href="Relatorio.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-Miguel Amendola</a></li>
+            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
                <main>

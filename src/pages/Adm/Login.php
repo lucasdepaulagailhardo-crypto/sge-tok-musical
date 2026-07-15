@@ -58,19 +58,6 @@ if (isset($_SESSION['empty'])) {
            
         </form>
     </main>
-    <script>
-const erro = document.getElementById("erro_login");
-
-if (erro) {
-    setTimeout(() => {
-        erro.classList.add("ocultar");
-
-        setTimeout(() => {
-            erro.remove();
-        }, 500);
-
-    }, 3000);
-}
-</script>
+ <script src="../../js/ocult.js"></script>
 </body>
 </html>

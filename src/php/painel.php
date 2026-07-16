@@ -22,6 +22,16 @@ $retorno = $conexao->query($sql);
 if ($retorno->num_rows > 0) {
 
     $professor = $retorno->fetch_assoc();
+
+    if ($professor['Status_professor'] == 'INATIVO') {
+
+    $_SESSION['nao_autenticado'] = true;
+
+
+    header("Location: ../pages/Adm/Login.php");
+    exit();
+
+}
     
    if ($senha == $professor['Senha_professor']) {
 

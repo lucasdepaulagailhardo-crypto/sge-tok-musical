@@ -18,6 +18,7 @@ rel='stylesheet'>
         <form action="../../php/painel.php" method="POST">
             <h1>Login do Usuário</h1>
             <h5>Acesse sua conta para continuar</h5>
+
             
             
             <div class="logo">  </div>
@@ -29,10 +30,7 @@ if (isset($_SESSION['nao_autenticado'])) {
     echo "<p class='error' id='erro_login'>Email ou senha inválidos.</p>";
     unset($_SESSION['nao_autenticado']);
 }
-if (isset($_SESSION['empty'])) {
-    echo "<p class='error' id='erro_login'>Preencha todos os campos.</p>";
-    unset($_SESSION['empty']);
-}
+
 
 
 ?>

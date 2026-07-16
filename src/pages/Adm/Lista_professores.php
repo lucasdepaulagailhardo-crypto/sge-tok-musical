@@ -8,8 +8,15 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
-$sql = "SELECT * FROM Professor WHERE Status_professor='ATIVO'";
-$resultado = $conexao->query($sql);
+$sql = "SELECT * FROM Professor 
+        WHERE Status_professor = 'ATIVO'
+        AND ID_professor <> ?";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $_SESSION['id_professor']);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
 
 $professorSelecionado = null;
 
@@ -18,7 +25,7 @@ if (isset($_GET['id'])) {
 
     $sqlInfo = "SELECT * FROM Professor WHERE ID_professor = ?";
     $stmt = $conexao->prepare($sqlInfo);
-    $stmt->bind_param("i", $id);
+   $stmt->bind_param("i", $id);
     $stmt->execute();
 
     $professorSelecionado = $stmt->get_result()->fetch_assoc();

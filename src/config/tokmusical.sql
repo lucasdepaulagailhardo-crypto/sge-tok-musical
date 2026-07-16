@@ -4,29 +4,29 @@ USE tokmusical;
 
 CREATE TABLE IF NOT EXISTS Aluno (
 ID_aluno INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-RG_aluno VARCHAR(10) NOT NULL,
+RG_aluno VARCHAR(10) NOT NULL UNIQUE,
 Endereco_aluno VARCHAR(50) NOT NULL,
-Cpf_aluno VARCHAR(14) NOT NULL,
+Cpf_aluno VARCHAR(14) NOT NULL UNIQUE,
 Telefone_aluno VARCHAR(15) NOT NULL,
 Data_matricula DATE NOT NULL,
 Data_nascimento DATE NOT NULL,
 Telefone_responsavel VARCHAR(15),
-Nome_responsavel VARCHAR(30),
+Nome_responsavel VARCHAR(80),
 Status_aluno VARCHAR(7) NOT NULL,
-Nome_aluno VARCHAR(30) NOT NULL
+Nome_aluno VARCHAR(80) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS Curso (
 ID_curso INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-Nome_curso VARCHAR(10) NOT NULL,
+Nome_curso VARCHAR(30) NOT NULL,
 Status_curso VARCHAR(7) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS Professor (
 ID_professor INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-Senha_professor VARCHAR(30) NOT NULL,
-Email_professor VARCHAR(35) NOT NULL,
-Nome_professor VARCHAR(30) NOT NULL,
+Senha_professor VARCHAR(255) NOT NULL,
+Email_professor VARCHAR(100) NOT NULL UNIQUE,
+Nome_professor VARCHAR(80) NOT NULL,
 Telefone_professor VARCHAR(15) NOT NULL,
 Status_professor VARCHAR(7) NOT NULL,
 Tipo_professor ENUM('ADM', 'PROF') NOT NULL
@@ -35,20 +35,24 @@ Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 CREATE TABLE IF NOT EXISTS Aula (
 ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Dia_semana VARCHAR(13) NOT NULL,
-Horario_final DATE NOT NULL,
-Horario_inicio DATE NOT NULL,
-COD_aluno INT NOT NULL REFERENCES Aluno (ID_aluno),
-COD_professor INT NOT NULL REFERENCES Professor (ID_professor),
-COD_curso INT NOT NULL REFERENCES Curso (ID_curso)
+Horario_final TIME NOT NULL,
+Horario_inicio TIME NOT NULL,
+COD_aluno INT NOT NULL,
+FOREIGN KEY (COD_aluno) REFERENCES Aluno(ID_aluno),
+COD_professor INT NOT NULL, 
+FOREIGN KEY (COD_professor) REFERENCES Professor (ID_professor),
+COD_curso INT NOT NULL,
+FOREIGN KEY (COD_curso) REFERENCES Curso (ID_curso)
 )ENGINE=INNODB;
 
 CREATE TABLE IF NOT EXISTS Pagamento (
 ID_pagamento INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-Valor VARCHAR(7) NOT NULL,
-Data_vencimeto DATE NOT NULL,
+Valor DECIMAL(10,2) NOT NULL,
+Data_vencimento DATE NOT NULL,
 Data_pagamento DATE NOT NULL,
 Status_pagamento VARCHAR(8) NOT NULL,
-COD_aula INT NOT NULL REFERENCES Aula (ID_aula)
+COD_aula INT NOT NULL,
+FOREIGN KEY (COD_aula) REFERENCES Aula(ID_aula)
 )ENGINE=INNODB;
 
 

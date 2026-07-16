@@ -27,12 +27,16 @@ rel='stylesheet'>
 <body>
     <?php 
     include('../../php/conexao.php');
-    $mensagem = "";
+
+    
+
     if($_SERVER['REQUEST_METHOD']=='POST'){
         $professor = htmlspecialchars($_POST['professor']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $email = htmlspecialchars($_POST['email']);
         $senha = htmlspecialchars($_POST['senha']);
+
+
       
 
       if (isset($_POST['tipo'])) {
@@ -40,27 +44,36 @@ rel='stylesheet'>
 } else {
     $tipo = "PROF";
 }
+
+$sql = "SELECT ID_professor FROM Professor WHERE Email_professor = ?";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows > 0) {
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
+    header("Location: Cadastro_professor.php");
+    exit();
+}
      
 
-        $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor)
-        VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor,Status_professor)
+        VALUES (?, ?, ?, ?, ?,?)";  
+        $status='ATIVO';
 
          $stmt = $conexao->prepare($sql);
 
          $stmt->bind_param(
-        "sssss",
+        "ssssss",
         $professor,
         $telefone,
         $email,
         $senha,
-        $tipo
+        $tipo,
+        $status
     );
 
-           if ($stmt->execute()) {
-        $mensagem = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
-    } else {
-        $mensagem = "<p class='error' id='erro_login'>Erro: ".$conexao->error."</p>";
-    }
    if ($stmt->execute()) {
 
     $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
@@ -119,23 +132,23 @@ if (isset($_SESSION['mensagem'])) {
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" required>
+                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
 
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" required>
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
                  </div>
                   <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email" name="email">
+                <input placeholder="Digite seu email" type="email" id="email" name="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha" name="senha">
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha" required minlength="6">
                     <i class="bx bx-lock-alt"></i>
             </div>
 
@@ -159,6 +172,7 @@ if (isset($_SESSION['mensagem'])) {
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
 </body>
  
 </html>

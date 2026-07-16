@@ -26,6 +26,9 @@ if ($retorno->num_rows > 0) {
    if ($senha == $professor['Senha_professor']) {
 
     $_SESSION['usuario'] = $professor['Nome_professor'];
+    $_SESSION['telefone'] = $professor['Telefone_professor'];
+    $_SESSION['email'] = $professor['Email_professor'];
+    $_SESSION['senha'] = $professor['Senha_professor'];
     $_SESSION['id_professor'] = $professor['ID_professor'];
 
     if ($professor['Tipo_professor'] == 'ADM') {

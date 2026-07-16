@@ -88,3 +88,4 @@ VALUES (
     'PROF'
 );
 
+TRUNCATE TABLE Professor;

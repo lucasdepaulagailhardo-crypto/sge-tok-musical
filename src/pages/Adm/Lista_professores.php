@@ -5,6 +5,24 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+include('../../php/conexao.php');
+
+$sql = "SELECT * FROM Professor WHERE Status_professor='ATIVO'";
+$resultado = $conexao->query($sql);
+
+$professorSelecionado = null;
+
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+
+    $sqlInfo = "SELECT * FROM Professor WHERE ID_professor = ?";
+    $stmt = $conexao->prepare($sqlInfo);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $professorSelecionado = $stmt->get_result()->fetch_assoc();
+}
 ?>
 
 <!DOCTYPE html>
@@ -46,6 +64,13 @@ rel='stylesheet'>
                <main>
                 <h1>Lista de professores </h1>
 
+                <?php
+if (isset($_SESSION['mensagem'])) {
+    echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+    unset($_SESSION['mensagem']);
+}
+?>
+
     <div class="container-students">
         
 
@@ -54,12 +79,20 @@ rel='stylesheet'>
             <h2>  Professores <i class='bx bx-group'></i></h2>
 
             <table class="table-students">
-                <tbody>
-                    <tr><td>Gustavo Amendola</td></tr>
-                    <tr><td>Miguel Amendola</td></tr>
-                    <tr><td>Gabriely Amendola</td></tr>
-                    <tr><td>João Carlos</td></tr>
-                </tbody>
+    <tbody>
+    <?php while($professor = $resultado->fetch_assoc()) { ?>
+
+    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
+    onclick="window.location='Lista_professores.php?id=<?php echo $professor['ID_professor']; ?>'">
+
+    <td>
+        <?php echo $professor['Nome_professor']; ?>
+    </td>
+
+    </tr>
+
+<?php } ?>
+    </tbody>
             </table>
 
         </div>
@@ -69,14 +102,34 @@ rel='stylesheet'>
             <h2>Informações do professor <i class='bx bx-id-card'></i></h2>
 
             <div class="data">
-                <p><strong>Nome:</strong> Gustavo Amendola</p>
-                <p><strong>Curso:</strong> Teclado, Guitarra</p>
-               
-                
-                <p><strong>Telefone:</strong> (17) 99998-9999</p>
-                <p><strong>E-mail:</strong> gustavo@email.com</p>
-                <p><strong>Senha:</strong> 122314</p>               
-                <p><strong>Status:</strong> Ativo</p>
+
+                <?php if ($professorSelecionado) { ?>
+
+<p><strong>Nome:</strong>
+<?= $professorSelecionado['Nome_professor']; ?>
+</p>
+
+<p><strong>Telefone:</strong>
+<?= $professorSelecionado['Telefone_professor']; ?>
+</p>
+
+<p><strong>E-mail:</strong>
+<?= $professorSelecionado['Email_professor']; ?>
+</p>
+
+<p><strong>Status:</strong>
+<?= $professorSelecionado['Status_professor']; ?>
+</p>
+
+<p><strong>Tipo:</strong>
+<?= $professorSelecionado['Tipo_professor']; ?>
+</p>
+
+<?php } else { ?>
+
+<p>Selecione um professor na lista.</p>
+
+<?php } ?>
                
                
                 
@@ -87,14 +140,42 @@ rel='stylesheet'>
     </div>
     <div class= "btn">
         <a href="Cadastro_professor.php" class="add">Adicionar professor</a>
-        <a href="Editar_professor.php" class="edit">Editar professor</a>
-        <a href="Cadastro_professor.php" class="delete">Excluir professor</a>
+        <?php if(isset($_GET['id'])) { ?>
+
+    <a href="Editar_professor.php?id=<?php echo $_GET['id']; ?>" class="edit">
+        Editar professor
+    </a>
+
+    <?php } else { ?>
+
+    <a href="#" class="edit" onclick="alert('Selecione um professor primeiro!'); return false;">
+        Editar professor
+    </a>
+
+    <?php } ?>
+
+       <?php if(isset($_GET['id'])) { ?>
+
+<a href="../../php/delete_professor.php?id=<?php echo $_GET['id']; ?>" 
+class="delete"
+onclick="return confirm('Deseja desativar este professor?');">
+Excluir professor
+</a>
+
+<?php } else { ?>
+
+<a href="#" class="delete" onclick="alert('Selecione um professor primeiro!'); return false;">
+Excluir professor
+</a>
+
+<?php } ?>
         </div>
 </main>
     
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
 
 </body>
 </html>

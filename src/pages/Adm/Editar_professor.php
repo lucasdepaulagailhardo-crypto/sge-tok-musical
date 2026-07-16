@@ -5,7 +5,61 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
-?>
+include('../../php/conexao.php');
+    $id = $_GET['id'];
+
+$sql = "SELECT * FROM Professor WHERE ID_professor = ?";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
+
+$dadosprofessor = $stmt->get_result()->fetch_assoc();
+
+  if($_SERVER['REQUEST_METHOD']=='POST'){
+        $professor = htmlspecialchars($_POST['professor']);
+        $telefone = htmlspecialchars($_POST['telefone']);
+        $email = htmlspecialchars($_POST['email']);
+        $senha = htmlspecialchars($_POST['senha']);
+        
+        if (isset($_POST['tipo'])) {
+      $tipo = "ADM";
+    } else {
+    $tipo = "PROF";
+    }
+
+
+    $sql = "UPDATE Professor
+            SET Nome_professor = ?,
+                Telefone_professor = ?,
+                Email_professor = ?,
+                Senha_professor = ?,
+                Tipo_professor = ?
+            WHERE ID_professor = ?";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param(
+        "sssssi",
+        $professor,
+        $telefone,
+        $email,
+        $senha,
+        $tipo,
+        $id
+    );
+
+    if ($stmt->execute()) {
+
+       
+
+        $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
+
+    } else {
+        $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
+    }
+
+    header("Location: Lista_professores.php?id=".$id);
+    exit();
+} ?>
 
 
 <!DOCTYPE html>
@@ -54,7 +108,7 @@ rel='stylesheet'>
   
     <main class="container">
      <i class='bx bx-edit wrapper'></i>
-        <form>
+        <form method="POST">
             <h1>Editar Professor</h1>
             <h5>Atualize os dados do professor</h5>
             
@@ -62,28 +116,28 @@ rel='stylesheet'>
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome do professor" type="text" id="nome" required>
+                <input name="professor" value="<?php echo $dadosprofessor['Nome_professor']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">          
                 <i class='bx bx-edit-alt'></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" required>
+                   <input name="telefone" value="<?php echo $dadosprofessor['Telefone_professor']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
                  </div>
                   <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite o email do professor" type="email" id="email">
+               <input name="email" value="<?php echo $dadosprofessor['Email_professor']; ?>" type="email" id="email" required> 
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input  type="password" id="senha">
+                <input name="senha" value="<?php echo $dadosprofessor['Senha_professor']; ?>" type="password" id="senha" required minlength="6">
                     <i class="bx bx-lock-alt"></i>
             </div>
 
               <div class="checkbox">
                 <label class="labels"><b>Habilitar como administrador</b></label> 
-                <input type="checkbox" id="adm">
+                <input type="checkbox" id="adm" name="tipo" value="ADM" <?php echo ($dadosprofessor['Tipo_professor'] == 'ADM') ? 'checked' : ''; ?>>
             </div>
            
         
@@ -101,6 +155,7 @@ rel='stylesheet'>
     
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
 
 </body>
 </html>

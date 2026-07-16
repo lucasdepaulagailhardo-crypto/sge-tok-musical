@@ -148,6 +148,15 @@ i{
     border-color: #e63946;
 }
 
+
+
+.professor-item.selecionado {
+   
+    color: rgba(231, 174, 61, 0.8);
+    background-color:rgba(190, 150, 255, 0.431);
+   
+}
+
 @media (max-width: 900px) {
 
     main{

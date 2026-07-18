@@ -26,6 +26,66 @@ rel='stylesheet'>
 </head>
 <body>
 
+<?php 
+    include('../../php/conexao.php');
+
+     if($_SERVER['REQUEST_METHOD']=='POST'){
+        $aluno = htmlspecialchars($_POST['aluno']);
+        $telefone = htmlspecialchars($_POST['telefone']);
+        $cpf = htmlspecialchars($_POST['cpf']);
+        $rg = htmlspecialchars($_POST['rg']);
+        $datam = htmlspecialchars($_POST['datam']);
+        $datan = htmlspecialchars($_POST['datan']);
+        $endereco = htmlspecialchars($_POST['endereco']);
+        $responsaveln = htmlspecialchars($_POST['responsaveln']);
+        $responsavelt = htmlspecialchars($_POST['responsavelt']);
+
+        $sql = "SELECT ID_aluno FROM Aluno WHERE RG_aluno = ?";
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("s", $rg);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+
+    if ($resultado->num_rows > 0) {
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este rg já está cadastrado!</p>";
+    header("Location: Cadastro_aluno.php");
+    exit();
+}   
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
+        $status='ATIVO';
+
+         $stmt = $conexao->prepare($sql);
+
+         $stmt->bind_param(
+        "sssssssss",
+        $aluno,
+        $telefone,
+        $rg,
+        $datam,
+        $datan,
+        $endereco,
+        $cpf,
+        $responsaveln,
+        $responsavelt,
+         );
+
+          if ($stmt->execute()) {
+
+    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+
+} else {
+
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
+
+}
+    header("Location: Cadastro_aluno.php");
+exit();
+
+     }
+
+?>
+
       <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
@@ -54,42 +114,49 @@ rel='stylesheet'>
   
     <main class="container">
         <i class='bx bx-user-plus wrapper'></i>
-        <form>
+        <form method="POST">
             <h1>Cadastro de Aluno</h1>
             <h5>Preencha os dados do alunos</h5>
+
+               <?php
+    if (isset($_SESSION['mensagem'])) {
+    echo $_SESSION['mensagem'];
+    unset($_SESSION['mensagem']);
+    }
+    ?>
             
             
            <div class="form-grid">
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do aluno </b></label>
-                <input placeholder="Digite o nome completo do aluno" type="text" id="nome" required>
+                <input placeholder="Digite o nome completo do aluno" type="text" id="nome" name="aluno" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" required>
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
             </div>
 
             <div class="input-box">
                     <label class="labels" for="date"><b>Data da Matrícula</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="date" required>
+                <input placeholder="dd/mm/aaaa" type="date" id="date" name="datam" required>
                     <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">
                 <label class="labels" for="born"><b>Data de Nascimento</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="born">
+                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan">
                 <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
-                <input placeholder="Digite o endereço do aluno" type="text" id="end" required>
+                <input placeholder="Digite o endereço do aluno" type="text" id="end" name="endereco" required>
                     <i class='bx bx-map'></i>
             </div>
 
              <div class="input-box">
                     <label class="labels" for="cpf"><b>CPF</b></label>
-                <input placeholder="Digite o CPF do aluno" type="text" id="cpf" inputmode="numeric"
+                <input placeholder="Digite o CPF do aluno" type="text" name="cpf" id="cpf" inputmode="numeric"
                 maxlength="14"
                  pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
                    <i class='bx bx-id-card'></i>
@@ -97,7 +164,7 @@ rel='stylesheet'>
 
               <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
-                <input placeholder="Digite o RG do aluno" type="text" id="rg" inputmode="numeric"
+                <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg" inputmode="numeric"
                 maxlength="14" required>
             
                    <i class='bx bxs-id-card'></i>
@@ -105,13 +172,13 @@ rel='stylesheet'>
 
              <div class="input-box">
                 <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
-                <input placeholder="Digite o nome completo do responsável" type="text" id="nomer">
+                <input placeholder="Digite o nome completo do responsável" type="text" id="nomer" name="responsaveln" pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-user-circle'></i>
             </div>
 
             <div class="input-box">
                     <label class="labels" for="telr"><b>Telefone Responsável</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="telr">
+                <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt">
                     <i class='bx bx-phone'></i>
             </div>
             </div>
@@ -130,6 +197,8 @@ rel='stylesheet'>
     
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
 </body>
 
 </html>

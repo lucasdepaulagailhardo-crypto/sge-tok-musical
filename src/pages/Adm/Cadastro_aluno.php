@@ -27,6 +27,7 @@ rel='stylesheet'>
 <body>
 
 <?php 
+    
     include('../../php/conexao.php');
 
      if($_SERVER['REQUEST_METHOD']=='POST'){
@@ -39,6 +40,25 @@ rel='stylesheet'>
         $endereco = htmlspecialchars($_POST['endereco']);
         $responsaveln = htmlspecialchars($_POST['responsaveln']);
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
+
+        $dataMatricula = new DateTime($datam);
+$dataNascimento = new DateTime($datan);
+
+
+if ($dataMatricula < $dataNascimento) {
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
+    header("Location: Cadastro_aluno.php");
+    exit();
+}
+
+
+$idade = $dataNascimento->diff($dataMatricula)->y;
+
+if ($idade < 5) {
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+    header("Location: Cadastro_aluno.php");
+    exit();
+}
 
         $sql = "SELECT ID_aluno FROM Aluno WHERE RG_aluno = ?";
     $stmt = $conexao->prepare($sql);
@@ -53,33 +73,38 @@ rel='stylesheet'>
 }   
         $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
-        $status='ATIVO';
+  $status = "ATIVO";
 
-         $stmt = $conexao->prepare($sql);
+$stmt = $conexao->prepare($sql);
 
-         $stmt->bind_param(
-        "sssssssss",
-        $aluno,
-        $telefone,
-        $rg,
-        $datam,
-        $datan,
-        $endereco,
-        $cpf,
-        $responsaveln,
-        $responsavelt,
-         );
+$stmt->bind_param(
+    "ssssssssss",
+    $aluno,
+    $telefone,
+    $rg,
+    $status,
+    $endereco,
+    $cpf,
+    $datam,
+    $datan,
+    $responsavelt,
+    $responsaveln
+);
 
-          if ($stmt->execute()) {
 
+     try {
+    $stmt->execute();
     $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+} catch (mysqli_sql_exception $e) {
 
-} else {
-
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
-
+    if ($e->getCode() == 1062) {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG ou CPF já cadastrado!</p>";
+    } else {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro: " . $e->getMessage() . "</p>";
+    }
 }
-    header("Location: Cadastro_aluno.php");
+
+header("Location: Cadastro_aluno.php");
 exit();
 
      }
@@ -145,7 +170,7 @@ exit();
             </div>
             <div class="input-box">
                 <label class="labels" for="born"><b>Data de Nascimento</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan">
+                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>">
                 <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">
@@ -165,7 +190,7 @@ exit();
               <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
                 <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg" inputmode="numeric"
-                maxlength="14" required>
+                maxlength="14" required pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
             
                    <i class='bx bxs-id-card'></i>
             </div>
@@ -178,7 +203,7 @@ exit();
 
             <div class="input-box">
                     <label class="labels" for="telr"><b>Telefone Responsável</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt">
+                <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt" maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
             </div>
             </div>

@@ -1,20 +1,68 @@
-const telefone = document.getElementById("tel");
+const telefones = [
+    document.getElementById("tel"),
+    document.getElementById("telr")
+];
 
-telefone.addEventListener("input", function () {
-    let valor = this.value.replace(/\D/g, ""); 
+telefones.forEach(telefone => {
+    telefone.addEventListener("input", function () {
+        let valor = this.value.replace(/\D/g, "");
+
+        if (valor.length > 11) {
+            valor = valor.substring(0, 11);
+        }
+
+        if (valor.length > 10) {
+            valor = valor.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+        } else if (valor.length > 6) {
+            valor = valor.replace(/(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
+        } else if (valor.length > 2) {
+            valor = valor.replace(/(\d{2})(\d+)/, "($1) $2");
+        } else if (valor.length > 0) {
+            valor = valor.replace(/(\d+)/, "($1");
+        }
+
+        this.value = valor;
+    });
+});
+
+const cpf = document.getElementById("cpf");
+
+cpf.addEventListener("input", function () {
+    let valor = this.value.replace(/\D/g, "");
 
     if (valor.length > 11) {
         valor = valor.substring(0, 11);
     }
 
-    if (valor.length > 10) {
-        valor = valor.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-    } else if (valor.length > 6) {
-        valor = valor.replace(/(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
-    } else if (valor.length > 2) {
-        valor = valor.replace(/(\d{2})(\d+)/, "($1) $2");
-    } else if (valor.length > 0) {
-        valor = valor.replace(/(\d+)/, "($1");
+    valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+    valor = valor.replace(/(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
+    valor = valor.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3-$4");
+
+    this.value = valor;
+});
+
+const rg = document.getElementById("rg");
+
+rg.addEventListener("input", function () {
+    let valor = this.value.toUpperCase();
+
+
+    valor = valor.replace(/[^0-9X]/g, "");
+
+    if (valor.length > 9) {
+        valor = valor.substring(0, 9);
+    }
+
+    if (valor.length > 2) {
+        valor = valor.replace(/(\d{2})(\d)/, "$1.$2");
+    }
+
+    if (valor.length > 6) {
+        valor = valor.replace(/(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+    }
+
+    if (valor.length > 8) {
+        valor = valor.replace(/(\d{2})\.(\d{3})\.(\d{3})([0-9X])/, "$1.$2.$3-$4");
     }
 
     this.value = valor;

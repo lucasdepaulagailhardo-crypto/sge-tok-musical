@@ -15,9 +15,12 @@ $senha = htmlspecialchars($_POST['senha']);
 
  
 
-$sql = "SELECT * FROM Professor WHERE Email_professor = '$email'";
+$sql = "SELECT * FROM Professor WHERE Email_professor = ?";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("s", $email);
+$stmt->execute();
 
-$retorno = $conexao->query($sql);
+$retorno = $stmt->get_result();
 
 if ($retorno->num_rows > 0) {
 

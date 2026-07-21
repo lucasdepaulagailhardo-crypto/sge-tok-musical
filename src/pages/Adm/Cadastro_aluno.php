@@ -65,12 +65,7 @@ if ($idade < 5) {
     $stmt->bind_param("s", $rg);
     $stmt->execute();
     $resultado = $stmt->get_result();
-
-    if ($resultado->num_rows > 0) {
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este rg já está cadastrado!</p>";
-    header("Location: Cadastro_aluno.php");
-    exit();
-}   
+    
         $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
   $status = "ATIVO";

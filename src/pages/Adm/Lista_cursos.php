@@ -5,6 +5,30 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+    include('../../php/conexao.php');
+
+$sql = "SELECT * FROM Curso
+        WHERE Status_curso = 'ATIVO'";
+        
+
+$stmt = $conexao->prepare($sql);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+$cursoSelecionado = null;
+
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+
+    $sqlInfo = "SELECT * FROM Curso WHERE ID_curso = ?";
+    $stmt = $conexao->prepare($sqlInfo);
+   $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $cursoSelecionado = $stmt->get_result()->fetch_assoc();
+}
 ?>
 
 <!DOCTYPE html>
@@ -46,6 +70,13 @@ rel='stylesheet'>
                <main>
                 <h1>Lista de Cursos</h1>
 
+                              <?php
+if (isset($_SESSION['mensagem'])) {
+    echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+    unset($_SESSION['mensagem']);
+}
+?>
+
     <div class="container-courses">
         
 
@@ -56,15 +87,18 @@ rel='stylesheet'>
 
             <table class="table-courses">
                 <tbody>
-                    <tr><td>Violão</td></tr>
-                    <tr><td>Guitarra</td></tr>
-                    <tr><td>Teclado</td></tr>
-                    <tr><td>Viola</td></tr>
-                    <tr><td>Cavaquinho</td></tr>
-                    <tr><td>Baixo</td></tr>
-                    <tr><td>Bateria</td></tr>
-                    <tr><td>Violino</td></tr>
-                    <tr><td>Canto Popular</td></tr>
+                    <?php while($curso = $resultado->fetch_assoc()) { ?>
+
+    <tr class="curso-item <?php echo (isset($_GET['id']) && $_GET['id'] == $curso['ID_curso']) ? 'selecionado' : ''; ?>"
+    onclick="window.location='Lista_cursos.php?id=<?php echo $curso['ID_curso']; ?>'">
+
+    <td>
+        <?php echo $curso['Nome_curso']; ?>
+    </td>
+
+    </tr>
+
+<?php } ?>
                 
                 </tbody>
             </table>
@@ -76,8 +110,33 @@ rel='stylesheet'>
     </div>
      <div class= "btn">
         <a href="Cadastro_curso.php" class="add">Adicionar curso</a>
-        <a href="Editar_curso.php" class="edit">Editar curso</a>
-        <a href="Cadastro_curso.php" class="delete">Excluir curso</a>
+        <?php if(isset($_GET['id'])) { ?>
+        <a href="Editar_curso.php?id=<?php echo $_GET['id']; ?>" class="edit">
+        Editar curso
+    </a>
+    <?php } else { ?>
+
+    <a href="#" class="edit" onclick="alert('Selecione um curso primeiro!'); return false;">
+        Editar curso
+    </a>
+
+    <?php } ?>
+
+      <?php if(isset($_GET['id'])) { ?>
+
+<a href="../../php/delete_curso.php?id=<?php echo $_GET['id']; ?>" 
+class="delete"
+onclick="return confirm('Deseja desativar este curso?');">
+Excluir curso
+</a>
+
+<?php } else { ?>
+
+<a href="#" class="delete" onclick="alert('Selecione um curso primeiro!'); return false;">
+Excluir curso
+</a>
+
+<?php } ?>
         </div>
  
 </main>
@@ -85,6 +144,7 @@ rel='stylesheet'>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
 
 </body>
 </html>

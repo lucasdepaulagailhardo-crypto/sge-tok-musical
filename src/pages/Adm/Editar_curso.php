@@ -5,6 +5,45 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+include('../../php/conexao.php');
+$id = $_GET['id'];
+
+$sql = "SELECT * FROM Curso WHERE ID_curso =?";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
+
+$dadoscurso=$stmt->get_result()->fetch_assoc();
+
+    if($_SERVER['REQUEST_METHOD']=='POST'){
+        $curso = htmlspecialchars($_POST['curso']);
+
+    $sql =  "UPDATE Curso
+        SET Nome_curso = ?
+        WHERE ID_curso = ?";
+
+      $stmt = $conexao->prepare($sql);
+    $stmt->bind_param(
+        "si",
+        $curso,
+        $id
+        );
+
+          if ($stmt->execute()) {
+
+       
+
+        $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
+
+    } else {
+        $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
+    }
+
+    header("Location: Lista_cursos.php?id=".$id);
+    exit();
+} 
+
 ?>
 
 
@@ -45,7 +84,7 @@ if (!isset($_SESSION['usuario'])) {
 
          <main class="container">
      <i class='bx bx-edit wrapper'></i>
-        <form>
+        <form method="POST">
             <h1>Editar Curso</h1>
             <h5>Atualize o nome do instrumento</h5>
             
@@ -53,7 +92,7 @@ if (!isset($_SESSION['usuario'])) {
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do instrumento </b></label>
-                <input placeholder="Digite o nome do instrumento musical" type="text" id="nome" required>
+                <input name="curso" value="<?php echo $dadoscurso['Nome_curso'];?>" type="text" id="nome" pattern="[A-Za-zÀ-ÿ\s]+" required>
               <i class='bx bxs-piano'></i>
             </div>
 

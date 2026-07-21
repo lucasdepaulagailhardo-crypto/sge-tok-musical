@@ -28,16 +28,41 @@ if (!isset($_SESSION['usuario'])) {
 
      if($_SERVER['REQUEST_METHOD']=='POST'){
         $curso = htmlspecialchars($_POST['curso']);
+        
+   
 
 
-        $sql = "SELECT ID_curso FROM Curso WHERE Nome_curso = ?";
-    $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("s", $curso);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
+        $sql = "SELECT ID_curso, Status_curso
+        FROM Curso
+        WHERE Nome_curso = ?";
 
-    if ($resultado->num_rows > 0) {
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este curso já está cadastrado!</p>";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("s", $curso);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows > 0) {
+
+    $dados = $resultado->fetch_assoc();
+
+    if ($dados['Status_curso'] == 'ATIVO') {
+
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este curso já está cadastrado!</p>";
+
+    } else {
+
+        $sql = "UPDATE Curso
+                SET Status_curso = 'ATIVO'
+                WHERE ID_curso = ?";
+
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param("i", $dados['ID_curso']);
+        $stmt->execute();
+
+        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Curso reativado com sucesso!</p>";
+    }
+
     header("Location: Cadastro_curso.php");
     exit();
 }

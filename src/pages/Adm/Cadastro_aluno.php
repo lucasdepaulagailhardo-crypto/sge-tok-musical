@@ -60,11 +60,57 @@ if ($idade < 5) {
     exit();
 }
 
-        $sql = "SELECT ID_aluno FROM Aluno WHERE RG_aluno = ?";
+        $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE RG_aluno = ? OR Cpf_aluno = ?";
     $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("s", $rg);
+    $stmt->bind_param("ss", $rg,$cpf);
     $stmt->execute();
     $resultado = $stmt->get_result();
+
+    if ($resultado->num_rows > 0) {
+
+    $dados = $resultado->fetch_assoc();
+
+    if ($dados['Status_aluno'] == 'INATIVO') {
+
+        $sql = "UPDATE Aluno
+                SET Nome_aluno = ?,
+                    Telefone_aluno = ?,
+                    RG_aluno = ?,
+                    Status_aluno = 'ATIVO',
+                    Endereco_aluno = ?,
+                    Cpf_aluno = ?,
+                    Data_matricula = ?,
+                    Data_nascimento = ?,
+                    Telefone_responsavel = ?,
+                    Nome_responsavel = ?
+                WHERE ID_aluno = ?";
+
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param(
+            "sssssssssi",
+            $aluno,
+            $telefone,
+            $rg,
+            $endereco,
+            $cpf,
+            $datam,
+            $datan,
+            $responsavelt,
+            $responsaveln,
+            $dados['ID_aluno']
+        );
+
+        $stmt->execute();
+
+        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Aluno reativado com sucesso!</p>";
+        header("Location: Cadastro_aluno.php");
+        exit();
+    } else {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Já existe um aluno com este RG ou CPF.</p>";
+        header("Location: Cadastro_aluno.php");
+        exit();
+    }
+}
     
         $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  

@@ -68,6 +68,13 @@ i{
     cursor: pointer;
 }
 
+.curso-item.selecionado {
+   
+    color: rgba(231, 174, 61, 0.8);
+    background-color:rgba(190, 150, 255, 0.431);
+   
+}
+
 
 
 

@@ -45,16 +45,51 @@ rel='stylesheet'>
     $tipo = "PROF";
 }
 
-$sql = "SELECT ID_professor FROM Professor WHERE Email_professor = ?";
+$sql = "SELECT ID_professor, Status_professor FROM Professor WHERE Email_professor = ?";
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("s", $email);
 $stmt->execute();
 $resultado = $stmt->get_result();
 
 if ($resultado->num_rows > 0) {
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
-    header("Location: Cadastro_professor.php");
-    exit();
+
+    $dados = $resultado->fetch_assoc();
+
+    if ($dados['Status_professor'] == 'INATIVO') {
+
+        $sql = "UPDATE Professor
+                SET Nome_professor = ?,
+                    Telefone_professor = ?,
+                    Email_professor = ?,
+                    Senha_professor = ?,
+                    Tipo_professor = ?,
+                    Status_professor = 'ATIVO'
+                WHERE ID_professor = ?";
+
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param(
+            "sssssi",
+            $professor,
+            $telefone,
+            $email,
+            $senha,
+            $tipo,
+            $dados['ID_professor']
+        );
+
+        $stmt->execute();
+
+        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Professor reativado com sucesso!</p>";
+        header("Location: Cadastro_professor.php");
+        exit();
+
+    } else {
+
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
+        header("Location: Cadastro_professor.php");
+        exit();
+
+    }
 }
      
 

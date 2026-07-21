@@ -42,7 +42,7 @@ rel='stylesheet'>
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
         $dataMatricula = new DateTime($datam);
-$dataNascimento = new DateTime($datan);
+        $dataNascimento = new DateTime($datan);
 
 
 if ($dataMatricula < $dataNascimento) {
@@ -165,7 +165,8 @@ exit();
 
             <div class="input-box">
                     <label class="labels" for="date"><b>Data da Matrícula</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="date" name="datam" required>
+                <input placeholder="dd/mm/aaaa" type="date" id="date" name="datam"  min="2000-01-01"
+                    max="<?= date('Y-m-d') ?>" required>
                     <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">

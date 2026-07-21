@@ -71,6 +71,13 @@ rel='stylesheet'>
     </nav>
                <main>
                 <h1>Lista de alunos (Adm)</h1>
+                <?php
+if (isset($_SESSION['mensagem'])) {
+    echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+    unset($_SESSION['mensagem']);
+}
+?>
+
 <?php
 if (isset($_SESSION['mensagem'])) {
     echo $_SESSION['mensagem'];

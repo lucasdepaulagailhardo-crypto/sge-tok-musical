@@ -22,6 +22,56 @@ if (!isset($_SESSION['usuario'])) {
 </head>
 <body>
     
+    <?php 
+    
+    include('../../php/conexao.php');
+
+     if($_SERVER['REQUEST_METHOD']=='POST'){
+        $curso = htmlspecialchars($_POST['curso']);
+
+
+        $sql = "SELECT ID_curso FROM Curso WHERE Nome_curso = ?";
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("s", $curso);
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+
+    if ($resultado->num_rows > 0) {
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este curso já está cadastrado!</p>";
+    header("Location: Cadastro_curso.php");
+    exit();
+}
+    
+        $sql = "INSERT INTO Curso (Nome_curso, Status_curso)
+        VALUES (?, ?)";  
+  $status = "ATIVO";
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "ss",
+    $curso,
+    $status
+    
+);
+
+    if ($stmt->execute()) {
+
+    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+
+} else {
+
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar curso: " . $conexao->error . "</p>";
+
+}
+   
+
+header("Location: Cadastro_curso.php");
+exit();
+
+     }
+
+?>
     
       <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
@@ -46,15 +96,22 @@ if (!isset($_SESSION['usuario'])) {
 
          <main class="container">
      <i class='bx bx-music wrapper'></i>
-        <form>
+        <form method="POST">
             <h1>Cadastro de Curso</h1>
             <h5>Informe o nome do instrumento</h5>
+
+            <?php
+        if (isset($_SESSION['mensagem'])) {
+        echo $_SESSION['mensagem'];
+        unset($_SESSION['mensagem']);
+            }
+        ?>
             
             
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do instrumento </b></label>
-                <input placeholder="Digite o nome do instrumento musical" type="text" id="nome" required>
+                <input placeholder="Digite o nome do instrumento musical" name="curso" type="text" id="nome" pattern="[A-Za-zÀ-ÿ\s]+" required>
               <i class='bx bxs-piano'></i>
             </div>
 
@@ -70,6 +127,7 @@ if (!isset($_SESSION['usuario'])) {
          
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
 </body>
 
 </html>

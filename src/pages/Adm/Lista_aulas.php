@@ -40,6 +40,8 @@ if (isset($_GET['id'])) {
 
     $id = $_GET['id'];
 
+   $referencia = date("Y-m-01");
+
     $sqlInfo = "
 SELECT
     Aula.ID_aula,
@@ -47,7 +49,9 @@ SELECT
     Curso.Nome_curso,
     Aula.Dia_semana,
     Aula.Horario_inicio,
-    Aula.Horario_final
+    Aula.Horario_final,
+    Aluno.Data_matricula,
+    Pagamento.ID_pagamento
 
 FROM Aula
 
@@ -57,20 +61,30 @@ ON Aula.COD_professor = Professor.ID_professor
 INNER JOIN Curso
 ON Aula.COD_curso = Curso.ID_curso
 
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+
+LEFT JOIN Pagamento
+ON Pagamento.COD_aula = Aula.ID_aula
+AND Pagamento.Mes_referencia = ?
+
 WHERE Aula.COD_aluno = ?
+
 ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 ";
 
 
     $stmt = $conexao->prepare($sqlInfo);
 
-    $stmt->bind_param("i", $id);
+    $stmt->bind_param("si", $referencia, $id);
 
     $stmt->execute();
 
 
     $resultadoAulas = $stmt->get_result();
-    }   ?>
+    } 
+    
+    ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -173,6 +187,50 @@ onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
             <p><strong>Horário:</strong>
             <?= $aula['Horario_inicio']; ?> às <?= $aula['Horario_final']; ?>
             </p>
+
+        <?php    $dia = date("d", strtotime($aula['Data_matricula']));
+
+$anoMes = date("Y-m", strtotime($referencia));
+
+$ultimoDiaMes = date("t", strtotime($referencia));
+
+if ($dia > $ultimoDiaMes) {
+    $dia = $ultimoDiaMes;
+}
+
+$vencimento = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
+
+
+$hoje = date("Y-m-d");
+
+if ($aula['ID_pagamento']) {
+
+    $status = "PAGO";
+
+} elseif ($hoje > $vencimento) {
+
+    $status = "ATRASADO";
+
+} else {
+
+    $status = "PENDENTE";
+
+}?>
+<p><strong>Status:</strong>
+
+<?php
+
+if($status == "PAGO"){
+    echo "<span class='pago'>Pago</span>";
+}elseif($status == "PENDENTE"){
+    echo "<span class='pendente'>Pendente</span>";
+}else{
+    echo "<span class='atrasado'>Atrasado</span>";
+}
+
+?>
+
+</p>
 
             <a href="Editar_aula.php?id=<?= $aula['ID_aula']; ?>" class="edit">
         Editar

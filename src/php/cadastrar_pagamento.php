@@ -1,0 +1,162 @@
+<?php
+
+session_start();
+
+include("conexao.php");
+
+
+if($_SERVER['REQUEST_METHOD'] == "POST"){
+
+
+    $aula = htmlspecialchars($_POST['aula']);
+    $valor = htmlspecialchars($_POST['valor']);
+    $referencia = htmlspecialchars($_POST['referencia']);
+    $mesReferencia = $referencia . "-01";
+    $dataPagamento = !empty($_POST['dataPagamento']) 
+        ? $_POST['dataPagamento'] 
+        : NULL;
+
+
+
+
+    $valor = str_replace("R$", "", $valor);
+    $valor = str_replace(".", "", $valor);
+    $valor = str_replace(",", ".", $valor);
+
+
+
+   
+
+    
+$sql = "
+SELECT Aluno.Data_matricula
+FROM Aula
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aula.ID_aula = ?
+";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $aula);
+$stmt->execute();
+
+$dadosAluno = $stmt->get_result()->fetch_assoc();
+
+
+
+$diaMatricula = date(
+    "d",
+    strtotime($dadosAluno['Data_matricula'])
+);
+
+
+
+$vencimento = $referencia . "-" . $diaMatricula;
+
+
+
+
+
+        $status = "PAGO";
+
+   
+
+
+
+    
+
+    $sql = "
+    SELECT ID_pagamento
+    FROM Pagamento
+    WHERE COD_aula = ?
+    AND Mes_referencia = ?
+    ";
+
+
+    $stmt = $conexao->prepare($sql);
+
+    $stmt->bind_param(
+        "is",
+        $aula,
+        $mesReferencia
+    );
+
+
+    $stmt->execute();
+
+
+    $resultado = $stmt->get_result();
+
+
+
+    if($resultado->num_rows > 0){
+
+        $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>Esse pagamento já foi registrado!</p>";
+
+        header("Location: ../pages/Adm/Pagamento.php");
+        exit();
+
+    }
+
+
+
+
+    
+
+    $sql = "
+    INSERT INTO Pagamento
+    (
+       
+        Valor,
+        Mes_referencia,
+        Data_vencimento,
+        Data_pagamento,
+        Status_pagamento,
+        COD_aula
+    )
+
+    VALUES
+    (?,?,?,?,?,?)";
+    
+
+
+    $stmt = $conexao->prepare($sql);
+
+
+    $stmt->bind_param(
+    "dssssi",
+    $valor,
+    $mesReferencia,
+    $vencimento,
+    $dataPagamento,
+    $status,
+    $aula
+);
+
+
+
+    if($stmt->execute()){
+
+
+        $_SESSION['mensagem'] =
+        "<p class='ok' id='erro_login'>Pagamento registrado com sucesso!</p>";
+
+
+    }else{
+
+
+        $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>Erro ao registrar pagamento.</p>";
+
+    }
+
+
+
+    header("Location: ../pages/Adm/Pagamento.php");
+    exit();
+
+}
+
+
+?>

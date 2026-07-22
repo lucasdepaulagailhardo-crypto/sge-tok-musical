@@ -5,7 +5,20 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+    include('../../php/conexao.php');
+
+
+
+$sql = "SELECT ID_aluno, Nome_aluno
+        FROM Aluno
+        WHERE Status_aluno='ATIVO'
+        ORDER BY Nome_aluno";
+
+$resultadoAlunos = $conexao->query($sql);
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -39,6 +52,7 @@ if (!isset($_SESSION['usuario'])) {
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
+    
 
     <main class="payment-page">
 
@@ -48,25 +62,59 @@ if (!isset($_SESSION['usuario'])) {
             <p>Preencha os dados abaixo para confirmar o pagamento do aluno</p>
         </div>
 
-        <form class="payment-form">
 
+<?php
+
+if (isset($_SESSION['mensagem'])) {
+    echo $_SESSION['mensagem'];
+    unset($_SESSION['mensagem']);
+}
+?>
+    <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
             <div class="form-left">
                 <h3><i class='bx bx-user'></i> Aluno</h3>
                 <div class="input-box">
                     <select name="aluno" id="aluno" required>
                         <option value="">Selecione o aluno</option>
-                        <option value="aluno1">Aluno 1</option>
-                        <option value="aluno2">Aluno 2</option>
-                        <option value="aluno3">Aluno 3</option>
+
+                      <?php while($aluno = $resultadoAlunos->fetch_assoc()){ ?>
+
+
+<option value="<?= $aluno['ID_aluno']; ?>">
+
+<?= $aluno['Nome_aluno']; ?>
+
+</option>
+
+
+<?php } ?>
                     </select>
                     <i class='bx bx-chevron-down'></i>
                 </div>
+                <h3>
+<i class='bx bx-music'></i>
+Aula
+</h3>
+
+
+<div class="input-box">
+
+<select name="aula" id="aula" required>
+
+<option value="">
+Selecione a aula
+</option>
+
+
+</select>
+
+</div>
             </div>
 
             <div class="form-right">
                 <h3><i class='bx bx-money'></i> Valor</h3>
                 <div class="input-box">
-                    <input placeholder="R$ 0,00" type="text" id="valor" inputmode="decimal" required>
+                    <input placeholder="R$ 0,00" type="text" name="valor" id="valor" inputmode="decimal" required>
                     <i class='bx bx-money'></i>
                 </div>
             
@@ -74,7 +122,7 @@ if (!isset($_SESSION['usuario'])) {
            
                 <h3><i class='bx bx-calendar'></i> Referência</h3>
                 <div class="input-box">
-                    <input type="date" id="referencia" required>
+                    <input type="month" id="referencia" name="referencia" required>
                     <i class='bx bx-calendar'></i>
                 </div>
            
@@ -82,16 +130,8 @@ if (!isset($_SESSION['usuario'])) {
             
                 <h3><i class='bx bx-calendar-check'></i> Data do Pagamento</h3>
                 <div class="input-box">
-                    <input type="date" id="dataPagamento" required>
+                    <input type="date" id="dataPagamento" name="dataPagamento" >
                     <i class='bx bx-calendar-check'></i>
-                </div>
-            
-
-           
-                <h3><i class='bx bx-calendar-exclamation'></i> Vencimento</h3>
-                <div class="input-box">
-                    <input type="date" id="vencimento" required>
-                    <i class='bx bx-calendar-exclamation'></i>
                 </div>
             
         </div>
@@ -101,11 +141,15 @@ if (!isset($_SESSION['usuario'])) {
                     <i class='bx bx-check-circle'></i>
                     Confirmar Pagamento
                 </button>
-                <button type="button" class="back">
+                <button type="button" class="back" id="limpar">
                     <i class='bx bx-eraser'></i>
                     Limpar Campos
                 </button>
-                
+
+                <a  
+                href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
+              
+                </a>
             </div>
 
         </form>
@@ -113,6 +157,48 @@ if (!isset($_SESSION['usuario'])) {
     </main>
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
+    <script src="../../js/current_time.js"></script>
+    <script src="../../js/clear.js"></script>
+
+    <script>
+
+const aluno = document.getElementById("aluno");
+const aula = document.getElementById("aula");
+
+
+aluno.addEventListener("change", function(){
+
+
+let idAluno = this.value;
+
+
+aula.innerHTML = 
+'<option value="">Carregando aulas...</option>';
+
+
+
+fetch("../../php/buscar_aulas.php?id=" + idAluno)
+
+.then(resposta => resposta.text())
+
+.then(dados => {
+
+
+aula.innerHTML = 
+'<option value="">Selecione a aula</option>'
++
+dados;
+
+
+});
+
+
+});
+
+
+</script>
 
 </body>
 </html>

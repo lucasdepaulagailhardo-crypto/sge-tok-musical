@@ -4,6 +4,7 @@ const telefones = [
 ];
 
 telefones.forEach(telefone => {
+    if(telefone){
     telefone.addEventListener("input", function () {
         let valor = this.value.replace(/\D/g, "");
 
@@ -23,9 +24,10 @@ telefones.forEach(telefone => {
 
         this.value = valor;
     });
-});
+}});
 
 const cpf = document.getElementById("cpf");
+if(cpf){
 
 cpf.addEventListener("input", function () {
     let valor = this.value.replace(/\D/g, "");
@@ -39,9 +41,10 @@ cpf.addEventListener("input", function () {
     valor = valor.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3-$4");
 
     this.value = valor;
-});
+});}
 
 const rg = document.getElementById("rg");
+if(rg){
 
 rg.addEventListener("input", function () {
     let valor = this.value.toUpperCase();
@@ -66,4 +69,38 @@ rg.addEventListener("input", function () {
     }
 
     this.value = valor;
-});
+});}
+
+const valor = document.getElementById("valor");
+if(valor){
+
+valor.addEventListener("input", function () {
+
+    let numero = this.value.replace(/\D/g, "");
+
+    if (numero === "") {
+        this.value = "";
+        return;
+    }
+
+    numero = (Number(numero) / 100).toFixed(2);
+
+    numero = numero.replace(".", ",");
+
+    numero = numero.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    this.value = "R$ " + numero;
+
+});}
+
+const dataPagamento = document.getElementById("dataPagamento");
+
+if (dataPagamento && dataPagamento.value === "") {
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    dataPagamento.value = `${ano}-${mes}-${dia}`;
+}

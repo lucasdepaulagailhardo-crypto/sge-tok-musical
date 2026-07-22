@@ -50,7 +50,8 @@ ID_pagamento INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Valor DECIMAL(10,2) NOT NULL,
 Data_vencimento DATE NOT NULL,
 Data_pagamento DATE NOT NULL,
-Status_pagamento VARCHAR(8) NOT NULL,
+Mes_referencia DATE NOT NULL,
+Status_pagamento VARCHAR(10) NOT NULL,
 COD_aula INT NOT NULL,
 FOREIGN KEY (COD_aula) REFERENCES Aula(ID_aula)
 )ENGINE=INNODB;
@@ -93,8 +94,4 @@ VALUES (
 );
 
 TRUNCATE TABLE professor;
-
-ALTER TABLE Aluno
-MODIFY RG_aluno VARCHAR(12) NOT NULL UNIQUE;
-
 

@@ -26,12 +26,19 @@
 
 
 
-
 .payment p {
   color: rgba(255, 255, 255, 0.6);
   font-size: 1rem;
 }
 
+.payment-page .error,
+.payment-page .ok {
+    position: absolute;
+    top: 10vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+}
 
 .payment-form {
   max-width: 1300px;
@@ -69,6 +76,7 @@
   letter-spacing: 0.5px;
   margin-bottom: 1rem;
   font-weight: 600;
+  padding-top: 0.5rem;
 }
 
 .form-left h3 i {
@@ -110,6 +118,7 @@
 .input-box {
   width: 100%;
   position: relative;
+ 
 }
 
 .input-box input,

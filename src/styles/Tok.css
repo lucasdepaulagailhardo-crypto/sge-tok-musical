@@ -183,7 +183,7 @@ nav{
 .icon-purple { background: linear-gradient(135deg, rgb(190, 150, 255), rgb(120, 60, 250)); }
 .icon-green  { background: linear-gradient(135deg, #4ade80, #22c55e); }
 .icon-red    { background: linear-gradient(135deg, #f87171, #ef4444); }
-
+.icon-yellow {background: linear-gradient(135deg, #e107f1, #83079b);}
 .summary-info {
   display: flex;
   flex-direction: column;
@@ -205,7 +205,7 @@ nav{
   max-width: 1200px;
   margin: 0 auto 2rem auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 

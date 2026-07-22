@@ -35,7 +35,6 @@ if (!isset($_SESSION['usuario'])) {
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
             <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
-            <li><a href="Relatorio.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
@@ -126,6 +125,17 @@ if (!isset($_SESSION['usuario'])) {
                 <p>Gerencie os cursos disponíveis</p>
                 <a href="Lista_cursos.php" class="dashboard-btn">
                     Ver Cursos <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon icon-yellow">
+                    <i class='bx bx-calendar-event'></i>
+                </div>
+                <h2>Aulas</h2>
+                <p>Gerencie as aulas cadastradas</p>
+                <a href="Lista_aulas.php" class="dashboard-btn">
+                    Ver Aulas <i class='bx bx-right-arrow-alt'></i>
                 </a>
             </div>
 

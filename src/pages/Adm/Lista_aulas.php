@@ -7,27 +7,24 @@ if (!isset($_SESSION['usuario'])) {
 }
     include('../../php/conexao.php');
 
-   $sql = "
-SELECT 
-    Aula.ID_aula,
-    Aluno.Nome_aluno,
-    Professor.Nome_professor,
-    Curso.Nome_curso,
-    Aula.Dia_semana,
-    Aula.Horario_inicio,
-    Aula.Horario_final
+
+$sql = "
+SELECT DISTINCT
+    Aluno.ID_aluno,
+    Aluno.Nome_aluno
 
 FROM Aula
 
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 
-INNER JOIN Professor
-ON Aula.COD_professor = Professor.ID_professor
-
-INNER JOIN Curso
-ON Aula.COD_curso = Curso.ID_curso
+ORDER BY Aluno.Nome_aluno
 ";
+
+
+
+
+
 
 
 $stmt = $conexao->prepare($sql);
@@ -44,28 +41,25 @@ if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
     $sqlInfo = "
-    SELECT 
-        Aula.ID_aula,
-        Aluno.Nome_aluno,
-        Professor.Nome_professor,
-        Curso.Nome_curso,
-        Aula.Dia_semana,
-        Aula.Horario_inicio,
-        Aula.Horario_final
+SELECT
+    Aula.ID_aula,
+    Professor.Nome_professor,
+    Curso.Nome_curso,
+    Aula.Dia_semana,
+    Aula.Horario_inicio,
+    Aula.Horario_final
 
-    FROM Aula
+FROM Aula
 
-    INNER JOIN Aluno
-    ON Aula.COD_aluno = Aluno.ID_aluno
+INNER JOIN Professor
+ON Aula.COD_professor = Professor.ID_professor
 
-    INNER JOIN Professor
-    ON Aula.COD_professor = Professor.ID_professor
+INNER JOIN Curso
+ON Aula.COD_curso = Curso.ID_curso
 
-    INNER JOIN Curso
-    ON Aula.COD_curso = Curso.ID_curso
-
-    WHERE Aula.ID_aula = ?
-    ";
+WHERE Aula.COD_aluno = ?
+ORDER BY Aula.Dia_semana, Aula.Horario_inicio
+";
 
 
     $stmt = $conexao->prepare($sqlInfo);
@@ -75,7 +69,7 @@ if (isset($_GET['id'])) {
     $stmt->execute();
 
 
-    $aulaSelecionada = $stmt->get_result()->fetch_assoc();
+    $resultadoAulas = $stmt->get_result();
     }   ?>
 
 <!DOCTYPE html>
@@ -87,7 +81,7 @@ if (isset($_GET['id'])) {
    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/lista_aluno_professores.css">
+ <link rel="stylesheet" href="../../styles/lista_aulas.css">
 
 <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
@@ -103,13 +97,12 @@ rel='stylesheet'>
             <div class="line4"></div>
         </div>
 
-       <ul class="nav-list">
+         <ul class="nav-list">
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
             <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
-            <li><a href="Relatorio.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
@@ -138,8 +131,8 @@ if (isset($_SESSION['mensagem'])) {
                 <tbody>
                <?php while($aula = $resultado->fetch_assoc()) { ?>
 
-    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aula']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aula']; ?>'">
+   <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
+onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
 
     <td>
         <?php echo $aula['Nome_aluno']; ?>
@@ -159,39 +152,50 @@ if (isset($_SESSION['mensagem'])) {
 
             <div class="data">
 
-                     <?php if ($aulaSelecionada) { ?>
+                     <?php if (isset($resultadoAulas) && $resultadoAulas->num_rows > 0) { ?>
 
-<p><strong>Aluno(a):</strong>
-<?= $aulaSelecionada['Nome_aluno']; ?>
-</p>
+    <?php while($aula = $resultadoAulas->fetch_assoc()) { ?>
 
-<p><strong>Professor(a):</strong>
-<?= $aulaSelecionada['Nome_professor']; ?>
-</p>
+        <div class="aula">
 
-<p><strong>Curso:</strong>
-<?= $aulaSelecionada['Nome_curso']; ?>
-</p>
+            <p><strong>Professor:</strong>
+            <?= $aula['Nome_professor']; ?>
+            </p>
 
-<p><strong>Dia:</strong>
-<?= $aulaSelecionada['Dia_semana']; ?>
-</p>
+            <p><strong>Curso:</strong>
+            <?= $aula['Nome_curso']; ?>
+            </p>
 
-<p><strong>Horário início:</strong>
-<?= $aulaSelecionada['Horario_inicio']; ?>
-</p>
+            <p><strong>Dia:</strong>
+            <?= $aula['Dia_semana']; ?>
+            </p>
 
-<p><strong>Horário final:</strong>
-<?= $aulaSelecionada['Horario_final']; ?>
-</p>
+            <p><strong>Horário:</strong>
+            <?= $aula['Horario_inicio']; ?> às <?= $aula['Horario_final']; ?>
+            </p>
 
+            <a href="Editar_aula.php?id=<?= $aula['ID_aula']; ?>" class="edit">
+        Editar
+    </a>
 
+    <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>"
+       class="delete"
+       onclick="return confirm('Deseja excluir esta aula?');">
+        Excluir
+    </a>
+
+            <hr>
+
+        </div>
+
+    <?php } ?>
 
 <?php } else { ?>
 
 <p>Selecione um aluno na lista.</p>
 
 <?php } ?>
+
             </div>
 
         </div>
@@ -199,29 +203,7 @@ if (isset($_SESSION['mensagem'])) {
     </div>
     <div class= "btn">
         <a href="Cadastro_aula.php" class="add">Adicionar aula</a>
-         <?php if(isset($_GET['id'])) { ?>
-        <a href="Editar_aula.php?id=<?php echo $_GET['id']; ?>"class="edit">Editar aula</a>
-        <?php } else { ?>
-        <a href="#" class="edit" onclick="alert('Selecione um aluno primeiro!'); return false;">
-        Editar aula
-    </a>
-    <?php } ?>
-
-       <?php if(isset($_GET['id'])) { ?>
-
-<a href="../../php/delete_aula.php?id=<?php echo $_GET['id']; ?>" 
-class="delete"
-onclick="return confirm('Deseja excluir esta aula?');">
-Excluir aula
-</a>
-
-<?php } else { ?>
-
-<a href="#" class="delete" onclick="alert('Selecione um aluno primeiro!'); return false;">
-Excluir aula
-</a>
-
-<?php } ?>
+   
         </div>
 </main>
     

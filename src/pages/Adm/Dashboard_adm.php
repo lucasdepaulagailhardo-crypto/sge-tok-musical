@@ -5,8 +5,192 @@ if (!isset($_SESSION['usuario'])) {
     header("Location: Login.php");
     exit();
 }
-?>
+    include('../../php/conexao.php');
+   
 
+
+$sql = "SELECT COUNT(*) AS total
+        FROM Aluno
+        WHERE Status_aluno = 'ATIVO'";
+
+$resultado = $conexao->query($sql);
+$alunos = $resultado->fetch_assoc()['total'];
+
+
+$sql = "SELECT COUNT(*) AS total
+        FROM Professor
+        WHERE Status_professor = 'ATIVO'";
+
+$resultado = $conexao->query($sql);
+$professores = $resultado->fetch_assoc()['total'];
+
+
+
+$idProfessor = $_SESSION['id_professor'];
+
+$sql = "SELECT SUM(p.Valor) AS total
+        FROM Pagamento p
+        INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+        WHERE a.COD_professor = ?
+        AND p.Status_pagamento = 'PAGO'
+        AND MONTH(p.Data_pagamento) = MONTH(CURDATE())
+        AND YEAR(p.Data_pagamento) = YEAR(CURDATE())";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $idProfessor);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+$dados = $resultado->fetch_assoc();
+
+$recebidoMes = $dados['total'] ?? 0;
+
+
+
+
+$idProfessor = $_SESSION['id_professor'];
+
+$referencia = date("Y-m-01");
+
+$sql = "
+SELECT 
+    a.ID_aula,
+    al.Data_matricula,
+    p.ID_pagamento
+
+FROM Aula a
+
+INNER JOIN Aluno al
+ON a.COD_aluno = al.ID_aluno
+
+LEFT JOIN Pagamento p
+ON p.COD_aula = a.ID_aula
+AND p.Mes_referencia = ?
+
+WHERE a.COD_professor = ?
+";
+
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "si",
+    $referencia,
+    $idProfessor
+);
+
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+
+$atrasados = 0;
+
+
+while($aula = $resultado->fetch_assoc()){
+
+    $dia = date("d", strtotime($aula['Data_matricula']));
+
+    $anoMes = date("Y-m", strtotime($referencia));
+
+    $ultimoDia = date("t", strtotime($referencia));
+
+
+    if($dia > $ultimoDia){
+        $dia = $ultimoDia;
+    }
+
+
+    $vencimento = $anoMes . "-" . str_pad($dia,2,"0",STR_PAD_LEFT);
+
+
+    if(!$aula['ID_pagamento'] && date("Y-m-d") > $vencimento){
+
+        $atrasados++;
+
+    }
+
+}
+
+$idProfessor = $_SESSION['id_professor'];
+
+$sql = "
+SELECT 
+    al.Nome_aluno,
+    c.Nome_curso,
+    p.Valor,
+    p.Data_pagamento
+
+FROM Pagamento p
+
+INNER JOIN Aula a
+ON p.COD_aula = a.ID_aula
+
+INNER JOIN Aluno al
+ON a.COD_aluno = al.ID_aluno
+
+INNER JOIN Curso c
+ON a.COD_curso = c.ID_curso
+
+WHERE a.COD_professor = ?
+
+ORDER BY p.Data_pagamento DESC
+
+LIMIT 3
+";
+
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param("i", $idProfessor);
+
+$stmt->execute();
+
+$ultimosPagamentos = $stmt->get_result();
+
+
+$idProfessor = $_SESSION['id_professor'];
+
+$referencia = date("Y-m-01");
+
+$sql = "
+SELECT 
+    al.Nome_aluno,
+    al.Data_matricula,
+    a.ID_aula
+
+FROM Aula a
+
+INNER JOIN Aluno al
+ON a.COD_aluno = al.ID_aluno
+
+LEFT JOIN Pagamento p
+ON p.COD_aula = a.ID_aula
+AND p.Mes_referencia = ?
+
+WHERE a.COD_professor = ?
+
+
+AND p.ID_pagamento IS NULL
+
+ORDER BY al.Data_matricula
+
+LIMIT 3
+";
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "si",
+    $referencia,
+    $idProfessor
+);
+
+$stmt->execute();
+
+$vencimentos = $stmt->get_result();
+
+?>
 
 
 <!DOCTYPE html>
@@ -56,7 +240,7 @@ if (!isset($_SESSION['usuario'])) {
                     <i class='bx bx-group'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">58</span>
+                    <span class="summary-number"><?php echo $alunos; ?></span>
                     <span class="summary-label">Alunos Ativos</span>
                 </div>
             </div>
@@ -66,7 +250,7 @@ if (!isset($_SESSION['usuario'])) {
                     <i class='bx bx-chalkboard'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">6</span>
+                    <span class="summary-number"><?php echo $professores; ?></span>
                     <span class="summary-label">Professores</span>
                 </div>
             </div>
@@ -76,7 +260,7 @@ if (!isset($_SESSION['usuario'])) {
                     <i class='bx bx-check-circle'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">R$ 2.000,00</span>
+                    <span class="summary-number">R$ <?php echo number_format($recebidoMes,2,",","."); ?></span>
                     <span class="summary-label">Recebido no Mês</span>
                 </div>
             </div>
@@ -86,8 +270,8 @@ if (!isset($_SESSION['usuario'])) {
                     <i class='bx bx-error-circle'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number">7</span>
-                    <span class="summary-label">Pagamentos Pendentes</span>
+                    <span class="summary-number"><?php echo $atrasados?></span>
+                    <span class="summary-label">Pagamentos Atrasados</span>
                 </div>
             </div>
         </div>
@@ -147,40 +331,64 @@ if (!isset($_SESSION['usuario'])) {
             <div class="panel">
                 <h3><i class='bx bx-receipt'></i> Últimos Pagamentos</h3>
                 <ul class="list">
-                    <li>
-                        <span class="list-name">João Pedro</span>
-                        <span class="list-value">R$ 200,00</span>
-                        <span class="badge badge-ok">Pago</span>
-                    </li>
-                    <li>
-                        <span class="list-name">Maria Clara</span>
-                        <span class="list-value">R$ 220,00</span>
-                        <span class="badge badge-ok">Pago</span>
-                    </li>
-                    <li>
-                        <span class="list-name">Victor Hugo</span>
-                        <span class="list-value">R$ 200,00</span>
-                        <span class="badge badge-pending">Pendente</span>
-                    </li>
+                    <?php while($pagamento = $ultimosPagamentos->fetch_assoc()){ ?>
+
+<li>
+
+    <span class="list-name">
+        <?php echo $pagamento['Nome_aluno']; ?>
+    </span>
+
+
+    <span class="list-value">
+        R$ <?php echo number_format($pagamento['Valor'],2,",","."); ?>
+    </span>
+
+
+    <span class="badge badge-ok">
+        Pago
+    </span>
+
+</li>
+
+<?php } ?>
                 </ul>
             </div>
 
             <div class="panel">
                 <h3><i class='bx bx-calendar-exclamation'></i> Próximos Vencimentos</h3>
                 <ul class="list">
-                    <li>
-                        <span class="list-name">Ana Beatriz</span>
-                        <span class="list-value">15/07/2026</span>
-                    </li>
-                    <li>
-                        <span class="list-name">Pedro Henrique</span>
-                        <span class="list-value">18/07/2026</span>
-                    </li>
-                    <li>
-                        <span class="list-name">Eduardo Felipe</span>
-                        <span class="list-value">20/07/2026</span>
-                    </li>
-                </ul>
+
+<?php while($vencimento = $vencimentos->fetch_assoc()){ 
+
+    $dia = date("d", strtotime($vencimento['Data_matricula']));
+
+    $anoMes = date("Y-m");
+
+    $ultimoDia = date("t");
+
+    if($dia > $ultimoDia){
+        $dia = $ultimoDia;
+    }
+
+    $data = $anoMes . "-" . str_pad($dia,2,"0",STR_PAD_LEFT);
+
+?>
+
+<li>
+    <span class="list-name">
+        <?= $vencimento['Nome_aluno']; ?>
+    </span>
+
+    <span class="list-value">
+        <?= date("d/m/Y", strtotime($data)); ?>
+    </span>
+</li>
+
+
+<?php } ?>
+
+</ul>
             </div>
 
             <div>

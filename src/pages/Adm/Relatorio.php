@@ -5,6 +5,85 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+include('../../php/conexao.php');
+
+    $sqlCursos = "SELECT ID_curso, Nome_curso
+              FROM Curso
+              WHERE Status_curso='ATIVO'
+              ORDER BY Nome_curso";
+
+$cursos = $conexao->query($sqlCursos);
+
+    $total = 0;
+$meuTotal = 0;
+
+if(isset($_GET['curso']) && !empty($_GET['curso'])){
+
+    $idCurso = $_GET['curso'];
+    $idProfessor = $_SESSION['id_professor'];
+
+    // Faturamento da escola no curso selecionado
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_curso = ?
+            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
+            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("i", $idCurso);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $total = $dados['total'] ?? 0;
+
+    // Seu faturamento nesse curso
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_curso = ?
+            AND a.COD_professor = ?
+            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
+            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("ii", $idCurso, $idProfessor);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $meuTotal = $dados['total'] ?? 0;
+
+}else{
+
+    // Faturamento geral da escola
+    $sql = "SELECT SUM(Valor) AS total
+            FROM Pagamento
+            WHERE MONTH(Data_pagamento)=MONTH(CURDATE())
+            AND YEAR(Data_pagamento)=YEAR(CURDATE())";
+
+    $dados = $conexao->query($sql)->fetch_assoc();
+    $total = $dados['total'] ?? 0;
+
+    // Seu faturamento geral
+    $idProfessor = $_SESSION['id_professor'];
+
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_professor = ?
+            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
+            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("i", $idProfessor);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $meuTotal = $dados['total'] ?? 0;
+}
+    
+
 ?>
 
 <!DOCTYPE html>
@@ -40,6 +119,8 @@ if (!isset($_SESSION['usuario'])) {
         </ul>
     </nav>
 
+    <form method="GET">
+
     <main class="report-page">
 
         <div class="report-header">
@@ -54,14 +135,22 @@ if (!isset($_SESSION['usuario'])) {
             <div class="report-left">
                 <h3><i class='bx bxs-music'></i>Resumo por curso:</h3>
                 <div class="input-box">
-                    <select name="curso" id="curso" required>
-                        <option value="">Selecione o curso</option>
-                        <option value="curso1">Violão</option>
-                        <option value="curso2">Teclado</option>
-                        <option value="curso3">Guitarra</option>
-                        <option value="curso4">Baixo</option>
-                        <option value="curso5">Canto</option>
-                    </select>
+                   <select name="curso" id="curso" onchange="this.form.submit()">
+
+<option value="">Geral</option>
+
+<?php while($curso = $cursos->fetch_assoc()){ ?>
+
+<option
+    value="<?php echo $curso['ID_curso']; ?>"
+    <?php if(isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) echo "selected"; ?>
+>
+    <?php echo $curso['Nome_curso']; ?>
+</option>
+
+<?php } ?>
+
+</select>
                     <i class='bx bx-chevron-down'></i>
                 </div>
             </div>
@@ -69,10 +158,12 @@ if (!isset($_SESSION['usuario'])) {
 
             <div class="report-right">
                 <h3><i class='bx bx-dollar'></i></i> Faturamento geral do mês:</h3>
+                <h2>R$ <?php echo number_format($total,2,",","."); ?></h2>
                </div>
 
                 <div class="report-right">
                 <h3><i class='bx bx-dollar'></i></i> Seu faturamento do mês:</h3>
+                 <h2>R$ <?php echo number_format($meuTotal, 2, ",", "."); ?></h2>
                 </div> </div>
 
                </div>
@@ -87,6 +178,7 @@ if (!isset($_SESSION['usuario'])) {
        
 
     </main>
+    </form>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>

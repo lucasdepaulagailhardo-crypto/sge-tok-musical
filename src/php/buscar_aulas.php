@@ -23,6 +23,7 @@ INNER JOIN Professor
 ON Aula.COD_professor = Professor.ID_professor
 
 WHERE Aula.COD_aluno = ?
+AND Aula.Status_aula = 'ATIVO'
 
 ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 ";

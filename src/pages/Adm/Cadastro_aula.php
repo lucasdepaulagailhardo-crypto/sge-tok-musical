@@ -47,6 +47,72 @@ if($minutos != 50){
     exit();
 }
 
+// verifica se já existe uma aula inativa desse aluno
+
+$sql = "
+SELECT ID_aula
+FROM Aula
+WHERE COD_aluno = ?
+AND Dia_semana = ?
+AND Horario_inicio = ?
+AND Horario_final = ?
+AND Status_aula = 'INATIVO'
+";
+
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "isss",
+    $aluno,
+    $dia,
+    $inicio,
+    $final
+);
+
+
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+
+if($resultado->num_rows > 0){
+
+
+    $dados = $resultado->fetch_assoc();
+
+
+    // reativa a aula
+
+    $sql = "
+    UPDATE Aula
+    SET Status_aula='ATIVO'
+    WHERE ID_aula=?
+    ";
+
+
+    $stmt=$conexao->prepare($sql);
+
+    $stmt->bind_param(
+        "i",
+        $dados['ID_aula']
+    );
+
+
+    $stmt->execute();
+
+
+    $_SESSION['mensagem'] =
+    "<p class='ok' id='erro_login'>
+    Aula reativada com sucesso!
+    </p>";
+
+
+    header("Location: Cadastro_aula.php");
+    exit();
+
+}
+
     
 
 
@@ -56,7 +122,8 @@ $sql = "SELECT ID_aula
         WHERE COD_professor = ?
         AND Dia_semana = ?
         AND Horario_inicio < ?
-        AND Horario_final > ?";
+        AND Horario_final > ?
+        AND Status_aula = 'ATIVO'";
 
 $stmt = $conexao->prepare($sql);
 
@@ -90,7 +157,8 @@ $sql = "SELECT ID_aula
         WHERE COD_aluno = ?
         AND Dia_semana = ?
         AND Horario_inicio < ?
-        AND Horario_final > ?";
+        AND Horario_final > ?
+        AND Status_aula = 'ATIVO'";
 
 
 $stmt = $conexao->prepare($sql);
@@ -120,25 +188,27 @@ if($resultado->num_rows > 0){
 
 
 
+
     
 
     $sql = "INSERT INTO Aula
-    (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final)
+    (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final,Status_aula)
 
-    VALUES (?,?,?,?,?,?)";
+    VALUES (?,?,?,?,?,?,?)";
 
 
     $stmt = $conexao->prepare($sql);
 
-
+    $status="ATIVO";
     $stmt->bind_param(
-        "iiisss",
+        "iiissss",
         $aluno,
         $professor,
         $curso,
         $dia,
         $inicio,
-        $final
+        $final,
+        $status
     );
 
 

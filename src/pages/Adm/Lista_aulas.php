@@ -18,8 +18,9 @@ FROM Aula
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 
-ORDER BY Aluno.Nome_aluno
-";
+WHERE Aula.Status_aula = 'ATIVO'
+
+ORDER BY Aluno.Nome_aluno";
 
 
 
@@ -69,6 +70,8 @@ ON Pagamento.COD_aula = Aula.ID_aula
 AND Pagamento.Mes_referencia = ?
 
 WHERE Aula.COD_aluno = ?
+
+AND Aula.Status_aula = 'ATIVO'
 
 ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 ";

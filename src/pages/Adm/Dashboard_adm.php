@@ -68,6 +68,8 @@ ON p.COD_aula = a.ID_aula
 AND p.Mes_referencia = ?
 
 WHERE a.COD_professor = ?
+AND al.Status_aluno = 'ATIVO'
+AND a.Status_aula = 'ATIVO'
 ";
 
 
@@ -133,6 +135,8 @@ INNER JOIN Curso c
 ON a.COD_curso = c.ID_curso
 
 WHERE a.COD_professor = ?
+AND al.Status_aluno = 'ATIVO'
+AND a.Status_aula = 'ATIVO'
 
 ORDER BY p.Data_pagamento DESC
 
@@ -169,8 +173,8 @@ ON p.COD_aula = a.ID_aula
 AND p.Mes_referencia = ?
 
 WHERE a.COD_professor = ?
-
-
+AND al.Status_aluno = 'ATIVO'
+AND a.Status_aula = 'ATIVO'
 AND p.ID_pagamento IS NULL
 
 ORDER BY al.Data_matricula

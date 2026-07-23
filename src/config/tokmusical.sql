@@ -12,7 +12,7 @@ Data_matricula DATE NOT NULL,
 Data_nascimento DATE NOT NULL,
 Telefone_responsavel VARCHAR(15),
 Nome_responsavel VARCHAR(80),
-Status_aluno VARCHAR(7) NOT NULL,
+Status_aluno VARCHAR(10) NOT NULL,
 Nome_aluno VARCHAR(80) NOT NULL
 );
 
@@ -28,7 +28,7 @@ Senha_professor VARCHAR(255) NOT NULL,
 Email_professor VARCHAR(100) NOT NULL UNIQUE,
 Nome_professor VARCHAR(80) NOT NULL,
 Telefone_professor VARCHAR(15) NOT NULL,
-Status_professor VARCHAR(7) NOT NULL,
+Status_professor VARCHAR(10) NOT NULL,
 Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 );
 
@@ -37,6 +37,7 @@ ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Dia_semana VARCHAR(13) NOT NULL,
 Horario_final TIME NOT NULL,
 Horario_inicio TIME NOT NULL,
+Status_aula VARCHAR(10) NOT NULL,
 COD_aluno INT NOT NULL,
 FOREIGN KEY (COD_aluno) REFERENCES Aluno(ID_aluno),
 COD_professor INT NOT NULL, 
@@ -76,22 +77,5 @@ VALUES (
 
 
 
-INSERT INTO Professor (
-    Senha_professor,
-    Email_professor,
-    Nome_professor,
-    Telefone_professor,
-    Status_professor,
-    Tipo_professor
-)
-VALUES (
-    '12345',
-    'miguel2@email.com',
-    'Miguel Amendola',
-    '(17)99999-9999',
-    'ATIVO',
-    'PROF'
-);
 
-TRUNCATE TABLE professor;
 

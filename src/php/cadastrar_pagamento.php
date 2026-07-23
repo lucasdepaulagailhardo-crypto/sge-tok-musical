@@ -34,6 +34,7 @@ FROM Aula
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 WHERE Aula.ID_aula = ?
+AND Aula.Status_aula = 'ATIVO'
 ";
 
 $stmt = $conexao->prepare($sql);

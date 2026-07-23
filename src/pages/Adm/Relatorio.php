@@ -8,6 +8,9 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+$mes = $_GET['mes'] ?? date('m');
+$ano = $_GET['ano'] ?? date('Y');
+
     $sqlCursos = "SELECT ID_curso, Nome_curso
               FROM Curso
               WHERE Status_curso='ATIVO'
@@ -23,32 +26,43 @@ if(isset($_GET['curso']) && !empty($_GET['curso'])){
     $idCurso = $_GET['curso'];
     $idProfessor = $_SESSION['id_professor'];
 
-    // Faturamento da escola no curso selecionado
+    
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
             WHERE a.COD_curso = ?
-            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
-            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
 
     $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("i", $idCurso);
+    $stmt->bind_param(
+    "iii",
+    $idCurso,
+    $mes,
+    $ano
+);
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
     $total = $dados['total'] ?? 0;
 
-    // Seu faturamento nesse curso
+    
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
             WHERE a.COD_curso = ?
             AND a.COD_professor = ?
-            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
-            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
 
     $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("ii", $idCurso, $idProfessor);
+    $stmt->bind_param(
+    "iiii",
+    $idCurso,
+    $idProfessor,
+    $mes,
+    $ano
+);
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
@@ -56,27 +70,44 @@ if(isset($_GET['curso']) && !empty($_GET['curso'])){
 
 }else{
 
-    // Faturamento geral da escola
+    
     $sql = "SELECT SUM(Valor) AS total
-            FROM Pagamento
-            WHERE MONTH(Data_pagamento)=MONTH(CURDATE())
-            AND YEAR(Data_pagamento)=YEAR(CURDATE())";
+        FROM Pagamento
+        WHERE MONTH(Data_pagamento)=?
+        AND YEAR(Data_pagamento)=?";
 
-    $dados = $conexao->query($sql)->fetch_assoc();
-    $total = $dados['total'] ?? 0;
 
-    // Seu faturamento geral
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "ii",
+    $mes,
+    $ano
+);
+
+$stmt->execute();
+
+$dados = $stmt->get_result()->fetch_assoc();
+
+$total = $dados['total'] ?? 0;
+
+   
     $idProfessor = $_SESSION['id_professor'];
 
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
             WHERE a.COD_professor = ?
-            AND MONTH(p.Data_pagamento)=MONTH(CURDATE())
-            AND YEAR(p.Data_pagamento)=YEAR(CURDATE())";
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
 
     $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("i", $idProfessor);
+    $stmt->bind_param(
+    "iii",
+    $idProfessor,
+    $mes,
+    $ano
+);
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
@@ -151,6 +182,84 @@ if(isset($_GET['curso']) && !empty($_GET['curso'])){
 <?php } ?>
 
 </select>
+
+ <h3><i class='bx bx-calendar'></i></i></i>Mês:</h3>
+<div class="input-box">
+    
+
+    <select name="mes" onchange="this.form.submit()">
+
+        <?php
+
+        $meses = [
+            "01"=>"Janeiro",
+            "02"=>"Fevereiro",
+            "03"=>"Março",
+            "04"=>"Abril",
+            "05"=>"Maio",
+            "06"=>"Junho",
+            "07"=>"Julho",
+            "08"=>"Agosto",
+            "09"=>"Setembro",
+            "10"=>"Outubro",
+            "11"=>"Novembro",
+            "12"=>"Dezembro"
+        ];
+
+        foreach($meses as $numero => $nome){
+
+            echo "
+            <option value='$numero'";
+
+            if($mes == $numero){
+                echo " selected ";
+            }
+
+            echo ">
+                $nome
+            </option>";
+
+        }
+
+        ?>
+
+    </select>
+
+</div>
+
+
+
+<div class="input-box">
+
+    <h3><i class='bx bx-calendar-alt'></i></i></i>Ano:</h3>
+
+    <select name="ano" onchange="this.form.submit()">
+
+        <?php
+
+        $anoInicio = 2026;
+        $anoAtual = date('Y');
+
+        for($i = $anoAtual; $i >= $anoInicio; $i--){
+
+            echo "
+            <option value='$i'";
+
+            if($ano == $i){
+                echo " selected ";
+            }
+
+            echo ">
+                $i
+            </option>";
+
+        }
+
+        ?>
+
+    </select>
+
+</div>
                     <i class='bx bx-chevron-down'></i>
                 </div>
             </div>

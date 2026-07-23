@@ -133,6 +133,10 @@ Selecione a aula
                     <input type="date" id="dataPagamento" name="dataPagamento" >
                     <i class='bx bx-calendar-check'></i>
                 </div>
+                 <a  
+                href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
+              
+                </a>
             
         </div>
 
@@ -146,10 +150,7 @@ Selecione a aula
                     Limpar Campos
                 </button>
 
-                <a  
-                href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
-              
-                </a>
+               
             </div>
 
         </form>

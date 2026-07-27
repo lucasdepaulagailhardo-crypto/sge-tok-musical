@@ -4,8 +4,10 @@ session_start();
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
-
 }
+
+include('../../php/conexao.php');
+
 ?>
 
 <!DOCTYPE html>

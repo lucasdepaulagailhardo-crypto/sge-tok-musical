@@ -5,6 +5,9 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+include('../../php/conexao.php');
+
 ?>
 
 
@@ -15,7 +18,7 @@ if (!isset($_SESSION['usuario'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
-    <link rel="stylesheet" href="../../styles/Tok_professor.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
@@ -94,6 +97,40 @@ if (!isset($_SESSION['usuario'])) {
                     Ver Alunos <i class='bx bx-right-arrow-alt'></i>
                 </a>
             </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon icon-purple">
+                    <i class='bx bx-chalkboard'></i>
+                </div>
+                <h2>Professores</h2>
+                <p>Gerencie os professores cadastrados</p>
+                <a href="Lista_professores.php" class="dashboard-btn">
+                    Ver Professores <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon icon-green">
+                    <i class='bx bx-music'></i>
+                </div>
+                <h2>Cursos</h2>
+                <p>Gerencie os cursos disponíveis</p>
+                <a href="Lista_cursos.php" class="dashboard-btn">
+                    Ver Cursos <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon icon-yellow">
+                    <i class='bx bx-calendar-event'></i>
+                </div>
+                <h2>Aulas</h2>
+                <p>Gerencie as aulas cadastradas</p>
+                <a href="Lista_aulas.php" class="dashboard-btn">
+                    Ver Aulas <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
 
         </div>
 

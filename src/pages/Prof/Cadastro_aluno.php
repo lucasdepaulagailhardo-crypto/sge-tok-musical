@@ -5,6 +5,9 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+include('../../php/conexao.php');
+
 ?>
 
 <!DOCTYPE html>
@@ -26,7 +29,6 @@ rel='stylesheet'>
 
     <?php 
     
-    include('../../php/conexao.php');
 
      if($_SERVER['REQUEST_METHOD']=='POST'){
         $aluno = htmlspecialchars($_POST['aluno']);

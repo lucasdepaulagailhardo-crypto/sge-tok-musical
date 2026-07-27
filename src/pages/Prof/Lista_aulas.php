@@ -1,0 +1,274 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario'])) {
+    header("Location:../Adm/Login.php");
+    exit();
+}
+    include('../../php/conexao.php');
+
+
+$sql = "
+SELECT DISTINCT
+    Aluno.ID_aluno,
+    Aluno.Nome_aluno
+
+FROM Aula
+
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+
+ORDER BY Aluno.Nome_aluno
+";
+
+
+
+
+
+
+
+$stmt = $conexao->prepare($sql);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+
+
+$aulaSelecionada = null;
+
+if (isset($_GET['id'])) {
+
+    $id = $_GET['id'];
+
+   $referencia = date("Y-m-01");
+
+    $sqlInfo = "
+SELECT
+    Aula.ID_aula,
+    Professor.Nome_professor,
+    Curso.Nome_curso,
+    Aula.Dia_semana,
+    Aula.Horario_inicio,
+    Aula.Horario_final,
+    Aluno.Data_matricula,
+    Pagamento.ID_pagamento
+
+FROM Aula
+
+INNER JOIN Professor
+ON Aula.COD_professor = Professor.ID_professor
+
+INNER JOIN Curso
+ON Aula.COD_curso = Curso.ID_curso
+
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+
+LEFT JOIN Pagamento
+ON Pagamento.COD_aula = Aula.ID_aula
+AND Pagamento.Mes_referencia = ?
+
+WHERE Aula.COD_aluno = ?
+
+ORDER BY Aula.Dia_semana, Aula.Horario_inicio
+";
+
+
+    $stmt = $conexao->prepare($sqlInfo);
+
+    $stmt->bind_param("si", $referencia, $id);
+
+    $stmt->execute();
+
+
+    $resultadoAulas = $stmt->get_result();
+    } 
+    
+    ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de aulas</title>
+   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+rel='stylesheet'> 
+ <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+ <link rel="stylesheet" href="../../styles/lista_aulas.css">
+
+<link rel="stylesheet" href="../../styles/Tok.css">
+</head>
+<body>
+
+    
+     <nav>
+        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
+        <div class="mobile-menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+            <div class="line4"></div>
+        </div>
+
+         <ul class="nav-list">
+            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
+            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
+            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
+            <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Pagamento.php"> Pagamento</a></li>
+            <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
+            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
+        </ul>
+    </nav>
+               <main>
+                <h1>Lista de aulas (Adm)</h1>
+
+                
+<?php
+if (isset($_SESSION['mensagem'])) {
+    echo $_SESSION['mensagem'];
+    unset($_SESSION['mensagem']);
+}
+?>
+
+
+    <div class="container-students">
+        
+
+        <div class="list">
+
+            <h2>  Alunos<i class='bx bx-group'></i></h2>
+
+            <table class="table-students">
+                <tbody>
+               <?php while($aula = $resultado->fetch_assoc()) { ?>
+
+   <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
+onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
+
+    <td>
+        <?php echo $aula['Nome_aluno']; ?>
+    </td>
+
+    </tr>
+
+<?php } ?>
+    </tbody>
+            </table>
+
+        </div>
+
+        <div class="info">
+
+            <h2>Informações da aula <i class='bx bx-id-card'></i></h2>
+
+            <div class="data">
+
+                     <?php if (isset($resultadoAulas) && $resultadoAulas->num_rows > 0) { ?>
+
+    <?php while($aula = $resultadoAulas->fetch_assoc()) { ?>
+
+        <div class="aula">
+
+            <p><strong>Professor:</strong>
+            <?= $aula['Nome_professor']; ?>
+            </p>
+
+            <p><strong>Curso:</strong>
+            <?= $aula['Nome_curso']; ?>
+            </p>
+
+            <p><strong>Dia:</strong>
+            <?= $aula['Dia_semana']; ?>
+            </p>
+
+            <p><strong>Horário:</strong>
+            <?= $aula['Horario_inicio']; ?> às <?= $aula['Horario_final']; ?>
+            </p>
+
+        <?php    $dia = date("d", strtotime($aula['Data_matricula']));
+
+$anoMes = date("Y-m", strtotime($referencia));
+
+$ultimoDiaMes = date("t", strtotime($referencia));
+
+if ($dia > $ultimoDiaMes) {
+    $dia = $ultimoDiaMes;
+}
+
+$vencimento = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
+
+
+$hoje = date("Y-m-d");
+
+if ($aula['ID_pagamento']) {
+
+    $status = "PAGO";
+
+} elseif ($hoje > $vencimento) {
+
+    $status = "ATRASADO";
+
+} else {
+
+    $status = "PENDENTE";
+
+}?>
+<p><strong>Status:</strong>
+
+<?php
+
+if($status == "PAGO"){
+    echo "<span class='pago'>Pago</span>";
+}elseif($status == "PENDENTE"){
+    echo "<span class='pendente'>Pendente</span>";
+}else{
+    echo "<span class='atrasado'>Atrasado</span>";
+}
+
+?>
+
+</p>
+
+            <a href="Editar_aula.php?id=<?= $aula['ID_aula']; ?>" class="edit">
+        Editar
+    </a>
+
+    <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>"
+       class="delete"
+       onclick="return confirm('Deseja excluir esta aula?');">
+        Excluir
+    </a>
+
+            <hr>
+
+        </div>
+
+    <?php } ?>
+
+<?php } else { ?>
+
+<p>Selecione um aluno na lista.</p>
+
+<?php } ?>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class= "btn">
+        <a href="Cadastro_aula.php" class="add">Adicionar aula</a>
+   
+        </div>
+</main>
+    
+
+    <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/logout.js"></script>
+    <script src="../../js/ocult.js"></script>
+
+</body>
+</html>

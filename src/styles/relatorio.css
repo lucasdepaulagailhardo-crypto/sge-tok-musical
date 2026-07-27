@@ -69,6 +69,8 @@
   letter-spacing: 0.5px;
   margin-bottom: 1rem;
   font-weight: 600;
+  padding-top:1.5rem;
+  
 }
 
 .report-left h3 i {
@@ -83,6 +85,12 @@
     align-items: center;
     justify-content: center;
   
+}
+
+h2{
+  
+  padding-top:17% ;
+  color:rgb(32, 192, 37);
 }
 
 

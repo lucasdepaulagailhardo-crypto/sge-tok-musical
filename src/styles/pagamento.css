@@ -166,6 +166,11 @@
   pointer-events: none;
 }
 
+.form-right a{
+  max-height:7%;
+  
+}
+
 
 .payment-actions {
   grid-column: 1 / -1;

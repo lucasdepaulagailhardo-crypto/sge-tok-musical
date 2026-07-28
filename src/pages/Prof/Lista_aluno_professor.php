@@ -9,12 +9,10 @@ if (!isset($_SESSION['usuario'])) {
 $idProfessor = $_SESSION['id_professor'];
 
 $sql = "
-SELECT DISTINCT Aluno.*
+SELECT *
 FROM Aluno
-INNER JOIN Aula
-ON Aluno.ID_aluno = Aula.COD_aluno
-WHERE Aula.COD_professor = ?
-AND Aluno.Status_aluno = 'ATIVO'
+WHERE COD_professor = ?
+AND Status_aluno = 'ATIVO'
 ";
 
 $stmt = $conexao->prepare($sql);
@@ -31,12 +29,10 @@ if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
     $sqlInfo = "
-SELECT DISTINCT Aluno.*
+SELECT *
 FROM Aluno
-INNER JOIN Aula
-ON Aluno.ID_aluno = Aula.COD_aluno
-WHERE Aluno.ID_aluno = ?
-AND Aula.COD_professor = ?
+WHERE ID_aluno = ?
+AND COD_professor = ?
 ";
 
 $stmt = $conexao->prepare($sqlInfo);
@@ -106,7 +102,7 @@ if (isset($_SESSION['mensagem'])) {
                  <?php while($aluno = $resultado->fetch_assoc()) { ?>
 
     <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_alunos.php?id=<?php echo $aluno['ID_aluno']; ?>'">
+    onclick="window.location='Lista_aluno_professor.php?id=<?php echo $aluno['ID_aluno']; ?>'">
 
     <td>
         <?php echo $aluno['Nome_aluno']; ?>

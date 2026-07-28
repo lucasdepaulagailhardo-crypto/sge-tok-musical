@@ -82,12 +82,13 @@ if ($idade < 5) {
                     Data_matricula = ?,
                     Data_nascimento = ?,
                     Telefone_responsavel = ?,
-                    Nome_responsavel = ?
+                    Nome_responsavel = ?,
+                    COD_professor = ?
                 WHERE ID_aluno = ?";
 
         $stmt = $conexao->prepare($sql);
         $stmt->bind_param(
-            "sssssssssi",
+            "sssssssssii",
             $aluno,
             $telefone,
             $rg,
@@ -97,6 +98,7 @@ if ($idade < 5) {
             $datan,
             $responsavelt,
             $responsaveln,
+            $codProfessor,
             $dados['ID_aluno']
         );
 
@@ -111,15 +113,16 @@ if ($idade < 5) {
         exit();
     }
 }
+    $codProfessor = $_SESSION['id_professor'];
     
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel,COD_professor)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
   $status = "ATIVO";
 
 $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param(
-    "ssssssssss",
+    "ssssssssssi",
     $aluno,
     $telefone,
     $rg,
@@ -129,7 +132,8 @@ $stmt->bind_param(
     $datam,
     $datan,
     $responsavelt,
-    $responsaveln
+    $responsaveln,
+    $codProfessor
 );
 
 

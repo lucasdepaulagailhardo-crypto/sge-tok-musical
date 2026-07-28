@@ -2,19 +2,6 @@ CREATE DATABASE IF NOT EXISTS tokmusical;
 
 USE tokmusical;
 
-CREATE TABLE IF NOT EXISTS Aluno (
-ID_aluno INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-RG_aluno VARCHAR(12) NOT NULL UNIQUE,
-Endereco_aluno VARCHAR(50) NOT NULL,
-Cpf_aluno VARCHAR(14) NOT NULL UNIQUE,
-Telefone_aluno VARCHAR(15) NOT NULL,
-Data_matricula DATE NOT NULL,
-Data_nascimento DATE NOT NULL,
-Telefone_responsavel VARCHAR(15),
-Nome_responsavel VARCHAR(80),
-Status_aluno VARCHAR(10) NOT NULL,
-Nome_aluno VARCHAR(80) NOT NULL
-);
 
 CREATE TABLE IF NOT EXISTS Curso (
 ID_curso INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -31,6 +18,23 @@ Telefone_professor VARCHAR(15) NOT NULL,
 Status_professor VARCHAR(10) NOT NULL,
 Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS Aluno (
+ID_aluno INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+RG_aluno VARCHAR(12) NOT NULL UNIQUE,
+Endereco_aluno VARCHAR(50) NOT NULL,
+Cpf_aluno VARCHAR(14) NOT NULL UNIQUE,
+Telefone_aluno VARCHAR(15) NOT NULL,
+Data_matricula DATE NOT NULL,
+Data_nascimento DATE NOT NULL,
+Telefone_responsavel VARCHAR(15),
+Nome_responsavel VARCHAR(80),
+Status_aluno VARCHAR(10) NOT NULL,
+Nome_aluno VARCHAR(80) NOT NULL,
+COD_professor INT NOT NULL,
+FOREIGN KEY (COD_professor) REFERENCES Professor(ID_professor)
+)ENGINE=INNODB;
+
 
 CREATE TABLE IF NOT EXISTS Aula (
 ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,

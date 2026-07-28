@@ -317,7 +317,7 @@ $vencimentos = $stmt->get_result();
             </div>
 
             <div class="dashboard-card">
-                <div class="card-icon icon-yellow">
+                <div class="card-icon icon-pink">
                     <i class='bx bx-calendar-event'></i>
                 </div>
                 <h2>Aulas</h2>

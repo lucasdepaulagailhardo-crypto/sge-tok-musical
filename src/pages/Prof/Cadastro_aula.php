@@ -7,6 +7,7 @@ if (!isset($_SESSION['usuario'])) {
 }
 
 include('../../php/conexao.php');
+$idProfessor = $_SESSION['id_professor'];
 
 
 if($_SERVER['REQUEST_METHOD']=='POST'){
@@ -47,6 +48,72 @@ if($minutos != 50){
     exit();
 }
 
+
+
+$sql = "
+SELECT ID_aula
+FROM Aula
+WHERE COD_aluno = ?
+AND Dia_semana = ?
+AND Horario_inicio = ?
+AND Horario_final = ?
+AND Status_aula = 'INATIVO'
+";
+
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "isss",
+    $aluno,
+    $dia,
+    $inicio,
+    $final
+);
+
+
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+
+if($resultado->num_rows > 0){
+
+
+    $dados = $resultado->fetch_assoc();
+
+
+    
+
+    $sql = "
+    UPDATE Aula
+    SET Status_aula='ATIVO'
+    WHERE ID_aula=?
+    ";
+
+
+    $stmt=$conexao->prepare($sql);
+
+    $stmt->bind_param(
+        "i",
+        $dados['ID_aula']
+    );
+
+
+    $stmt->execute();
+
+
+    $_SESSION['mensagem'] =
+    "<p class='ok' id='erro_login'>
+    Aula reativada com sucesso!
+    </p>";
+
+
+    header("Location: Cadastro_aula.php");
+    exit();
+
+}
+
     
 
 
@@ -56,7 +123,8 @@ $sql = "SELECT ID_aula
         WHERE COD_professor = ?
         AND Dia_semana = ?
         AND Horario_inicio < ?
-        AND Horario_final > ?";
+        AND Horario_final > ?
+        AND Status_aula = 'ATIVO'";
 
 $stmt = $conexao->prepare($sql);
 
@@ -90,7 +158,8 @@ $sql = "SELECT ID_aula
         WHERE COD_aluno = ?
         AND Dia_semana = ?
         AND Horario_inicio < ?
-        AND Horario_final > ?";
+        AND Horario_final > ?
+        AND Status_aula = 'ATIVO'";
 
 
 $stmt = $conexao->prepare($sql);
@@ -120,25 +189,27 @@ if($resultado->num_rows > 0){
 
 
 
+
     
 
     $sql = "INSERT INTO Aula
-    (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final)
+    (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final,Status_aula)
 
-    VALUES (?,?,?,?,?,?)";
+    VALUES (?,?,?,?,?,?,?)";
 
 
     $stmt = $conexao->prepare($sql);
 
-
+    $status="ATIVO";
     $stmt->bind_param(
-        "iiisss",
+        "iiissss",
         $aluno,
         $professor,
         $curso,
         $dia,
         $inicio,
-        $final
+        $final,
+        $status
     );
 
 
@@ -159,6 +230,7 @@ if($resultado->num_rows > 0){
     exit();
 
 }
+
 
 ?>
 
@@ -190,14 +262,13 @@ rel='stylesheet'>
         </div>
 
           <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
    
@@ -232,7 +303,8 @@ if(isset($_SESSION['mensagem'])){
 
     $sql = "SELECT ID_aluno, Nome_aluno 
         FROM Aluno
-        WHERE Status_aluno='ATIVO'";
+        WHERE Status_aluno='ATIVO'
+        AND COD_professor='$idProfessor'";
 
     $resultado = $conexao->query($sql);
 
@@ -262,11 +334,11 @@ if(isset($_SESSION['mensagem'])){
         <label class="labels" for="professor"><b>Professor responsável</b></label>
 
         <select name="professor" id="professor" required>
-            <option value="">Selecione o professor</option>
+          
 
             
             <?php 
-                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO'";
+                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO' AND ID_professor='$idProfessor'";
                 $resultado=$conexao->query($sql);
 
                 while($professor = $resultado->fetch_assoc()){

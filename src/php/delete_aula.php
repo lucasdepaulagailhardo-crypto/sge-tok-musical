@@ -29,7 +29,11 @@ if ($stmt->execute()) {
 }
 
 
-header("Location: ../pages/Adm/Lista_aulas.php");
+if ($_SESSION['tipo'] == 'ADM') {
+    header("Location: ../pages/Adm/Lista_aulas.php");
+} else {
+    header("Location: ../pages/Prof/Lista_aulas.php");
+}
 exit();
 
 ?>

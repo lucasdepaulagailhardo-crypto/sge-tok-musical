@@ -7,6 +7,13 @@ if (!isset($_SESSION['usuario'])) {
 }
 
 include('../../php/conexao.php');
+$idProfessor = $_SESSION['id_professor'];
+
+$porPagina = 4; 
+
+$pagina = isset($_GET['pagina']) ? $_GET['pagina'] : 1;
+
+$inicio = ($pagina - 1) * $porPagina;
 
 $sql = "SELECT
     Pagamento.ID_pagamento,
@@ -16,24 +23,39 @@ $sql = "SELECT
     Pagamento.Data_vencimento,
     Curso.Nome_curso,
     Aluno.Nome_aluno
+
 FROM Pagamento
 
 INNER JOIN Aula
-    ON Pagamento.COD_aula = Aula.ID_aula
+ON Pagamento.COD_aula = Aula.ID_aula
 
 INNER JOIN Aluno
-    ON Aula.COD_aluno = Aluno.ID_aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
 
 INNER JOIN Curso
-    ON Aula.COD_curso = Curso.ID_curso
+ON Aula.COD_curso = Curso.ID_curso
+
+WHERE Aula.COD_professor = ?
 
 ORDER BY Pagamento.Mes_referencia DESC,
-         Aluno.Nome_aluno;";
+         Aluno.Nome_aluno
+
+LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "iii",
+    $idProfessor,
+    $inicio,
+    $porPagina
+);
+
+
 $stmt->execute();
 
 $resultado = $stmt->get_result();
+
 
 $pagamentoSelecionado = null;
 
@@ -47,7 +69,8 @@ if (isset($_GET['id'])) {
     $sqlInfo = "SELECT
     Pagamento.*,
     Curso.Nome_curso,
-    Aluno.Nome_aluno
+    Aluno.Nome_aluno,
+    Professor.Nome_professor
 FROM Pagamento
 
 INNER JOIN Aula
@@ -59,10 +82,14 @@ INNER JOIN Aluno
 INNER JOIN Curso
     ON Aula.COD_curso = Curso.ID_curso
 
-WHERE Pagamento.ID_pagamento = ?";
+INNER JOIN Professor
+    ON Aula.COD_professor = Professor.ID_professor
+
+WHERE Pagamento.ID_pagamento = ?
+AND Aula.COD_professor = ?";
 
     $stmt = $conexao->prepare($sqlInfo);
-   $stmt->bind_param("i", $id);
+    $stmt->bind_param("ii", $id, $idProfessor);
     $stmt->execute();
 
     $pagamentoSelecionado = $stmt->get_result()->fetch_assoc();
@@ -79,7 +106,7 @@ WHERE Pagamento.ID_pagamento = ?";
    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/lista_aluno_professores.css">
+ <link rel="stylesheet" href="../../styles/lista_pagamento.css">
 
 <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
@@ -96,18 +123,73 @@ rel='stylesheet'>
         </div>
 
           <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
                <main>
                 <h1>Lista de pagamentos </h1>
+
+   <div class="filtros">
+
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="aluno"
+        placeholder="Pesquisar aluno..."
+        value="<?php echo $_GET['aluno'] ?? ''; ?>"
+    >
+
+
+    <select name="mes">
+
+        <option value="">Todos os meses</option>
+
+        <option value="01">Janeiro</option>
+        <option value="02">Fevereiro</option>
+        <option value="03">Março</option>
+        <option value="04">Abril</option>
+        <option value="05">Maio</option>
+        <option value="06">Junho</option>
+        <option value="07">Julho</option>
+        <option value="08">Agosto</option>
+        <option value="09">Setembro</option>
+        <option value="10">Outubro</option>
+        <option value="11">Novembro</option>
+        <option value="12">Dezembro</option>
+
+    </select>
+
+
+    <select name="ano">
+
+        <option value="">Todos os anos</option>
+
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+
+    </select>
+
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+
+
+</form>
+
+</div>
 
 <?php
 
@@ -129,7 +211,7 @@ if (isset($_SESSION['mensagem'])) {
     <?php while($pagamento = $resultado->fetch_assoc()) {?>
 
     <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $pagamento['ID_pagamento']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_pagamento.php?id=<?php echo $pagamento['ID_pagamento']; ?>'">
+    onclick="window.location='Lista_pagamento.php?id=<?php echo $pagamento['ID_pagamento']; ?>&pagina=<?php echo $pagina; ?>'">
 
     <td>
         <strong><?= $pagamento['Nome_aluno']; ?></strong><br>
@@ -140,8 +222,23 @@ if (isset($_SESSION['mensagem'])) {
     </tr>
 
 <?php } ?>
+
     </tbody>
             </table>
+
+
+<div class="paginas">
+
+<a href="?pagina=<?php echo $pagina-1; ?>">
+← 
+</a>
+
+
+<a href="?pagina=<?php echo $pagina+1; ?>">
+ →
+</a>
+
+</div>
 
         </div>
 
@@ -183,6 +280,11 @@ R$ <?= number_format($pagamentoSelecionado['Valor'],2,",","."); ?>
 <?= date("d/m/Y", strtotime($pagamentoSelecionado['Data_pagamento'])); ?>
 </p>
 
+<p>
+<strong>Professor:</strong>
+<?= $pagamentoSelecionado['Nome_professor']; ?>
+</p>
+
 <?php } else { ?>
 
 <p>Selecione um pagamento.</p>
@@ -200,9 +302,10 @@ R$ <?= number_format($pagamentoSelecionado['Valor'],2,",","."); ?>
         <a href="Pagamento.php" class="add">Novo pagamento</a>
         <?php if(isset($_GET['id'])) { ?>
 
-    <a href="Editar_pagamento.php?id=<?php echo $_GET['id']; ?>" class="edit">
+    <a href="Editar_pagamento.php?id=<?php echo $_GET['id']; ?>&pagina=<?php echo $pagina; ?>" class="edit">
         Editar pagamento
     </a>
+   
 
     <?php } else { ?>
 
@@ -216,7 +319,7 @@ R$ <?= number_format($pagamentoSelecionado['Valor'],2,",","."); ?>
 
 <a href="../../php/delete_pagamento.php?id=<?php echo $_GET['id']; ?>" 
 class="delete"
-onclick="return confirm('Deseja cancelar este pagamento?');">
+onclick="return confirm('Tem certeza que deseja excluir este pagamento?\n\nEssa ação não pode ser desfeita.');">
 Cancelar pagamento
 </a>
 

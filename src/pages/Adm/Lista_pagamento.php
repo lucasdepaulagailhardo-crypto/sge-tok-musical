@@ -8,6 +8,7 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+
 $porPagina = 4; 
 
 $pagina = isset($_GET['pagina']) ? $_GET['pagina'] : 1;
@@ -62,7 +63,8 @@ if (isset($_GET['id'])) {
     $sqlInfo = "SELECT
     Pagamento.*,
     Curso.Nome_curso,
-    Aluno.Nome_aluno
+    Aluno.Nome_aluno,
+    Professor.Nome_professor
 FROM Pagamento
 
 INNER JOIN Aula
@@ -74,10 +76,13 @@ INNER JOIN Aluno
 INNER JOIN Curso
     ON Aula.COD_curso = Curso.ID_curso
 
+INNER JOIN Professor
+    ON Aula.COD_professor = Professor.ID_professor
+
 WHERE Pagamento.ID_pagamento = ?";
 
     $stmt = $conexao->prepare($sqlInfo);
-   $stmt->bind_param("i", $id);
+    $stmt->bind_param("ii", $id, $idProfessor);
     $stmt->execute();
 
     $pagamentoSelecionado = $stmt->get_result()->fetch_assoc();
@@ -267,6 +272,11 @@ R$ <?= number_format($pagamentoSelecionado['Valor'],2,",","."); ?>
 <p>
 <strong>Pagamento:</strong>
 <?= date("d/m/Y", strtotime($pagamentoSelecionado['Data_pagamento'])); ?>
+</p>
+
+<p>
+<strong>Professor:</strong>
+<?= $pagamentoSelecionado['Nome_professor']; ?>
 </p>
 
 <?php } else { ?>

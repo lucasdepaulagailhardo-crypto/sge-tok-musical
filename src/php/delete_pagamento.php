@@ -29,7 +29,10 @@ if(isset($_GET['id'])){
 
 }
 
-header("Location: ../pages/Adm/Lista_pagamento.php");
+if ($_SESSION['tipo'] == 'ADM') {
+    header("Location: ../pages/Adm/Lista_pagamento.php");
+} else {
+    header("Location: ../pages/Prof/Lista_pagamento.php");
+}
 exit();
-
 ?>

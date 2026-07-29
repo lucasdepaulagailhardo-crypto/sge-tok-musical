@@ -43,7 +43,11 @@ if ($alunoDesativado && $aulasDesativadas) {
 }
 
 
-header("Location: ../pages/Adm/Lista_alunos.php");
+if ($_SESSION['tipo'] == 'ADM') {
+    header("Location: ../pages/Adm/Lista_alunos.php");
+} else {
+    header("Location: ../pages/Prof/Lista_aluno_professor.php");
+}
 exit();
 
 ?>

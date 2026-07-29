@@ -137,14 +137,13 @@ if(!$pagamento){
         </div>
 
          <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo $_SESSION['usuario']; ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
     

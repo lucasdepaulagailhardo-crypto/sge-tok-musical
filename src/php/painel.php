@@ -43,6 +43,7 @@ if ($retorno->num_rows > 0) {
     $_SESSION['email'] = $professor['Email_professor'];
     $_SESSION['senha'] = $professor['Senha_professor'];
     $_SESSION['id_professor'] = $professor['ID_professor'];
+    $_SESSION['tipo'] = $professor['Tipo_professor'];
 
     if ($professor['Tipo_professor'] == 'ADM') {
         header("Location: ../pages/Adm/Dashboard_adm.php");

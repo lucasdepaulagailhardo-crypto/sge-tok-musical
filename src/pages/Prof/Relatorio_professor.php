@@ -8,6 +8,112 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+$mes = $_GET['mes'] ?? date('m');
+$ano = $_GET['ano'] ?? date('Y');
+
+    $sqlCursos = "SELECT ID_curso, Nome_curso
+              FROM Curso
+              WHERE Status_curso='ATIVO'
+              ORDER BY Nome_curso";
+
+$cursos = $conexao->query($sqlCursos);
+
+    $total = 0;
+$meuTotal = 0;
+
+if(isset($_GET['curso']) && !empty($_GET['curso'])){
+
+    $idCurso = $_GET['curso'];
+    $idProfessor = $_SESSION['id_professor'];
+
+    
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_curso = ?
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param(
+    "iii",
+    $idCurso,
+    $mes,
+    $ano
+);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $total = $dados['total'] ?? 0;
+
+    
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_curso = ?
+            AND a.COD_professor = ?
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param(
+    "iiii",
+    $idCurso,
+    $idProfessor,
+    $mes,
+    $ano
+);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $meuTotal = $dados['total'] ?? 0;
+
+}else{
+
+    
+    $sql = "SELECT SUM(Valor) AS total
+        FROM Pagamento
+        WHERE MONTH(Data_pagamento)=?
+        AND YEAR(Data_pagamento)=?";
+
+
+$stmt = $conexao->prepare($sql);
+
+$stmt->bind_param(
+    "ii",
+    $mes,
+    $ano
+);
+
+$stmt->execute();
+
+$dados = $stmt->get_result()->fetch_assoc();
+
+$total = $dados['total'] ?? 0;
+
+   
+    $idProfessor = $_SESSION['id_professor'];
+
+    $sql = "SELECT SUM(p.Valor) AS total
+            FROM Pagamento p
+            INNER JOIN Aula a ON p.COD_aula = a.ID_aula
+            WHERE a.COD_professor = ?
+            AND MONTH(p.Data_pagamento)=?
+            AND YEAR(p.Data_pagamento)=?";
+
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param(
+    "iii",
+    $idProfessor,
+    $mes,
+    $ano
+);
+    $stmt->execute();
+
+    $dados = $stmt->get_result()->fetch_assoc();
+    $meuTotal = $dados['total'] ?? 0;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -34,12 +140,17 @@ include('../../php/conexao.php');
         <ul class="nav-list">
             <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
+            <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
-             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-             <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
+            <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
         </ul>
     </nav>
+    
+    
+      <form method="GET">
+
 
 
     <main class="report-page">
@@ -56,14 +167,22 @@ include('../../php/conexao.php');
             <div class="report-left">
                 <h3><i class='bx bxs-music'></i>Resumo por curso:</h3>
                 <div class="input-box">
-                    <select name="curso" id="curso" required>
-                        <option value="">Selecione o curso</option>
-                        <option value="curso1">Violão</option>
-                        <option value="curso2">Teclado</option>
-                        <option value="curso3">Guitarra</option>
-                        <option value="curso4">Baixo</option>
-                        <option value="curso5">Canto</option>
-                    </select>
+                   <select name="curso" id="curso" onchange="this.form.submit()">
+
+<option value="">Geral</option>
+
+<?php while($curso = $cursos->fetch_assoc()){ ?>
+
+<option
+    value="<?php echo $curso['ID_curso']; ?>"
+    <?php if(isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) echo "selected"; ?>
+>
+    <?php echo $curso['Nome_curso']; ?>
+</option>
+
+<?php } ?>
+
+</select>
                     <i class='bx bx-chevron-down'></i>
                 </div>
             </div>
@@ -71,8 +190,9 @@ include('../../php/conexao.php');
 
         
 
-                <div class="report-right">
+                 <div class="report-right">
                 <h3><i class='bx bx-dollar'></i></i> Seu faturamento do mês:</h3>
+                 <h2>R$ <?php echo number_format($meuTotal, 2, ",", "."); ?></h2>
                 </div> </div>
 
                </div>
@@ -87,6 +207,7 @@ include('../../php/conexao.php');
        
 
     </main>
+    </form>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>

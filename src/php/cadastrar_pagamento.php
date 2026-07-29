@@ -95,8 +95,12 @@ $vencimento = $referencia . "-" . $diaMatricula;
         $_SESSION['mensagem'] =
         "<p class='error' id='erro_login'>Esse pagamento já foi registrado!</p>";
 
-        header("Location: ../pages/Adm/Pagamento.php");
-        exit();
+     if ($_SESSION['tipo'] == 'ADM') {
+    header("Location: ../pages/Adm/Pagamento.php");
+} else {
+    header("Location: ../pages/Prof/Pagamento.php");
+}
+exit();
 
     }
 
@@ -154,8 +158,13 @@ $vencimento = $referencia . "-" . $diaMatricula;
 
 
 
+   if ($_SESSION['tipo'] == 'ADM') {
     header("Location: ../pages/Adm/Pagamento.php");
-    exit();
+} else {
+    header("Location: ../pages/Prof/Pagamento.php");
+}
+exit();
+
 
 }
 

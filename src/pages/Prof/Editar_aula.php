@@ -209,7 +209,7 @@ rel='stylesheet'>
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo $_SESSION['usuario']; ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
    

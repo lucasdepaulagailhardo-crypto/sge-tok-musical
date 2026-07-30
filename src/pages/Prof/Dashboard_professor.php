@@ -12,10 +12,15 @@ $idProfessor = $_SESSION['id_professor'];
 
 
 
-$sql = "SELECT COUNT(*) AS total
-        FROM Aluno
-        WHERE Status_aluno = 'ATIVO'
-        AND COD_professor = ?";
+$sql = "
+SELECT COUNT(DISTINCT Aula.COD_aluno) AS total
+FROM Aula
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aula.COD_professor = ?
+AND Aula.Status_aula = 'ATIVO'
+AND Aluno.Status_aluno = 'ATIVO'
+";
 
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $idProfessor);

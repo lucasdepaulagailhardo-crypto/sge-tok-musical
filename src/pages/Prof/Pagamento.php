@@ -10,13 +10,20 @@ if (!isset($_SESSION['usuario'])) {
     $idProfessor = $_SESSION['id_professor'];
 
 
-$sql = "SELECT ID_aluno, Nome_aluno, COD_professor
+$sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
         FROM Aluno
-        WHERE Status_aluno='ATIVO'
-        AND COD_professor='$idProfessor'
-        ORDER BY Nome_aluno";
+        INNER JOIN Aula
+            ON Aula.COD_aluno = Aluno.ID_aluno
+        WHERE Aluno.Status_aluno = 'ATIVO'
+        AND Aula.Status_aula = 'ATIVO'
+        AND Aula.COD_professor = ?
+        ORDER BY Aluno.Nome_aluno";
 
-$resultadoAlunos = $conexao->query($sql);
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $idProfessor);
+$stmt->execute();
+
+$resultadoAlunos = $stmt->get_result();
 
 ?>
 

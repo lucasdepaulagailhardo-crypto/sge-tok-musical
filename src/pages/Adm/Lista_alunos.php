@@ -7,13 +7,31 @@ if (!isset($_SESSION['usuario'])) {
 }
     include('../../php/conexao.php');
 
-    $sql = "SELECT * FROM Aluno 
-        WHERE Status_aluno = 'ATIVO'";
+
+$porPagina = 7;
+
+$pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+if ($pagina < 1) $pagina = 1;
+
+$inicio = ($pagina - 1) * $porPagina;
+
+$sql = "SELECT * FROM Aluno 
+    WHERE Status_aluno = 'ATIVO'
+    ORDER BY Nome_aluno
+    LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
+$stmt->bind_param("ii", $inicio, $porPagina);
 $stmt->execute();
 
 $resultado = $stmt->get_result();
+
+
+$sqlTotal = "SELECT COUNT(*) as total FROM Aluno WHERE Status_aluno = 'ATIVO'";
+$resultadoTotal = $conexao->query($sqlTotal);
+$totalRegistros = $resultadoTotal->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
+
 
 
 
@@ -93,9 +111,9 @@ if (isset($_SESSION['mensagem'])) {
                <?php while($aluno = $resultado->fetch_assoc()) { ?>
 
     <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_alunos.php?id=<?php echo $aluno['ID_aluno']; ?>'">
+        onclick="window.location='Lista_alunos.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
-    <td>
+    <td>    
         <?php echo $aluno['Nome_aluno']; ?>
     </td>
 
@@ -104,6 +122,23 @@ if (isset($_SESSION['mensagem'])) {
 <?php } ?>
     </tbody>
             </table>
+
+
+<div class="paginas">
+
+    <?php if($pagina > 1){ ?>
+        <a href="?pagina=<?php echo $pagina-1; ?>">
+            ←
+        </a>
+    <?php } ?>
+
+    <?php if($pagina < $totalPaginas){ ?>
+        <a href="?pagina=<?php echo $pagina+1; ?>">
+            →
+        </a>
+    <?php } ?>
+
+</div>
 
         </div>
 
@@ -169,7 +204,7 @@ if (isset($_SESSION['mensagem'])) {
     <div class= "btn">
         <a href="Cadastro_aluno.php" class="add">Adicionar aluno</a>
          <?php if(isset($_GET['id'])) { ?>
-        <a href="Editar_aluno.php?id=<?php echo $_GET['id']; ?>"class="edit">Editar aluno</a>
+        <a href="Editar_aluno.php?id=<?php echo $_GET['id']; ?>&pagina=<?php echo $pagina; ?>" class="edit">Editar aluno</a>
         <?php } else { ?>
         <a href="#" class="edit" onclick="alert('Selecione um aluno primeiro!'); return false;">
         Editar aluno

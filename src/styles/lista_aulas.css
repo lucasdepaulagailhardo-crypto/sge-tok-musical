@@ -30,6 +30,16 @@ h1::after {
     box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
 }
 
+.paginas {
+    width: 100%;
+    font-size:32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 200px;
+   
+}
+
 i{
     color:rgb(223, 143, 44);
 }

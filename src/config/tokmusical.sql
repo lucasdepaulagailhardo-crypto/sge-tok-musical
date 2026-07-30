@@ -30,10 +30,9 @@ Data_nascimento DATE NOT NULL,
 Telefone_responsavel VARCHAR(15),
 Nome_responsavel VARCHAR(80),
 Status_aluno VARCHAR(10) NOT NULL,
-Nome_aluno VARCHAR(80) NOT NULL,
-COD_professor INT NOT NULL,
-FOREIGN KEY (COD_professor) REFERENCES Professor(ID_professor)
-)ENGINE=INNODB;
+Nome_aluno VARCHAR(80) NOT NULL
+);
+
 
 
 CREATE TABLE IF NOT EXISTS Aula (

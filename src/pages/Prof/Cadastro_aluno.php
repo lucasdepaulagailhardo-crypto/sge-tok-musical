@@ -66,16 +66,15 @@ if ($idade < 5) {
     $stmt->execute();
     $resultado = $stmt->get_result();
 
-    $codProfessor = $_SESSION['id_professor'];
 
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel,COD_professor)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
   $status = "ATIVO";
 
 $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param(
-    "ssssssssssi",
+    "ssssssssss",
     $aluno,
     $telefone,
     $rg,
@@ -85,14 +84,18 @@ $stmt->bind_param(
     $datam,
     $datan,
     $responsavelt,
-    $responsaveln,
-    $codProfessor
+    $responsaveln
+
 );
 
 
-     try {
+    try {
     $stmt->execute();
     $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+
+    header("Location: Cadastro_aula.php");
+    exit();
+
 } catch (mysqli_sql_exception $e) {
 
     if ($e->getCode() == 1062) {
@@ -100,10 +103,10 @@ $stmt->bind_param(
     } else {
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro: " . $e->getMessage() . "</p>";
     }
-}
 
-header("Location: Cadastro_aluno.php");
-exit();
+    header("Location: Cadastro_aluno.php");
+    exit();
+}
 
      }
     ?>

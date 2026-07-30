@@ -8,6 +8,13 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 
 
+$porPagina = 7;
+
+$pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+if ($pagina < 1) $pagina = 1;
+
+$inicio = ($pagina - 1) * $porPagina;
+
 $sql = "
 SELECT DISTINCT
     Aluno.ID_aluno,
@@ -20,18 +27,25 @@ ON Aula.COD_aluno = Aluno.ID_aluno
 
 WHERE Aula.Status_aula = 'ATIVO'
 
-ORDER BY Aluno.Nome_aluno";
-
-
-
-
-
-
+ORDER BY Aluno.Nome_aluno
+LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
+$stmt->bind_param("ii", $inicio, $porPagina);
 $stmt->execute();
 
 $resultado = $stmt->get_result();
+
+$sqlTotal = "
+SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
+FROM Aula
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aula.Status_aula = 'ATIVO'";
+
+$resultadoTotal = $conexao->query($sqlTotal);
+$totalRegistros = $resultadoTotal->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
 
 
 
@@ -149,7 +163,7 @@ if (isset($_SESSION['mensagem'])) {
                <?php while($aula = $resultado->fetch_assoc()) { ?>
 
    <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
-onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
+onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
     <td>
         <?php echo $aula['Nome_aluno']; ?>
@@ -160,6 +174,22 @@ onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
 <?php } ?>
     </tbody>
             </table>
+
+            <div class="paginas">
+
+    <?php if($pagina > 1){ ?>
+        <a href="?pagina=<?php echo $pagina-1; ?>">
+            ←
+        </a>
+    <?php } ?>
+
+    <?php if($pagina < $totalPaginas){ ?>
+        <a href="?pagina=<?php echo $pagina+1; ?>">
+            →
+        </a>
+    <?php } ?>
+
+</div>
 
         </div>
 

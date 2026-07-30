@@ -8,19 +8,41 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 $idProfessor = $_SESSION['id_professor'];
 
+$porPagina = 7;
+
+$pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+if ($pagina < 1) $pagina = 1;
+
+$inicio = ($pagina - 1) * $porPagina;
+
 $sql = "
-SELECT *
+SELECT DISTINCT Aluno.*
 FROM Aluno
-WHERE COD_professor = ?
-AND Status_aluno = 'ATIVO'
+INNER JOIN Aula ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aluno.Status_aluno = 'ATIVO'
+AND Aula.COD_professor = ?
+ORDER BY Aluno.Nome_aluno
+LIMIT ?, ?
 ";
 
 $stmt = $conexao->prepare($sql);
-$stmt->bind_param("i", $idProfessor);
+$stmt->bind_param("iii", $idProfessor, $inicio, $porPagina);
 $stmt->execute();
-
 $resultado = $stmt->get_result();
 
+$sqlTotal = "
+SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
+FROM Aluno
+INNER JOIN Aula ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aluno.Status_aluno = 'ATIVO'
+AND Aula.COD_professor = ?
+";
+
+$stmt = $conexao->prepare($sqlTotal);
+$stmt->bind_param("i", $idProfessor);
+$stmt->execute();
+$totalRegistros = $stmt->get_result()->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
 
 
 $alunoSelecionado = null;
@@ -28,11 +50,12 @@ $alunoSelecionado = null;
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
-    $sqlInfo = "
-SELECT *
+$sqlInfo = "
+SELECT DISTINCT Aluno.*
 FROM Aluno
-WHERE ID_aluno = ?
-AND COD_professor = ?
+INNER JOIN Aula ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aluno.ID_aluno = ?
+AND Aula.COD_professor = ?
 ";
 
 $stmt = $conexao->prepare($sqlInfo);
@@ -40,6 +63,7 @@ $stmt->bind_param("ii", $id, $idProfessor);
 $stmt->execute();
 
 $alunoSelecionado = $stmt->get_result()->fetch_assoc();
+
 }
 
 ?>
@@ -102,8 +126,9 @@ if (isset($_SESSION['mensagem'])) {
                 <tbody>
                  <?php while($aluno = $resultado->fetch_assoc()) { ?>
 
-    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_aluno_professor.php?id=<?php echo $aluno['ID_aluno']; ?>'">
+   <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='Lista_aluno_professor.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
+
 
     <td>
         <?php echo $aluno['Nome_aluno']; ?>
@@ -114,6 +139,22 @@ if (isset($_SESSION['mensagem'])) {
 <?php } ?>
     </tbody>
             </table>
+
+            <div class="paginas">
+
+    <?php if($pagina > 1){ ?>
+        <a href="?pagina=<?php echo $pagina-1; ?>">
+            ←
+        </a>
+    <?php } ?>
+
+    <?php if($pagina < $totalPaginas){ ?>
+        <a href="?pagina=<?php echo $pagina+1; ?>">
+            →
+        </a>
+    <?php } ?>
+
+</div>
 
         </div>
 

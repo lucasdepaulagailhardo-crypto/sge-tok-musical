@@ -6,7 +6,15 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
     include('../../php/conexao.php');
+    $idProfessor = $_SESSION['id_professor'];
 
+
+$porPagina = 7;
+
+$pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+if ($pagina < 1) $pagina = 1;
+
+$inicio = ($pagina - 1) * $porPagina;
 
 $sql = "
 SELECT DISTINCT
@@ -18,19 +26,31 @@ FROM Aula
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 
+WHERE Aula.Status_aula = 'ATIVO'
+AND Aula.COD_professor = ?
+
 ORDER BY Aluno.Nome_aluno
-";
-
-
-
-
-
-
+LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
+$stmt->bind_param("iii", $idProfessor, $inicio, $porPagina);
 $stmt->execute();
 
 $resultado = $stmt->get_result();
+
+$sqlTotal = "
+SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
+FROM Aula
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+WHERE Aula.Status_aula = 'ATIVO'
+AND Aula.COD_professor = ?";
+
+$stmt = $conexao->prepare($sqlTotal);
+$stmt->bind_param("i", $idProfessor);
+$stmt->execute();
+$totalRegistros = $stmt->get_result()->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
 
 
 
@@ -69,6 +89,7 @@ ON Pagamento.COD_aula = Aula.ID_aula
 AND Pagamento.Mes_referencia = ?
 
 WHERE Aula.COD_aluno = ?
+AND Aula.COD_professor = ?
 
 ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 ";
@@ -76,7 +97,7 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 
     $stmt = $conexao->prepare($sqlInfo);
 
-    $stmt->bind_param("si", $referencia, $id);
+   $stmt->bind_param("sii", $referencia, $id, $idProfessor);
 
     $stmt->execute();
 
@@ -122,7 +143,7 @@ rel='stylesheet'>
         </ul>
     </nav>
                <main>
-                <h1>Lista de aulas (Adm)</h1>
+                <h1>Lista de aulas</h1>
 
                 
 <?php
@@ -144,8 +165,8 @@ if (isset($_SESSION['mensagem'])) {
                 <tbody>
                <?php while($aula = $resultado->fetch_assoc()) { ?>
 
-   <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
-onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
+<tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
+onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
     <td>
         <?php echo $aula['Nome_aluno']; ?>
@@ -156,6 +177,22 @@ onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>'">
 <?php } ?>
     </tbody>
             </table>
+
+            <div class="paginas">
+
+    <?php if($pagina > 1){ ?>
+        <a href="?pagina=<?php echo $pagina-1; ?>">
+            ←
+        </a>
+    <?php } ?>
+
+    <?php if($pagina < $totalPaginas){ ?>
+        <a href="?pagina=<?php echo $pagina+1; ?>">
+            →
+        </a>
+    <?php } ?>
+
+</div>
 
         </div>
 

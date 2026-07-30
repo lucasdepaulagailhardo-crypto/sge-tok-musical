@@ -7,6 +7,7 @@ if (!isset($_SESSION['usuario'])) {
 }
     include('../../php/conexao.php');
     $id =$_GET['id'];
+    $idProfessor = $_SESSION['id_professor'];
 
     $sql = "SELECT 
 Aula.*,
@@ -247,18 +248,16 @@ if(isset($_SESSION['mensagem'])){
                     <label class="labels" for="professor"><b>Professor responsável</b></label>
 
         <select name="professor" id="professor" required>
-            <option value="">Selecione o professor</option>
+            
 
             
+           
             <?php 
-                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO'";
+                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO' AND ID_professor='$idProfessor'";
                 $resultado=$conexao->query($sql);
 
                 while($professor = $resultado->fetch_assoc()){
-
-                    $selected = ($professor['ID_professor'] == $dadosaula['COD_professor']) ? "selected" : "";
-
-                    echo "<option value='{$professor['ID_professor']}'$selected>
+                    echo "<option value='{$professor['ID_professor']}'>
     {$professor['Nome_professor']}
     </option>";
                 }

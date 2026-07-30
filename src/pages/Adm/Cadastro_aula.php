@@ -53,23 +53,25 @@ $sql = "
 SELECT ID_aula
 FROM Aula
 WHERE COD_aluno = ?
+AND COD_professor = ?
 AND Dia_semana = ?
 AND Horario_inicio = ?
 AND Horario_final = ?
 AND Status_aula = 'INATIVO'
+LIMIT 1
 ";
 
 
 $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param(
-    "isss",
+    "iisss",
     $aluno,
+    $professor,
     $dia,
     $inicio,
     $final
 );
-
 
 $stmt->execute();
 
@@ -82,11 +84,11 @@ if($resultado->num_rows > 0){
     $dados = $resultado->fetch_assoc();
 
 
-    // reativa a aula
+    
 
     $sql = "
     UPDATE Aula
-    SET Status_aula='ATIVO'
+    SET Status_aula='ATIVO', COD_curso=?
     WHERE ID_aula=?
     ";
 
@@ -94,7 +96,8 @@ if($resultado->num_rows > 0){
     $stmt=$conexao->prepare($sql);
 
     $stmt->bind_param(
-        "i",
+        "ii",
+        $curso,
         $dados['ID_aula']
     );
 

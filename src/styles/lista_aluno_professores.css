@@ -149,6 +149,16 @@ i{
     border-color: #e63946;
 }
 
+.paginas {
+    width: 100%;
+    font-size:32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 200px;
+   
+}
+
 
 
 .professor-item.selecionado {

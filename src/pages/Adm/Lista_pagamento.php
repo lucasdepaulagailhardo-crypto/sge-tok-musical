@@ -51,6 +51,11 @@ $stmt->execute();
 
 $resultado = $stmt->get_result();
 
+$sqlTotal = "SELECT COUNT(*) as total FROM Pagamento";
+$resultadoTotal = $conexao->query($sqlTotal);
+$totalRegistros = $resultadoTotal->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
+
 $pagamentoSelecionado = null;
 
 if (isset($_GET['id'])) {
@@ -82,7 +87,7 @@ INNER JOIN Professor
 WHERE Pagamento.ID_pagamento = ?";
 
     $stmt = $conexao->prepare($sqlInfo);
-    $stmt->bind_param("ii", $id, $idProfessor);
+    $stmt->bind_param("i", $id);
     $stmt->execute();
 
     $pagamentoSelecionado = $stmt->get_result()->fetch_assoc();
@@ -223,14 +228,17 @@ if (isset($_SESSION['mensagem'])) {
 
 <div class="paginas">
 
-<a href="?pagina=<?php echo $pagina-1; ?>">
-← 
-</a>
+    <?php if($pagina > 1){ ?>
+        <a href="?pagina=<?php echo $pagina-1; ?>">
+            ←
+        </a>
+    <?php } ?>
 
-
-<a href="?pagina=<?php echo $pagina+1; ?>">
- →
-</a>
+    <?php if($pagina < $totalPaginas){ ?>
+        <a href="?pagina=<?php echo $pagina+1; ?>">
+            →
+        </a>
+    <?php } ?>
 
 </div>
 

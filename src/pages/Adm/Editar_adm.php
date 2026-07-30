@@ -132,6 +132,7 @@ if (isset($_SESSION['mensagem'])) {
                     <label class="labels" for="senha"><b>Senha</b></label>
                 <input name="senha" value="<?php echo $_SESSION['senha']; ?>" type="password" id="senha" required minlength="6">
                     <i class="bx bx-lock-alt"></i>
+                    <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
            
@@ -149,6 +150,7 @@ if (isset($_SESSION['mensagem'])) {
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script> 
+    <script src="../../js/password.js"></script> 
 </body>
 
 </html>

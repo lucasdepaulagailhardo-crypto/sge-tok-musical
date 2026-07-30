@@ -137,6 +137,17 @@ body {
    pointer-events: none; 
 }
 
+.input-box .toggle-senha {
+  left: auto;
+  right: 0.5rem;
+  pointer-events: auto;
+  cursor: pointer;
+  background-color: transparent;
+  border-radius: 0;
+  font-size:1.6rem;
+}
+
+
 
 
 .labels{

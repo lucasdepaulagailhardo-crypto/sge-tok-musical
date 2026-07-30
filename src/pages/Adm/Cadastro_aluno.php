@@ -213,7 +213,7 @@ exit();
             </div>
             <div class="input-box">
                 <label class="labels" for="born"><b>Data de Nascimento</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>">
+                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>" required>
                 <i class='bx bx-calendar'></i>
             </div>
             <div class="input-box">

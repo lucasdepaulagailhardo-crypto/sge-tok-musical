@@ -133,6 +133,7 @@ rel='stylesheet'>
                     <label class="labels" for="senha"><b>Senha</b></label>
                 <input name="senha" value="<?php echo $dadosprofessor['Senha_professor']; ?>" type="password" id="senha" required minlength="6">
                     <i class="bx bx-lock-alt"></i>
+                    <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
               <div class="checkbox">
@@ -156,6 +157,7 @@ rel='stylesheet'>
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/maskFormatter.js"></script>
+    <script src="../../js/password.js"></script>
 
 </body>
 </html>

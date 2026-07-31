@@ -49,7 +49,7 @@ if (isset($_SESSION['nao_autenticado'])) {
                 <input type="checkbox">
                 Lembrar-me
                 </label>
-                <a href="../../php/senha.php">Esqueci a senha </a>
+                <a href="senha.php">Esqueci a senha </a>
             </div>
             <button type="submit" class="login wrapper">Entrar
                 <i class="bx bx-log-in "></i>

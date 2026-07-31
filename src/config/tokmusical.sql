@@ -60,7 +60,6 @@ COD_aula INT NOT NULL,
 FOREIGN KEY (COD_aula) REFERENCES Aula(ID_aula)
 )ENGINE=INNODB;
 
-
 INSERT INTO Professor (
     Senha_professor,
     Email_professor,
@@ -77,3 +76,21 @@ VALUES (
     'ATIVO',
     'ADM'
 );
+
+INSERT INTO Professor (
+    Senha_professor,
+    Email_professor,
+    Nome_professor,
+    Telefone_professor,
+    Status_professor,
+    Tipo_professor
+)
+VALUES (
+    '123456',
+    'josesabinoddd04@gmail.com',
+    'José Sabino',
+    '(17)38576-3079',
+    'ATIVO',
+    'PROF'
+);
+

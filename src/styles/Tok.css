@@ -10,17 +10,18 @@ a{
 a:hover{
     opacity: 0.7;
 }
-.logo{
-    font-size: 24px;
-    text-transform: uppercase;
-    letter-spacing: 4px;
+
+.logo {
+    font-size: clamp(14px, 2.2vw, 24px);
+    letter-spacing: clamp(1px, 0.3vw, 4px);
+    padding: clamp(2px, 0.4vw, 4px) clamp(5px, 0.8vw, 8px);
     border: 2px solid #ae6119c8;
-    padding: 4px 8px;
     border-radius: 8px;
     font-weight: 800;
     font-family: 'League Spartan', sans-serif;
-
+    text-transform: uppercase;
 }
+
 
 .error {
     position: absolute;
@@ -395,11 +396,23 @@ nav{
   opacity: 1;
   
 }
+@media (min-width:1000px){
+ .logo{
+      font-size:18px;
+    }
+}
 
 @media (max-width:999px){
     body{
         overflow-x:hidden ;
     }
+
+    .logo{
+      font-size:18px;
+      
+
+    }
+   
     .nav-list{
         position:absolute;
         top:8vh;
@@ -418,6 +431,8 @@ nav{
          
       
     }
+
+    
     .nav-list li{
         margin-left: 0;
         opacity: 0;

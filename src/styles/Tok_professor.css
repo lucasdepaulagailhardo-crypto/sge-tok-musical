@@ -20,6 +20,11 @@ a:hover{
     border-radius: 8px;
     font-weight: 800;
     font-family: 'League Spartan', sans-serif;
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: inline-block;
+    width: max-content;
+    flex-shrink: 0;
 
 }
 .orange{
@@ -68,11 +73,12 @@ nav{
 .nav-list{
  list-style: none;   
  display:flex;
+ align-items: center;
 }
 
 .nav-list li{
     letter-spacing: 3px;
-    margin-left: 32px;
+    margin-left: 22px;
 }
 
 .mobile-menu{
@@ -382,7 +388,7 @@ nav{
   
 }
 
-@media (max-width:999px){
+@media (max-width:1350px){
     body{
         overflow-x:hidden ;
     }

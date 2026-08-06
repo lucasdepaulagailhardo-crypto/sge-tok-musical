@@ -28,7 +28,7 @@ body {
   margin-top: 8vh;
   width: 90%;
   max-width: 1000px;
-  height: auto;        /* era: 160vw */
+  height: auto;      
   max-height: none;  
   background-color: #ffffffde;
   border: 0.2rem solid #2706fb;
@@ -179,6 +179,8 @@ body {
   gap: 0.5rem;
   transition:1s; 
   overflow: hidden;
+  white-space: nowrap;
+
 
 }
 .back:hover{
@@ -208,7 +210,7 @@ body {
 }
 @media (max-width: 480px) {
   .container h1 { font-size: 1.5rem; }
-  .logo { width: 25vw; max-width: 120px; }
+ 
 }
 
  .input-box input::placeholder {

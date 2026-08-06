@@ -18,8 +18,9 @@ if (!isset($_SESSION['usuario'])) {
 href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+ <link rel="stylesheet" href="../../styles/Tok.css">
 <link rel="stylesheet" href="../../styles/professor.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+
 
 
 

@@ -247,7 +247,7 @@ body {
 }
 @media (max-width: 480px) {
   .container h1 { font-size: 1.5rem; }
-  .logo { width: 25vw; max-width: 120px; }
+
 }
 
  .input-box input::placeholder {

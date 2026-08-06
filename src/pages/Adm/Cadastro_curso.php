@@ -17,8 +17,8 @@ if (!isset($_SESSION['usuario'])) {
     <title>Cadastro de Curso</title>
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+ <link rel="stylesheet" href="../../styles/Tok.css">
 <link rel="stylesheet" href="../../styles/curso.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
 </head>
 <body>
     

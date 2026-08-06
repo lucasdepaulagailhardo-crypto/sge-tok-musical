@@ -47,7 +47,7 @@ if($minutos != 50){
     exit();
 }
 
-// verifica se já existe uma aula inativa desse aluno
+
 
 $sql = "
 SELECT ID_aula
@@ -247,8 +247,9 @@ if($resultado->num_rows > 0){
 href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+ <link rel="stylesheet" href="../../styles/Tok.css">
 <link rel="stylesheet" href="../../styles/aulas.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+
 
 
 

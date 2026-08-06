@@ -70,12 +70,20 @@ nav{
 .nav-list{
  list-style: none;   
  display:flex;
- align-items: center;
+ align-items: flex_start;
 }
 
 .nav-list li{
     letter-spacing: 3px;
     margin-left: 22px;
+}
+.nav-list li a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.0;
+    min-height: 42px;
 }
 
 .mobile-menu{

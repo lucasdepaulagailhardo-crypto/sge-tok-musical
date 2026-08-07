@@ -58,7 +58,7 @@
   transition: 0.25s;
   display: flex;
   flex-direction: column;
-  min-height: 400px;
+  min-height: 50%;
 }
 
 .form-left:hover {
@@ -228,5 +228,11 @@
   }
   .payment-actions {
     flex-direction: column;
+  }
+}
+
+@media (max-height: 600px){
+  .payment-form{
+    height: 50%;
   }
 }

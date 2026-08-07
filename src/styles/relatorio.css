@@ -51,7 +51,7 @@
   transition: 0.25s;
   display: flex;
   flex-direction: column;
-  min-height: 400px;
+  
 }
 
 .report-left:hover {
@@ -190,8 +190,10 @@ h2{
   }
 }
 
+
 @media (max-width: 600px) {
   .report-page {
     padding: calc(8vh + 2rem) 1.5rem 3rem 1.5rem;
   }
+
 }

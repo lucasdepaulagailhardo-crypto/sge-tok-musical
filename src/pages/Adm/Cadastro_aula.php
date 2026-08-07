@@ -18,6 +18,9 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     $inicio = $_POST['inicio'];
     $final = $_POST['final'];
 
+
+    
+
    if($final <= $inicio){
 
     $_SESSION['mensagem'] =

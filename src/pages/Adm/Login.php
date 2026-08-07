@@ -44,13 +44,6 @@ if (isset($_SESSION['nao_autenticado'])) {
                     <i class="bx bx-lock-alt"></i>
                      <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
-            <div class="remember-forgot">
-                <label>
-                <input type="checkbox">
-                Lembrar-me
-                </label>
-                <a href="senha.php">Esqueci a senha </a>
-            </div>
             <button type="submit" class="login wrapper">Entrar
                 <i class="bx bx-log-in "></i>
             </button>

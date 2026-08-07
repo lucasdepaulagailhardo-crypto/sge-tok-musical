@@ -32,8 +32,13 @@ $resultadoTotal = $conexao->query($sqlTotal);
 $totalRegistros = $resultadoTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
+//Consulta sobre cursos registrados
+$sqlCursos = "SELECT * FROM Curso ORDER BY Nome_curso";
+$resultadoCursos = $conexao->query($sqlCursos);
 
-
+//Consulta sobre professores registrados
+$sqlProfessores = "SELECT * FROM Professor ORDER BY Nome_professor";
+$resultadoProfessores = $conexao->query($sqlProfessores);
 
 $alunoSelecionado = null;
 
@@ -90,6 +95,68 @@ rel='stylesheet'>
                <main>
                 <h1>Lista de alunos (Adm)</h1>
 
+                <div class="filtros">
+
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="aluno"
+        placeholder="Pesquisar aluno..."
+        value="<?php echo $_GET['aluno'] ?? ''; ?>"
+    >
+
+
+    <select name="cursos">
+
+        <option value="">Cursos</option>
+
+        <?php 
+    if ($resultadoCursos && $resultadoCursos->num_rows > 0) {
+        while ($curso = $resultadoCursos->fetch_assoc()) {
+            // Mantém a opção selecionada caso já tenha sido enviada via GET
+            $selected = (isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) ? 'selected' : '';
+            
+            echo "<option value='" . $curso['ID_curso'] . "' $selected>" 
+                 . htmlspecialchars($curso['Nome_curso']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <select name="professores">
+
+        <option value="">Professor</option>
+        
+
+        <?php 
+    if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
+        while ($professor = $resultadoProfessores->fetch_assoc()) {
+            // Mantém a opção selecionada caso já tenha sido enviada via GET
+            $selected = (isset($_SESSION['id_professor']) == $professor['ID_professor']) ? 'selected' : '';
+            
+            echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
+                 . htmlspecialchars($professor['Nome_professor']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+</form>
+</div>
                 
 <?php
 if (isset($_SESSION['mensagem'])) {
@@ -97,7 +164,6 @@ if (isset($_SESSION['mensagem'])) {
     unset($_SESSION['mensagem']);
 }
 ?>
-
 
     <div class="container-students">
         

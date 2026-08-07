@@ -135,8 +135,7 @@ rel='stylesheet'>
         <?php 
     if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
         while ($professor = $resultadoProfessores->fetch_assoc()) {
-            // Mantém a opção selecionada caso já tenha sido enviada via GET
-            $selected = (isset($_SESSION['id_professor']) == $professor['ID_professor']) ? 'selected' : '';
+            $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
             
             echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
                  . htmlspecialchars($professor['Nome_professor']) 

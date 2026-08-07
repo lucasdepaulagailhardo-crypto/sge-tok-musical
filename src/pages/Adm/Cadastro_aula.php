@@ -364,7 +364,7 @@ if(isset($_SESSION['mensagem'])){
         <label class="labels" for="curso"><b>Instrumento</b></label>
 
         <select name="curso" id="curso" required>
-            <option value="">Selecione o instrumento</option>
+            <option value="">Selecione o curso</option>
 
            
             <?php 

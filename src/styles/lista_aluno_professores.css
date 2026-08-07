@@ -179,7 +179,6 @@ i{
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    
 }
 
 .filtros input,
@@ -189,9 +188,8 @@ i{
     border: none;
     border-radius: 6px;
     font-size: 13px;
+    
 }
-
-
 
 
 .filtros button {

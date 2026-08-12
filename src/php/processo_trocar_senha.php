@@ -31,7 +31,7 @@ if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
     die("As Senhas Prencisam ser iguais");
 }
 
-$senha_hash = senha_hash($_POST["senha"], PASSWORD_DEFAULT);
+$senha_hash = password_hash($_POST["senha"], PASSWORD_DEFAULT);
 
 $sql = "UPDATE Professor
         SET Senha_professor = ?,

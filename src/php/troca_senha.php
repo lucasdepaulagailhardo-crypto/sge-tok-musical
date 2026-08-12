@@ -24,8 +24,6 @@ if ($usuario == null){
 if (strtotime($usuario["token_hash_expiracao"]) <= time()){
     die("token foi Expirado");
 }
-
-echo "O Token é valido e não foi Expirado";
 ?>
 
 <!DOCTYPE html>
@@ -44,7 +42,7 @@ rel='stylesheet'>
     
     <main class="container">
         <i class="bx bx-user wrapper"></i>
-        <form action="../../php/processo_trocar_senha.php" method="POST">
+        <form action="processo_trocar_senha.php" method="POST">
             <h1>Troca de Senha</h1>
             <h5>Preencha os Campos Para Mudar Sua Senha</h5>
 

@@ -7,14 +7,14 @@ require __DIR__ . "/../vendor/autoload.php";
 
 $mail = new PHPMailer(true);
 
-// $mail -> SMTPDebug = SMTP::DEBUG_SERVER;
+$mail -> SMTPDebug = SMTP::DEBUG_SERVER;
 $mail -> isSMTP();
 $mail -> SMTPAuth = true;
 $mail -> Host = "smtp.gmail.com";
 $mail -> SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 $mail -> Port = 587;
-$mail -> Username = "your-user@gmail.com";
-$mail -> Password = "your-password";
+$mail -> Username = "josesabinoddd04@gmail.com";
+$mail -> Password = "mpzdyvsbmdvveydr";
 $mail -> isHtml(true);
 
 return $mail;

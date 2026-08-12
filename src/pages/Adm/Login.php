@@ -43,7 +43,9 @@ if (isset($_SESSION['nao_autenticado'])) {
                 <input placeholder="Digite sua senha" type="password" id="senha" name="senha" required>
                     <i class="bx bx-lock-alt"></i>
                      <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
+                     
             </div>
+            
             <button type="submit" class="login wrapper">Entrar
                 <i class="bx bx-log-in "></i>
             </button>

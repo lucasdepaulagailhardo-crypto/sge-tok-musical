@@ -39,6 +39,39 @@ body {
 }
 
 
+.aluno-pesquisa {
+    position: relative;
+}
+
+#resultados-alunos {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.resultado-aluno {
+    padding: 12px;
+    cursor: pointer;
+    color: #222;
+}
+
+.resultado-aluno:hover {
+    background: #eee;
+}
+
+.sem-resultado {
+    padding: 12px;
+    color: #777;
+}
+
 
 .container {
   margin-top: 8vh;
@@ -197,7 +230,9 @@ body {
 
 
 
-.input-box select {
+.input-box select,
+.input-box input[type="text"],
+.input-box input[type="time"] {
     width: 100%;
     padding: 1rem 1rem 1rem 2.8rem;
     font-size: 1rem;
@@ -205,17 +240,20 @@ body {
     border-radius: 0.5rem;
     background: transparent;
     color: #000;
-    cursor: pointer;
-    
+    box-sizing: border-box;
 }
 
 
-.input-box select:hover {
+.input-box select:hover,
+.input-box input[type="text"]:hover,
+.input-box input[type="time"]:hover {
     box-shadow: 0 0 8px #530fff;
 }
 
 
-.input-box select:focus {
+.input-box select:focus,
+.input-box input[type="text"]:focus,
+.input-box input[type="time"]:focus {
     outline: none;
     border-color: #530fff;
     box-shadow:

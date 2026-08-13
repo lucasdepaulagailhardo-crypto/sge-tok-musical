@@ -140,6 +140,19 @@
   color: rgba(255, 255, 255, 0.4);
 }
 
+
+.input-box input[type="date"]::-webkit-calendar-picker-indicator,
+.input-box input[type="month"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5%;   
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
 .input-box input:not([type="date"]) {
   cursor: text;
 }

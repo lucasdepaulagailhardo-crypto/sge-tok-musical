@@ -9,7 +9,7 @@ if (!isset($_SESSION['usuario'])) {
 include('../../php/conexao.php');
 
 
-$porPagina = 4; 
+$porPagina = 2; 
 
 $pagina = isset($_GET['pagina']) ? $_GET['pagina'] : 1;
 

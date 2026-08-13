@@ -62,8 +62,8 @@ i{
     color:rgb(223, 143, 44);
 }
 
-.table-courses tbody tr:hover {
-    background: rgba(190,150,255,.08);
+.table-courses tbody tr:hover:not(.selecionado) {
+    background: rgba(190, 150, 255, .08);
     transform: scale(1.01);
     cursor: pointer;
 }

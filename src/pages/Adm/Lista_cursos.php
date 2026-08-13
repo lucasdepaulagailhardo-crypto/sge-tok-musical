@@ -80,7 +80,7 @@ if (isset($_SESSION['mensagem'])) {
     <div class="container-courses">
         
 
-        <div class="list">
+        <div class="list" data-selecionavel data-param-nome="id">
 
 
             <h2>  Cursos <i class='bx bx-library'></i></h2>
@@ -89,8 +89,8 @@ if (isset($_SESSION['mensagem'])) {
                 <tbody>
                     <?php while($curso = $resultado->fetch_assoc()) { ?>
 
-    <tr class="curso-item <?php echo (isset($_GET['id']) && $_GET['id'] == $curso['ID_curso']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_cursos.php?id=<?php echo $curso['ID_curso']; ?>'">
+    <tr class="curso-item item-selecionavel <?php echo (isset($_GET['id']) && $_GET['id'] == $curso['ID_curso']) ? 'selecionado' : ''; ?>"
+    data-id="<?php echo $curso['ID_curso']; ?>">
 
     <td>
         <?php echo $curso['Nome_curso']; ?>
@@ -110,33 +110,22 @@ if (isset($_SESSION['mensagem'])) {
     </div>
      <div class= "btn">
         <a href="Cadastro_curso.php" class="add">Adicionar curso</a>
-        <?php if(isset($_GET['id'])) { ?>
-        <a href="Editar_curso.php?id=<?php echo $_GET['id']; ?>" class="edit">
-        Editar curso
-    </a>
-    <?php } else { ?>
 
-    <a href="#" class="edit" onclick="alert('Selecione um curso primeiro!'); return false;">
-        Editar curso
-    </a>
 
-    <?php } ?>
-
-      <?php if(isset($_GET['id'])) { ?>
-
-<a href="../../php/delete_curso.php?id=<?php echo $_GET['id']; ?>" 
-class="delete"
-onclick="return confirm('Deseja desativar este curso?');">
-Excluir curso
+      <a href="<?php echo isset($_GET['id']) ? 'Editar_curso.php?id=' . $_GET['id'] : '#'; ?>"
+   class="edit"
+   data-url-template="Editar_curso.php?id={id}"
+   <?php echo !isset($_GET['id']) ? "onclick=\"alert('Selecione um curso primeiro!'); return false;\"" : ''; ?>>
+    Editar curso
 </a>
 
-<?php } else { ?>
-
-<a href="#" class="delete" onclick="alert('Selecione um curso primeiro!'); return false;">
-Excluir curso
+<a href="<?php echo isset($_GET['id']) ? '../../php/delete_curso.php?id=' . $_GET['id'] : '#'; ?>"
+   class="delete"
+   data-url-template="../../php/delete_curso.php?id={id}"
+   data-confirm-msg="Deseja desativar este curso?"
+   <?php echo !isset($_GET['id']) ? "onclick=\"alert('Selecione um curso primeiro!'); return false;\"" : ''; ?>>
+    Excluir curso
 </a>
-
-<?php } ?>
         </div>
  
 </main>
@@ -145,6 +134,7 @@ Excluir curso
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
+    <script src="../../js/select_item.js"></script>
 
 </body>
 </html>

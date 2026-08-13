@@ -79,25 +79,21 @@ if (isset($_SESSION['mensagem'])) {
 ?>
     <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
             <div class="form-left">
-                <h3><i class='bx bx-user'></i> Aluno</h3>
-                <div class="input-box">
-                    <select name="aluno" id="aluno" required>
-                        <option value="">Selecione o aluno</option>
 
-                      <?php while($aluno = $resultadoAlunos->fetch_assoc()){ ?>
+               <div class="input-box aluno-pesquisa">
+        
 
 
-<option value="<?= $aluno['ID_aluno']; ?>">
+    <label class="labels" for="pesquisa_aluno"><h3>  <i class='bx bx-user'></i> Aluno</h3></label>
 
-<?= $aluno['Nome_aluno']; ?>
+    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"required>
 
-</option>
+    <input type="hidden" name="aluno" id="aluno">
 
+   
 
-<?php } ?>
-                    </select>
-                    <i class='bx bx-chevron-down'></i>
-                </div>
+    <div id="resultados-alunos"></div>
+</div>
                 <h3>
 <i class='bx bx-music'></i>
 Aula
@@ -169,6 +165,7 @@ Selecione a aula
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
     <script src="../../js/clear.js"></script>
+    <script src="../../js/search_student_pay.js"></script>
 
     <script>
 

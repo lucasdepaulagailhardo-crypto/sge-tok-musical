@@ -2,6 +2,7 @@ const pesquisaAluno = document.getElementById('pesquisa_aluno');
 const alunoId = document.getElementById('aluno');
 const resultados = document.getElementById('resultados-alunos');
 
+
 pesquisaAluno.addEventListener('input', function() {
 
     const nome = this.value.trim();
@@ -21,10 +22,27 @@ pesquisaAluno.addEventListener('input', function() {
             resultados.innerHTML = "";
 
             if (alunos.length === 0) {
-                resultados.innerHTML = 
+                resultados.innerHTML =
                     "<div class='sem-resultado'>Nenhum aluno encontrado</div>";
 
                 resultados.style.display = "block";
+                return;
+            }
+
+            // Se digitou o nome completo, seleciona automaticamente
+            const alunoExato = alunos.find(
+                aluno => aluno.Nome_aluno.toLowerCase() === nome.toLowerCase()
+            );
+
+            if (alunoExato) {
+
+                alunoId.value = alunoExato.ID_aluno;
+
+                alunoId.dispatchEvent(new Event("change"));
+
+                resultados.innerHTML = "";
+                resultados.style.display = "none";
+
                 return;
             }
 
@@ -40,6 +58,8 @@ pesquisaAluno.addEventListener('input', function() {
 
                     pesquisaAluno.value = aluno.Nome_aluno;
                     alunoId.value = aluno.ID_aluno;
+
+                    alunoId.dispatchEvent(new Event("change"));
 
                     resultados.innerHTML = "";
                     resultados.style.display = "none";

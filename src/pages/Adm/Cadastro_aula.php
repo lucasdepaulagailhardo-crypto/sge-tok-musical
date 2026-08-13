@@ -19,7 +19,27 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     $final = $_POST['final'];
 
 
-    
+$sql = "SELECT ID_aluno
+        FROM Aluno
+        WHERE ID_aluno = ?
+        AND Status_aluno = 'ATIVO'";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $aluno);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows == 0) {
+
+    $_SESSION['mensagem'] =
+    "<p class='error' id='erro_login'>
+        Selecione um aluno válido!
+    </p>";
+
+    header("Location: Cadastro_aula.php");
+    exit();
+}
 
    if($final <= $inicio){
 

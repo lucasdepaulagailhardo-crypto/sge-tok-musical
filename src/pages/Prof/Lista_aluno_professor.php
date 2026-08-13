@@ -8,7 +8,7 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 $idProfessor = $_SESSION['id_professor'];
 
-$porPagina = 7;
+$porPagina = 4;
 
 $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
 if ($pagina < 1) $pagina = 1;
@@ -106,6 +106,68 @@ rel='stylesheet'>
 
                <main>
                 <h1>Lista de alunos</h1>
+
+                 <div class="filtros">
+
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="aluno"
+        placeholder="Pesquisar aluno..."
+        value="<?php echo $_GET['aluno'] ?? ''; ?>"
+    >
+
+
+    <select name="cursos">
+
+        <option value="">Cursos</option>
+
+        <?php 
+    if ($resultadoCursos && $resultadoCursos->num_rows > 0) {
+        while ($curso = $resultadoCursos->fetch_assoc()) {
+            // Mantém a opção selecionada caso já tenha sido enviada via GET
+            $selected = (isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) ? 'selected' : '';
+            
+            echo "<option value='" . $curso['ID_curso'] . "' $selected>" 
+                 . htmlspecialchars($curso['Nome_curso']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <select name="professores">
+
+        <option value="">Professor</option>
+        
+
+        <?php 
+    if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
+        while ($professor = $resultadoProfessores->fetch_assoc()) {
+            $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
+            
+            echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
+                 . htmlspecialchars($professor['Nome_professor']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+</form>
+</div>
 
                 <?php
 if (isset($_SESSION['mensagem'])) {

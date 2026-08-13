@@ -440,7 +440,7 @@ nav{
 }
 
 
-/* Responsivo */
+
 @media (max-width: 1000px) {
   .summary-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -464,3 +464,25 @@ nav{
     padding: calc(8vh + 1.5rem) 1.2rem 3rem 1.2rem;
   }
 }
+
+@media (max-width: 1400px) {
+
+    html {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 1400px) {
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: 1.5px;
+        padding: 2px 5px;
+        border-radius: 6px;
+    }
+
+    
+
+
+  }

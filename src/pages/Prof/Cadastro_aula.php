@@ -19,6 +19,28 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     $inicio = $_POST['inicio'];
     $final = $_POST['final'];
 
+    $sql = "SELECT ID_aluno
+        FROM Aluno
+        WHERE ID_aluno = ?
+        AND Status_aluno = 'ATIVO'";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $aluno);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+if ($resultado->num_rows == 0) {
+
+    $_SESSION['mensagem'] =
+    "<p class='error' id='erro_login'>
+        Selecione um aluno válido!
+    </p>";
+
+    header("Location: Cadastro_aula.php");
+    exit();
+}
+
    if($final <= $inicio){
 
     $_SESSION['mensagem'] =
@@ -296,40 +318,17 @@ if(isset($_SESSION['mensagem'])){
             
            <div class="form-grid">
 
-    <div class="input-box">
-        <label class="labels" for="aluno"><b>Aluno</b></label>
+         <div class="input-box aluno-pesquisa">
+    <label class="labels" for="pesquisa_aluno"><b>Aluno</b></label>
 
-        <select name="aluno" id="aluno" required>
-            <option value="">Selecione o aluno</option>
+    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"required>
 
-            <?php
+    <input type="hidden" name="aluno" id="aluno">
 
-    $sql = "SELECT ID_aluno, Nome_aluno 
-        FROM Aluno
-        WHERE Status_aluno='ATIVO'";
+    <i class='bx bx-user'></i>
 
-    $resultado = $conexao->query($sql);
-
-
-   while($aluno = $resultado->fetch_assoc()){
-
-    echo "
-
-    <option value='{$aluno['ID_aluno']}'>
-    {$aluno['Nome_aluno']}
-    </option>
-
-";
-
-}
-
-?>
-
-
-        </select>
-
-        <i class='bx bx-user'></i>
-    </div>
+    <div id="resultados-alunos"></div>
+</div>
 
 
     <div class="input-box">
@@ -360,7 +359,7 @@ if(isset($_SESSION['mensagem'])){
         <label class="labels" for="curso"><b>Instrumento</b></label>
 
         <select name="curso" id="curso" required>
-            <option value="">Selecione o instrumento</option>
+            <option value="">Selecione o curso</option>
 
            
             <?php 
@@ -446,6 +445,7 @@ if(isset($_SESSION['mensagem'])){
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
+    <script src="../../js/search_student.js"></script>
 
 </body>
 

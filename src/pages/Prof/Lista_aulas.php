@@ -9,7 +9,7 @@ if (!isset($_SESSION['usuario'])) {
     $idProfessor = $_SESSION['id_professor'];
 
 
-$porPagina = 7;
+$porPagina = 4;
 
 $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
 if ($pagina < 1) $pagina = 1;

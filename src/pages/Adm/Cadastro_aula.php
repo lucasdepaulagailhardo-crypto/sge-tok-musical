@@ -1,6 +1,12 @@
 <?php
 session_start();
 
+
+$inf = $_SESSION['dados_aula'] ?? [];
+
+unset($_SESSION['dados_aula']);
+
+
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
@@ -31,6 +37,7 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 
 if ($resultado->num_rows == 0) {
+    $_SESSION['dados_aula'] = $_POST;
 
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>
@@ -43,6 +50,7 @@ if ($resultado->num_rows == 0) {
 
    if($final <= $inicio){
 
+    $_SESSION['dados_aula'] = $_POST;
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>O horário final deve ser maior que o horário inicial!</p>";
 
@@ -62,6 +70,7 @@ $minutos = ($duracao->h * 60) + $duracao->i;
 
 
 if($minutos != 50){
+    $_SESSION['dados_aula'] = $_POST;
 
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>A aula deve ter exatamente 50 minutos!</p>";
@@ -167,6 +176,7 @@ $resultado = $stmt->get_result();
 
 
 if($resultado->num_rows > 0){
+    $_SESSION['dados_aula'] = $_POST;
 
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>Esse professor já possui uma aula nesse horário!</p>";
@@ -203,7 +213,7 @@ $resultado = $stmt->get_result();
 
 
 if($resultado->num_rows > 0){
-
+    $_SESSION['dados_aula'] = $_POST;
     $_SESSION['mensagem'] =
     "<p class='error'>Esse aluno já possui uma aula nesse horário!</p>";
 
@@ -244,7 +254,7 @@ if($resultado->num_rows > 0){
         "<p class='ok' id='erro_login'>Aula cadastrada com sucesso!</p>";
 
     }else{
-
+    $_SESSION['dados_aula'] = $_POST;
         $_SESSION['mensagem'] =
         "<p class='error' id='erro_login'>Erro ao cadastrar aula!</p>";
 
@@ -323,9 +333,9 @@ if(isset($_SESSION['mensagem'])){
     <div class="input-box aluno-pesquisa">
     <label class="labels" for="pesquisa_aluno"><b>Aluno</b></label>
 
-    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"required>
+    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"    value="<?= htmlspecialchars($inf['nome_aluno'] ?? '') ?>"required>
 
-    <input type="hidden" name="aluno" id="aluno">
+    <input type="hidden" name="aluno" id="aluno" value="<?= htmlspecialchars($inf['aluno'] ?? '') ?>">
 
     <i class='bx bx-user'></i>
 
@@ -345,10 +355,16 @@ if(isset($_SESSION['mensagem'])){
                 $resultado=$conexao->query($sql);
 
                 while($professor = $resultado->fetch_assoc()){
-                    echo "<option value='{$professor['ID_professor']}'>
-    {$professor['Nome_professor']}
+
+    $selecionado = ($inf['professor'] ?? '') == $professor['ID_professor']
+        ? 'selected'
+        : '';
+
+    echo "<option value='{$professor['ID_professor']}' $selecionado>
+        {$professor['Nome_professor']}
     </option>";
-                }
+}
+                
             ?>
 
         </select>
@@ -369,10 +385,16 @@ if(isset($_SESSION['mensagem'])){
             $resultado = $conexao->query($sql);
 
             while($curso = $resultado->fetch_assoc()){
-                echo "<option value='{$curso['ID_curso']}'>
-    {$curso['Nome_curso']}
+
+    $selecionado = ($inf['curso'] ?? '') == $curso['ID_curso']
+        ? 'selected'
+        : '';
+
+    echo "<option value='{$curso['ID_curso']}' $selecionado>
+        {$curso['Nome_curso']}
     </option>";
-            }
+}
+            
         ?>
         </select>
 
@@ -386,13 +408,37 @@ if(isset($_SESSION['mensagem'])){
 
         <select name="dia" id="dia" required>
 
-            <option value="">Selecione o dia</option>
-            <option value="Segunda-feira">Segunda-feira</option>
-            <option value="Terça-feira">Terça-feira</option>
-            <option value="Quarta-feira">Quarta-feira</option>
-            <option value="Quinta-feira">Quinta-feira</option>
-            <option value="Sexta-feira">Sexta-feira</option>
-            <option value="Sábado">Sábado</option>
+           <option value="">Selecione o dia</option>
+
+<option value="Segunda-feira"
+    <?= ($inf['dia'] ?? '') == 'Segunda-feira' ? 'selected' : '' ?>>
+    Segunda-feira
+</option>
+
+<option value="Terça-feira"
+    <?= ($inf['dia'] ?? '') == 'Terça-feira' ? 'selected' : '' ?>>
+    Terça-feira
+</option>
+
+<option value="Quarta-feira"
+    <?= ($inf['dia'] ?? '') == 'Quarta-feira' ? 'selected' : '' ?>>
+    Quarta-feira
+</option>
+
+<option value="Quinta-feira"
+    <?= ($inf['dia'] ?? '') == 'Quinta-feira' ? 'selected' : '' ?>>
+    Quinta-feira
+</option>
+
+<option value="Sexta-feira"
+    <?= ($inf['dia'] ?? '') == 'Sexta-feira' ? 'selected' : '' ?>>
+    Sexta-feira
+</option>
+
+<option value="Sábado"
+    <?= ($inf['dia'] ?? '') == 'Sábado' ? 'selected' : '' ?>>
+    Sábado
+</option>
 
         </select>
 
@@ -408,6 +454,7 @@ if(isset($_SESSION['mensagem'])){
         <input 
         type="time" 
         id="inicio" 
+        value="<?= htmlspecialchars($inf['inicio'] ?? '') ?>"
         name="inicio"
         required>
 
@@ -423,6 +470,7 @@ if(isset($_SESSION['mensagem'])){
         <input 
         type="time" 
         id="final" 
+        value="<?= htmlspecialchars($inf['final'] ?? '') ?>"
         name="final"
         required>
 

@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+$inf = $_SESSION['dados_professor'] ?? [];
+
+unset($_SESSION['dados_professor']);
+
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
@@ -85,6 +89,7 @@ if ($resultado->num_rows > 0) {
         exit();
 
     } else {
+        $_SESSION['dados_professor'] = $_POST;
 
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
         header("Location: Cadastro_professor.php");
@@ -115,6 +120,7 @@ if ($resultado->num_rows > 0) {
     $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
 
 } else {
+    $_SESSION['dados_professor'] = $_POST;
 
     $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
 
@@ -168,30 +174,34 @@ if (isset($_SESSION['mensagem'])) {
            
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" required pattern="[A-Za-zÀ-ÿ\s]+">
+                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" 
+                 value="<?= htmlspecialchars($inf['professor'] ?? '') ?>" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
 
                  <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" 
+                 value="<?= htmlspecialchars($inf['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
                  </div>
                   <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email" name="email" required>
+                <input placeholder="Digite seu email" type="email" id="email" name="email" 
+                 value="<?= htmlspecialchars($inf['email'] ?? '') ?>" required>
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
                     <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha" name="senha" required minlength="6">
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha" 
+                 value="<?= htmlspecialchars($inf['senha'] ?? '') ?>" required minlength="6">
                     <i class="bx bx-lock-alt"></i>
                     <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
             <div class="checkbox">
                 <label class="labels" ><b>Habilitar como administrador</b></label> 
-                <input type="checkbox" id="adm" name="tipo">
+                <input type="checkbox" id="adm" name="tipo" <?= isset($inf['tipo']) && $inf['tipo'] === 'ADM' ? 'checked' : '' ?>>
             </div>
            
         

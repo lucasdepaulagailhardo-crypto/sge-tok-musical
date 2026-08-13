@@ -110,7 +110,7 @@ rel='stylesheet'>
 <body>
 
       <nav>
-        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
+        <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>

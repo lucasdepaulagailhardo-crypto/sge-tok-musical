@@ -3,7 +3,7 @@ session_start();
 
 include("conexao.php");
 
-$usuario = $_POST["u"];
+$email = trim($_POST['email']);
 $senha = $_POST["s"];
 
 $sql = "SELECT * FROM Professor WHERE Email_professor = ?";
@@ -17,16 +17,16 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 
 if($resultado->num_rows > 0){
-    $professor = $resultado->fetch_assoc();
+    $dados = $resultado->fetch_assoc();
 
-    if(password_verify($senha, $professor["senha"])){
+    if(password_verify($senha, $dados["senha"])){
 
-    $_SESSION['usuario'] = $professor['Nome_professor'];
-    $_SESSION['telefone'] = $professor['Telefone_professor'];
-    $_SESSION['email'] = $professor['Email_professor'];
-    $_SESSION['senha'] = $professor['Senha_professor'];
-    $_SESSION['id_professor'] = $professor['ID_professor'];
-    $_SESSION['tipo'] = $professor['Tipo_professor'];
+    $_SESSION['usuario'] = $dados['Nome_professor'];
+    $_SESSION['telefone'] = $dados['Telefone_professor'];
+    $_SESSION['email'] = $dados['Email_professor'];
+    $_SESSION['senha'] = $dados['Senha_professor'];
+    $_SESSION['id_professor'] = $dados['ID_professor'];
+    $_SESSION['tipo'] = $dados['Tipo_professor'];
     
 
     echo "ok";

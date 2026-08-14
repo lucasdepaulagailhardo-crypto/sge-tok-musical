@@ -1,6 +1,6 @@
 <?php
-
 session_start();
+
 require_once("conexao.php");
 
 if (empty($_POST['email']) || empty($_POST['senha'])) {

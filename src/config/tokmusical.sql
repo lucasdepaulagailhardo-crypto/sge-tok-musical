@@ -94,6 +94,8 @@ VALUES (
     'PROF'
 );
 
+/* Senha pós alteração de senha (Hash): 12345678 */
+
 ALTER TABLE Professor 
 	ADD token_hash VARCHAR(64) NULL DEFAULT NULL,
 	ADD token_hash_expiracao DATETIME DEFAULT NULL,

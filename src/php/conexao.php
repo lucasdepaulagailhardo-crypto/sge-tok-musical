@@ -5,14 +5,12 @@ $usuario = "root";
 $senha = "";
 $banco = "tokmusical";
 
-$conexao = new mysqli($host, $usuario, $senha, $banco, 3306);
+$conexao = new mysqli($host, $usuario, $senha, $banco, 3308);
 
 if($conexao->connect_error){
 
     die("Erro na conexão: ". $conexao->connect_error);
 }
-
-
 
 function nomeExibido($nomeCompleto) {
 

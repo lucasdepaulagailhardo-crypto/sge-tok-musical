@@ -19,7 +19,7 @@ $ano = $_GET['ano'] ?? date('Y');
 $cursos = $conexao->query($sqlCursos);
 
     $total = 0;
-$meuTotal = 0;
+    $meuTotal = 0;
 
 if(isset($_GET['curso']) && !empty($_GET['curso'])){
 

@@ -119,7 +119,7 @@ Selecione a aula
            
                 <h3><i class='bx bx-calendar'></i> Referência</h3>
                 <div class="input-box">
-                    <input type="month" id="referencia" name="referencia" required>
+                    <input type="month" id="referencia" name="referencia"  min="2026-01" required>
                     <i class='bx bx-calendar'></i>
                 </div>
            

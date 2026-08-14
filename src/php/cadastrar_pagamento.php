@@ -11,10 +11,77 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
     $aula = htmlspecialchars($_POST['aula']);
     $valor = htmlspecialchars($_POST['valor']);
     $referencia = htmlspecialchars($_POST['referencia']);
-    $mesReferencia = $referencia . "-01";
     $dataPagamento = !empty($_POST['dataPagamento']) 
         ? $_POST['dataPagamento'] 
         : NULL;
+
+    
+
+$minReferencia = '2026-01';
+
+
+// Não permite referência anterior a janeiro de 2026
+if ($referencia < $minReferencia) {
+
+    $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>
+            A referência não pode ser anterior a janeiro de 2026.
+        </p>";
+
+    if ($_SESSION['tipo'] == 'ADM') {
+        header("Location: ../pages/Adm/Pagamento.php");
+    } else {
+        header("Location: ../pages/Prof/Pagamento.php");
+    }
+
+    exit();
+}
+
+
+
+if (empty($dataPagamento)) {
+
+    $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>
+            Informe a data do pagamento.
+        </p>";
+
+    if ($_SESSION['tipo'] == 'ADM') {
+        header("Location: ../pages/Adm/Pagamento.php");
+    } else {
+        header("Location: ../pages/Prof/Pagamento.php");
+    }
+
+    exit();
+}
+
+
+
+$mesPagamento = date(
+    'Y-m',
+    strtotime($dataPagamento)
+);
+
+
+
+if ($referencia > $mesPagamento) {
+
+    $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>
+            A referência não pode ser posterior ao mês do pagamento.
+        </p>";
+
+    if ($_SESSION['tipo'] == 'ADM') {
+        header("Location: ../pages/Adm/Pagamento.php");
+    } else {
+        header("Location: ../pages/Prof/Pagamento.php");
+    }
+
+    exit();
+}
+
+
+$mesReferencia = $referencia . "-01";
 
 
 
@@ -53,6 +120,9 @@ $diaMatricula = date(
 
 
 $vencimento = $referencia . "-" . $diaMatricula;
+
+
+
 
 
 

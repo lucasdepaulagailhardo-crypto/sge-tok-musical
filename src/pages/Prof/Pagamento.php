@@ -36,6 +36,7 @@ $resultadoAlunos = $stmt->get_result();
     <title>Registro de Pagamento</title>
     <link rel="stylesheet" href="../../styles/Tok.css">
     <link rel="stylesheet" href="../../styles/pagamento.css">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
@@ -80,19 +81,26 @@ if (isset($_SESSION['mensagem'])) {
     <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
             <div class="form-left">
 
-               <div class="input-box aluno-pesquisa">
-        
+              <div class="input-box aluno-pesquisa">
 
+    <label class="labels" for="aluno">
+        <h3><i class='bx bx-user'></i> Aluno</h3>
+    </label>
 
-    <label class="labels" for="pesquisa_aluno"><h3>  <i class='bx bx-user'></i> Aluno</h3></label>
+    <select name="aluno" id="aluno" required>
 
-    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"required>
+        <option value="">Selecione o aluno</option>
 
-    <input type="hidden" name="aluno" id="aluno">
+        <?php while ($aluno = $resultadoAlunos->fetch_assoc()) { ?>
 
-   
+            <option value="<?php echo $aluno['ID_aluno']; ?>">
+                <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
+            </option>
 
-    <div id="resultados-alunos"></div>
+        <?php } ?>
+
+    </select>
+
 </div>
                 <h3>
 <i class='bx bx-music'></i>
@@ -125,7 +133,7 @@ Selecione a aula
            
                 <h3><i class='bx bx-calendar'></i> Referência</h3>
                 <div class="input-box">
-                    <input type="month" id="referencia" name="referencia" required>
+                    <input type="month" id="referencia" name="referencia"  min="2026-01" required>
                     <i class='bx bx-calendar'></i>
                 </div>
            
@@ -165,8 +173,7 @@ Selecione a aula
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
     <script src="../../js/clear.js"></script>
-    <script src="../../js/search_student_pay.js"></script>
-
+   
     <script>
 
 const aluno = document.getElementById("aluno");
@@ -203,6 +210,16 @@ dados;
 });
 
 
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+new TomSelect("#aluno", {
+    placeholder: "Selecione ou pesquise o aluno...",
+    searchField: ["text"],
+    allowEmptyOption: true
+});
 </script>
 
 </body>

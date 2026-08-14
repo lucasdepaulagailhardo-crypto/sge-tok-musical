@@ -39,39 +39,67 @@ body {
 }
 
 
-.aluno-pesquisa {
-    position: relative;
+
+
+.aluno-pesquisa .ts-wrapper {
+    width: 100%;
 }
 
-#resultados-alunos {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
+.aluno-pesquisa .ts-control {
     width: 100%;
-    background: white;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    max-height: 200px;
-    overflow-y: auto;
+    min-height: 3.35rem;
+    padding: 1rem 1rem 1rem 2.8rem !important;
+    font-size: 1rem;
+    border: 0.15rem solid rgba(55, 15, 255, 0.328) !important;
+    border-radius: 0.5rem;
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+}
+
+.aluno-pesquisa .ts-control:hover {
+    box-shadow: 0 0 8px #530fff !important;
+}
+
+.aluno-pesquisa .ts-control.focus {
+    border-color: #530fff !important;
+    box-shadow:
+        0 0 5px #530fff,
+        0 0 15px #530fff !important;
+}
+
+.aluno-pesquisa .ts-control input {
+    color: #000 !important;
+    font-size: 1rem;
+}
+
+.aluno-pesquisa .ts-control input::placeholder {
+    color: #000;
+    opacity: 0.6;
+}
+
+.aluno-pesquisa .ts-dropdown {
+    background: white !important;
+    border: 0.15rem solid rgba(55, 15, 255, 0.328) !important;
+    border-radius: 0.5rem;
+    color: #000 !important;
     z-index: 1000;
 }
 
-.resultado-aluno {
-    padding: 12px;
-    cursor: pointer;
-    color: #222;
+.aluno-pesquisa .ts-dropdown .option {
+    padding: 0.8rem 1rem;
+    color: #000 !important;
 }
 
-.resultado-aluno:hover {
-    background: #eee;
+.aluno-pesquisa .ts-dropdown .option:hover,
+.aluno-pesquisa .ts-dropdown .active {
+    background: #eee !important;
+    color: #000 !important;
 }
 
-.sem-resultado {
-    padding: 12px;
-    color: #777;
+.aluno-pesquisa .ts-control .item {
+    color: #000 !important;
 }
-
 
 .container {
   margin-top: 8vh;
@@ -134,6 +162,53 @@ body {
   margin: 1rem 0;
   position: relative;
 }
+
+
+.input-box1 {
+  width: 100%;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.input-box1 i {
+  position: absolute;
+  left: 0.5rem;
+  top: 63%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background-color: #5b24e857;
+  border-radius: 0.3rem;
+  pointer-events: none;
+}
+
+.input-box1 select {
+  width: 100%;
+  height: 3.35rem;      
+  padding: 1rem 2.5rem 1rem 2.8rem; 
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.input-box1 select:hover {
+  box-shadow: 0 0 8px #530fff;
+}
+
+.input-box1 select:focus {
+  outline: none;
+  border-color: #530fff;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff;
+}
+
+.input-box1 select option {
+  color: black;
+}
+
 
 .input-box i {
   position: absolute;
@@ -226,6 +301,7 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.2rem 1.5rem;
+    align-items: start;
 }
 
 

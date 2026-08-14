@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once("conexao.php");
+include("conexao.php");
 
 if (empty($_POST['email']) || empty($_POST['senha'])) {
 
@@ -12,8 +12,6 @@ $_SESSION['empty'] =true;
 
 $email = htmlspecialchars($_POST['email']);
 $senha = htmlspecialchars($_POST['senha']);
-
- 
 
 $sql = "SELECT * FROM Professor WHERE Email_professor = ?";
 $stmt = $conexao->prepare($sql);
@@ -26,6 +24,10 @@ if ($retorno->num_rows > 0) {
 
     $professor = $retorno->fetch_assoc();
 
+    $_SESSION['senha'] = $professor['Senha_professor'];
+    $senhaCorreta = password_verify($senha, $_SESSION['senha']);
+
+
     if ($professor['Status_professor'] == 'INATIVO') {
 
     $_SESSION['nao_autenticado'] = true;
@@ -36,7 +38,7 @@ if ($retorno->num_rows > 0) {
 
 }
     
-   if ($senha == $professor['Senha_professor']) {
+   if ($senhaCorreta == $professor['Senha_professor']) {
 
     $_SESSION['usuario'] = $professor['Nome_professor'];
     $_SESSION['telefone'] = $professor['Telefone_professor'];

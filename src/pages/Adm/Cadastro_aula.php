@@ -1,11 +1,9 @@
 <?php
 session_start();
 
-
 $inf = $_SESSION['dados_aula'] ?? [];
 
 unset($_SESSION['dados_aula']);
-
 
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
@@ -13,6 +11,7 @@ if (!isset($_SESSION['usuario'])) {
 }
 
 include('../../php/conexao.php');
+$idProfessor = $_SESSION['id_professor'];
 
 
 if($_SERVER['REQUEST_METHOD']=='POST'){
@@ -24,8 +23,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
     $inicio = $_POST['inicio'];
     $final = $_POST['final'];
 
-
-$sql = "SELECT ID_aluno
+    $sql = "SELECT ID_aluno
         FROM Aluno
         WHERE ID_aluno = ?
         AND Status_aluno = 'ATIVO'";
@@ -51,6 +49,7 @@ if ($resultado->num_rows == 0) {
    if($final <= $inicio){
 
     $_SESSION['dados_aula'] = $_POST;
+
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>O horário final deve ser maior que o horário inicial!</p>";
 
@@ -70,8 +69,8 @@ $minutos = ($duracao->h * 60) + $duracao->i;
 
 
 if($minutos != 50){
-    $_SESSION['dados_aula'] = $_POST;
 
+    $_SESSION['dados_aula'] = $_POST;
     $_SESSION['mensagem'] =
     "<p class='error' id='erro_login'>A aula deve ter exatamente 50 minutos!</p>";
 
@@ -254,7 +253,8 @@ if($resultado->num_rows > 0){
         "<p class='ok' id='erro_login'>Aula cadastrada com sucesso!</p>";
 
     }else{
-    $_SESSION['dados_aula'] = $_POST;
+        $_SESSION['dados_aula'] = $_POST;
+
         $_SESSION['mensagem'] =
         "<p class='error' id='erro_login'>Erro ao cadastrar aula!</p>";
 
@@ -277,19 +277,18 @@ if($resultado->num_rows > 0){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Aula</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
+href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'rel='stylesheet'> 
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/Tok.css">
 <link rel="stylesheet" href="../../styles/aulas.css">
-
+<link rel="stylesheet" href="../../styles/Tok.css">
 
 
 
 </head>
 <body>
          <nav>
-        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
+        <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -298,14 +297,13 @@ rel='stylesheet'>
         </div>
 
           <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
+            <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
    
@@ -330,41 +328,68 @@ if(isset($_SESSION['mensagem'])){
             
            <div class="form-grid">
 
-    <div class="input-box aluno-pesquisa">
-    <label class="labels" for="pesquisa_aluno"><b>Aluno</b></label>
+         <div class="input-box aluno-pesquisa">
+    
 
-    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"    value="<?= htmlspecialchars($inf['nome_aluno'] ?? '') ?>"required>
+    <div class="input-box">
 
-    <input type="hidden" name="aluno" id="aluno" value="<?= htmlspecialchars($inf['aluno'] ?? '') ?>">
+    <label class="labels" for="aluno">
+        <b>Aluno</b>
+        
+    </label>
+
+    <select name="aluno" id="aluno" required>
+
+        <option value="">Selecione o aluno</option>
+
+        <?php
+
+        $sql = "
+            SELECT ID_aluno, Nome_aluno
+            FROM Aluno
+            WHERE Status_aluno = 'ATIVO'
+            ORDER BY Nome_aluno
+        ";
+
+        $resultado = $conexao->query($sql);
+
+        while ($aluno = $resultado->fetch_assoc()) {
+
+            echo "
+                <option value='{$aluno['ID_aluno']}'>
+                    " . htmlspecialchars($aluno['Nome_aluno']) . "
+                </option>
+            ";
+        }
+
+        ?>
+
+    </select>
 
     <i class='bx bx-user'></i>
 
-    <div id="resultados-alunos"></div>
+    
+
+</div>
 </div>
 
 
-    <div class="input-box">
+    <div class="input-box1">
         <label class="labels" for="professor"><b>Professor responsável</b></label>
 
         <select name="professor" id="professor" required>
-            <option value="">Selecione o professor</option>
+          
 
             
             <?php 
-                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO'";
+                $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO' AND ID_professor='$idProfessor'";
                 $resultado=$conexao->query($sql);
 
                 while($professor = $resultado->fetch_assoc()){
-
-    $selecionado = ($inf['professor'] ?? '') == $professor['ID_professor']
-        ? 'selected'
-        : '';
-
-    echo "<option value='{$professor['ID_professor']}' $selecionado>
-        {$professor['Nome_professor']}
+                    echo "<option value='{$professor['ID_professor']}'>
+    {$professor['Nome_professor']}
     </option>";
-}
-                
+                }
             ?>
 
         </select>
@@ -386,15 +411,14 @@ if(isset($_SESSION['mensagem'])){
 
             while($curso = $resultado->fetch_assoc()){
 
-    $selecionado = ($inf['curso'] ?? '') == $curso['ID_curso']
+            $selecionado = ($inf['curso'] ?? '') == $curso['ID_curso']
         ? 'selected'
         : '';
 
-    echo "<option value='{$curso['ID_curso']}' $selecionado>
-        {$curso['Nome_curso']}
+                echo "<option value='{$curso['ID_curso']}' $selecionado>
+    {$curso['Nome_curso']}
     </option>";
-}
-            
+            }
         ?>
         </select>
 
@@ -408,9 +432,9 @@ if(isset($_SESSION['mensagem'])){
 
         <select name="dia" id="dia" required>
 
-           <option value="">Selecione o dia</option>
+        <option value="">Selecione o dia</option>
 
-<option value="Segunda-feira"
+           <option value="Segunda-feira"
     <?= ($inf['dia'] ?? '') == 'Segunda-feira' ? 'selected' : '' ?>>
     Segunda-feira
 </option>
@@ -453,8 +477,8 @@ if(isset($_SESSION['mensagem'])){
 
         <input 
         type="time" 
-        id="inicio" 
-        value="<?= htmlspecialchars($inf['inicio'] ?? '') ?>"
+        id="inicio"
+        value="<?= htmlspecialchars($inf['inicio'] ?? '') ?>" 
         name="inicio"
         required>
 
@@ -495,11 +519,17 @@ if(isset($_SESSION['mensagem'])){
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
-    <script src="../../js/search_student.js"></script>
-
-
    
 
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+new TomSelect("#aluno", {
+    placeholder: "Selecione ou pesquise o aluno...",
+    searchField: ["text"],
+    allowEmptyOption: true
+});
+</script>
 
 </body>
 

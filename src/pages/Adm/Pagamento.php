@@ -7,15 +7,23 @@ if (!isset($_SESSION['usuario'])) {
 }
 
     include('../../php/conexao.php');
+    $idProfessor = $_SESSION['id_professor'];
 
 
-
-$sql = "SELECT ID_aluno, Nome_aluno
+$sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
         FROM Aluno
-        WHERE Status_aluno='ATIVO'
-        ORDER BY Nome_aluno";
+        INNER JOIN Aula
+            ON Aula.COD_aluno = Aluno.ID_aluno
+        WHERE Aluno.Status_aluno = 'ATIVO'
+        AND Aula.Status_aula = 'ATIVO'
+        AND Aula.COD_professor = ?
+        ORDER BY Aluno.Nome_aluno";
 
-$resultadoAlunos = $conexao->query($sql);
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $idProfessor);
+$stmt->execute();
+
+$resultadoAlunos = $stmt->get_result();
 
 ?>
 
@@ -28,12 +36,13 @@ $resultadoAlunos = $conexao->query($sql);
     <title>Registro de Pagamento</title>
     <link rel="stylesheet" href="../../styles/Tok.css">
     <link rel="stylesheet" href="../../styles/pagamento.css">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
 <body>
      <nav>
-        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
+        <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -41,15 +50,14 @@ $resultadoAlunos = $conexao->query($sql);
             <div class="line4"></div>
         </div>
 
-         <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
+        <ul class="nav-list">
+            <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
-            <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
-            <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
+            <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-            <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
     
@@ -73,20 +81,26 @@ if (isset($_SESSION['mensagem'])) {
     <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
             <div class="form-left">
 
-                
-    <div class="input-box aluno-pesquisa">
-        
+              <div class="input-box aluno-pesquisa">
 
+    <label class="labels" for="aluno">
+        <h3><i class='bx bx-user'></i> Aluno</h3>
+    </label>
 
-    <label class="labels" for="pesquisa_aluno"><h3>  <i class='bx bx-user'></i> Aluno</h3></label>
+    <select name="aluno" id="aluno" required>
 
-    <input type="text" id="pesquisa_aluno" placeholder="Digite o nome do aluno"autocomplete="off"required>
+        <option value="">Selecione o aluno</option>
 
-    <input type="hidden" name="aluno" id="aluno">
+        <?php while ($aluno = $resultadoAlunos->fetch_assoc()) { ?>
 
-   
+            <option value="<?php echo $aluno['ID_aluno']; ?>">
+                <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
+            </option>
 
-    <div id="resultados-alunos"></div>
+        <?php } ?>
+
+    </select>
+
 </div>
                 <h3>
 <i class='bx bx-music'></i>
@@ -159,9 +173,54 @@ Selecione a aula
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
     <script src="../../js/clear.js"></script>
-     <script src="../../js/search_student_pay.js"></script>
+   
+    <script>
+
+const aluno = document.getElementById("aluno");
+const aula = document.getElementById("aula");
 
 
+aluno.addEventListener("change", function(){
+
+
+let idAluno = this.value;
+
+
+aula.innerHTML = 
+'<option value="">Carregando aulas...</option>';
+
+
+
+fetch("../../php/buscar_aulas.php?id=" + idAluno)
+
+.then(resposta => resposta.text())
+
+.then(dados => {
+
+
+aula.innerHTML = 
+'<option value="">Selecione a aula</option>'
++
+dados;
+
+
+});
+
+
+});
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+new TomSelect("#aluno", {
+    placeholder: "Selecione ou pesquise o aluno...",
+    searchField: ["text"],
+    allowEmptyOption: true
+});
+</script>
 
 </body>
 </html>

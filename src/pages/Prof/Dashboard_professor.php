@@ -97,7 +97,7 @@ $resultado = $stmt->get_result();
 $atrasados = 0;
 
 
-while($aula = $resultado->fetch_assoc()){
+while ($aula = $resultado->fetch_assoc()) {
 
     $dia = date("d", strtotime($aula['Data_matricula']));
 
@@ -106,20 +106,18 @@ while($aula = $resultado->fetch_assoc()){
     $ultimoDia = date("t", strtotime($referencia));
 
 
-    if($dia > $ultimoDia){
+    if ($dia > $ultimoDia) {
         $dia = $ultimoDia;
     }
 
 
-    $vencimento = $anoMes . "-" . str_pad($dia,2,"0",STR_PAD_LEFT);
+    $vencimento = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
 
 
-    if(!$aula['ID_pagamento'] && date("Y-m-d") > $vencimento){
+    if (!$aula['ID_pagamento'] && date("Y-m-d") > $vencimento) {
 
         $atrasados++;
-
     }
-
 }
 
 
@@ -209,6 +207,7 @@ $vencimentos = $stmt->get_result();
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -217,8 +216,9 @@ $vencimentos = $stmt->get_result();
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
+
 <body>
-   <nav>
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -234,26 +234,26 @@ $vencimentos = $stmt->get_result();
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
 
     <main class="dashboard-page">
 
-       
+
         <div class="dashboard-hero">
             <h1 class="painel">Bem-vindo, Professor</h1>
             <p>Aqui está um resumo geral do Tok Musical</p>
         </div>
 
-        
+
         <div class="summary-grid">
             <div class="summary-card">
                 <div class="summary-icon icon-blue">
                     <i class='bx bx-group'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number"><?php echo $alunos;?></span>
+                    <span class="summary-number"><?php echo $alunos; ?></span>
                     <span class="summary-label">Alunos Ativos</span>
                 </div>
             </div>
@@ -264,7 +264,7 @@ $vencimentos = $stmt->get_result();
                     <i class='bx bx-check-circle'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number"><?php echo $recebidoMes;?></span>
+                    <span class="summary-number"><?php echo $recebidoMes; ?></span>
                     <span class="summary-label">Recebido no Mês</span>
                 </div>
             </div>
@@ -274,13 +274,13 @@ $vencimentos = $stmt->get_result();
                     <i class='bx bx-error-circle'></i>
                 </div>
                 <div class="summary-info">
-                    <span class="summary-number"><?php echo $atrasados;?></span>
+                    <span class="summary-number"><?php echo $atrasados; ?></span>
                     <span class="summary-label">Pagamentos Atrasados</span>
                 </div>
             </div>
         </div>
 
-       
+
         <div class="dashboard-container">
 
             <div class="dashboard-card">
@@ -294,7 +294,7 @@ $vencimentos = $stmt->get_result();
                 </a>
             </div>
 
-       
+
 
 
             <div class="dashboard-card">
@@ -311,20 +311,20 @@ $vencimentos = $stmt->get_result();
 
         </div>
 
-      
 
-        
+
+
         <div class="dashboard-bottom">
 
             <div class="panel">
                 <h3><i class='bx bx-receipt'></i> Últimos Pagamentos</h3>
                 <ul class="list">
-                    <?php while($pagamento = $ultimosPagamentos->fetch_assoc()){ ?>
-                    <li>
-                        <span class="list-name"> <?php echo $pagamento['Nome_aluno']; ?></span>
-                        <span class="list-value">R$ <?php echo number_format($pagamento['Valor'],2,",","."); ?></span>
-                        <span class="badge badge-ok">Pago</span>
-                    </li>
+                    <?php while ($pagamento = $ultimosPagamentos->fetch_assoc()) { ?>
+                        <li>
+                            <span class="list-name"> <?php echo $pagamento['Nome_aluno']; ?></span>
+                            <span class="list-value">R$ <?php echo number_format($pagamento['Valor'], 2, ",", "."); ?></span>
+                            <span class="badge badge-ok">Pago</span>
+                        </li>
                     <?php } ?>
                 </ul>
             </div>
@@ -332,49 +332,51 @@ $vencimentos = $stmt->get_result();
             <div class="panel">
                 <h3><i class='bx bx-calendar-exclamation'></i> Próximos Vencimentos</h3>
                 <ul class="list">
-                    <?php while($vencimento = $vencimentos->fetch_assoc()){ 
+                    <?php while ($vencimento = $vencimentos->fetch_assoc()) {
 
-    $dia = date("d", strtotime($vencimento['Data_matricula']));
+                        $dia = date("d", strtotime($vencimento['Data_matricula']));
 
-    $anoMes = date("Y-m");
+                        $anoMes = date("Y-m");
 
-    $ultimoDia = date("t");
+                        $ultimoDia = date("t");
 
-    if($dia > $ultimoDia){
-        $dia = $ultimoDia;
-    }
+                        if ($dia > $ultimoDia) {
+                            $dia = $ultimoDia;
+                        }
 
-    $data = $anoMes . "-" . str_pad($dia,2,"0",STR_PAD_LEFT);
+                        $data = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
 
-?>
-                    <li>
-                        <span class="list-name"><?= $vencimento['Nome_aluno']; ?></span>
-                        <span class="list-value"><?= date("d/m/Y", strtotime($data)); ?></span>
-                    </li>
-                    
-            <?php } ?>
+                    ?>
+                        <li>
+                            <span class="list-name"><?= $vencimento['Nome_aluno']; ?></span>
+                            <span class="list-value"><?= date("d/m/Y", strtotime($data)); ?></span>
+                        </li>
+
+                    <?php } ?>
                 </ul>
             </div>
 
             <div>
-                <a href="Relatorio_professor.php" class="payment-report" >
+                <a href="Relatorio_professor.php" class="payment-report">
                     Ver Relatório
                 </a>
             </div>
 
             <div>
-                <a href="Pagamento.php" class="payment-report" >
+                <a href="Pagamento.php" class="payment-report">
                     Registrar Pagamento
                 </a>
 
-           
 
-        </div> </div>
+
+            </div>
+        </div>
 
     </main>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
-    
+
 </body>
+
 </html>

@@ -1,114 +1,117 @@
-*{margin: 0%;
-padding: 0%;}
-
-a{
-    color:#FFF;
-    text-decoration:none;
-    transition:0.3s;
+* {
+  margin: 0%;
+  padding: 0%;
 }
 
-a:hover{
-    opacity: 0.7;
+a {
+  color: #FFF;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  opacity: 0.7;
 }
 
 .logo {
-    font-size: clamp(14px, 2.2vw, 24px);
-    letter-spacing: clamp(1px, 0.3vw, 4px);
-    padding: clamp(2px, 0.4vw, 4px) clamp(5px, 0.8vw, 8px);
-    border: 2px solid #ae6119c8;
-    border-radius: 8px;
-    font-weight: 800;
-    font-family: 'League Spartan', sans-serif;
-    text-transform: uppercase;
-    white-space: nowrap;
-    flex-shrink: 0;
+  font-size: clamp(14px, 2.2vw, 24px);
+  letter-spacing: clamp(1px, 0.3vw, 4px);
+  padding: clamp(2px, 0.4vw, 4px) clamp(5px, 0.8vw, 8px);
+  border: 2px solid #ae6119c8;
+  border-radius: 8px;
+  font-weight: 800;
+  font-family: 'League Spartan', sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 
 .error {
-    position: absolute;
-    white-space: nowrap;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #c80000;
-    background: #000000;
-    padding: 8px 15px;
-    border-radius: 5px;
-    font-weight: bold;
-    transition:opacity 0.5s;
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c80000;
+  background: #000000;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: opacity 0.5s;
 }
 
 .error.ocultar {
-    opacity: 0;
+  opacity: 0;
 }
 
-.orange{
-    color:orange;
-    text-shadow: 0 0 5px #a0581c, 0 0 10px #ff8c00bc, 0 0 20px #ff8c00b8;
+.orange {
+  color: orange;
+  text-shadow: 0 0 5px #a0581c, 0 0 10px #ff8c00bc, 0 0 20px #ff8c00b8;
 
 }
 
-nav{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    font-family:'League Spartan', sans-serif;
-    background: radial-gradient(circle at top, rgba(36, 8, 147, 0.833), rgb(6, 14, 54) 70%);
-    height: 8vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    border: 2px solid #ae6119c8;
-    color: white;
-    box-shadow: 0 0 20px #ae6119a5;
-    
-    
+nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-family: 'League Spartan', sans-serif;
+  background: radial-gradient(circle at top, rgba(36, 8, 147, 0.833), rgb(6, 14, 54) 70%);
+  height: 8vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  border: 2px solid #ae6119c8;
+  color: white;
+  box-shadow: 0 0 20px #ae6119a5;
+
+
 }
 
-.nav-list{
- list-style: none;   
- display:flex;
- align-items: flex_start;
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: flex_start;
 }
 
-.nav-list li{
-    letter-spacing: 3px;
-    margin-left: 22px;
-}
-.nav-list li a{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.0;
-    min-height: 42px;
+.nav-list li {
+  letter-spacing: 3px;
+  margin-left: 22px;
 }
 
-.mobile-menu{
-    display: none;
-    cursor: pointer;
+.nav-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.0;
+  min-height: 42px;
 }
 
-.mobile-menu div{
-    width: 32px;
-    height: 2px;
-    background: #fff;
-    margin: 8px;
+.mobile-menu {
+  display: none;
+  cursor: pointer;
 }
 
-.welcome{
-    color: #b15d1d;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+.mobile-menu div {
+  width: 32px;
+  height: 2px;
+  background: #fff;
+  margin: 8px;
 }
 
-.welcome:hover{
-    color: #33b11d;
-    opacity: 0.7;
-    cursor: pointer;
+.welcome {
+  color: #b15d1d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.welcome:hover {
+  color: #33b11d;
+  opacity: 0.7;
+  cursor: pointer;
 }
 
 
@@ -133,14 +136,15 @@ nav{
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   margin-bottom: 0.3rem;
 }
+
 .painel::after {
-    content: "";
-    display: block;
-    width: 200px;
-    height: 4px;
-    background: #ff8c00;
-    border-radius: 20px;
-    box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+  content: "";
+  display: block;
+  width: 200px;
+  height: 4px;
+  background: #ff8c00;
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
 }
 
 
@@ -191,11 +195,25 @@ nav{
   color: #fff;
 }
 
-.icon-blue   { background: linear-gradient(135deg, #4facfe, #00c6fb); }
-.icon-purple { background: linear-gradient(135deg, rgb(190, 150, 255), rgb(120, 60, 250)); }
-.icon-green  { background: linear-gradient(135deg, #4ade80, #22c55e); }
-.icon-red    { background: linear-gradient(135deg, #f87171, #ef4444); }
-.icon-pink {background: linear-gradient(135deg, #e107f1, #83079b);}
+.icon-blue {
+  background: linear-gradient(135deg, #4facfe, #00c6fb);
+}
+
+.icon-purple {
+  background: linear-gradient(135deg, rgb(190, 150, 255), rgb(120, 60, 250));
+}
+
+.icon-green {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+.icon-red {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+}
+
+.icon-pink {
+  background: linear-gradient(135deg, #e107f1, #83079b);
+}
 
 .summary-info {
   display: flex;
@@ -365,21 +383,21 @@ nav{
   color: #f87171;
 }
 
-.ok{
-    position: absolute;
-    white-space: nowrap;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #1eb143;
-    background: #000000;
-    padding: 8px 15px;
-    border-radius: 5px;
-    font-weight: bold;
-    transition:opacity 0.5s;
+.ok {
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #1eb143;
+  background: #000000;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: opacity 0.5s;
 }
 
 .ok.ocultar {
-    opacity: 0;
+  opacity: 0;
 }
 
 .payment-report {
@@ -397,7 +415,7 @@ nav{
   border-radius: 0.6rem;
   font-size: 1.1rem;
   font-weight: 600;
-  
+
 }
 
 .payment-report:hover {
@@ -405,60 +423,61 @@ nav{
   transition: 0.3s;
   box-shadow: 0 0.6rem 1.2rem rgba(194, 123, 37, 0.35);
   opacity: 1;
-  
+
 }
 
 
-@media (max-width:1350px){
-    body{
-        overflow-x:hidden ;
-    }
+@media (max-width:1350px) {
+  body {
+    overflow-x: hidden;
+  }
 
-    .nav-list{
-        position:absolute;
-        top:8vh;
-        right: 0;
-        width: 50vw;
-        height: 90vh;
-        background: radial-gradient(circle at top, rgb(36, 8, 147), rgb(6, 14, 54) 70%);
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-around;
-        transform: translateX(100%);
-        transition: transform 0.3s ease-in;
-        border: 2px solid #ae6119c8;
-        color: white;
-        box-shadow: 0 0 20px #ae6119a5;
-         
-      
-    }
+  .nav-list {
+    position: absolute;
+    top: 8vh;
+    right: 0;
+    width: 50vw;
+    height: 90vh;
+    background: radial-gradient(circle at top, rgb(36, 8, 147), rgb(6, 14, 54) 70%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in;
+    border: 2px solid #ae6119c8;
+    color: white;
+    box-shadow: 0 0 20px #ae6119a5;
 
-    
-    .nav-list li{
-        margin-left: 0;
-        opacity: 0;
-        text-align: center;
-    }
- 
-    .mobile-menu{
-        display: block;
-    }
+
+  }
+
+
+  .nav-list li {
+    margin-left: 0;
+    opacity: 0;
+    text-align: center;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
 }
 
-.nav-list.active{
-    transform: translateX(0);
+.nav-list.active {
+  transform: translateX(0);
 
 }
 
 @keyframes navLinkFade {
-    from{
-     opacity: 0;   
-     transform: translateX(50px);
-    }
-    to{
-      opacity: 1;  
-      transform: translateX(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 
@@ -467,6 +486,7 @@ nav{
   .summary-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .dashboard-container {
     grid-template-columns: 1fr;
   }
@@ -482,6 +502,7 @@ nav{
   .summary-grid {
     grid-template-columns: 1fr;
   }
+
   .dashboard-page {
     padding: calc(8vh + 1.5rem) 1.2rem 3rem 1.2rem;
   }
@@ -489,22 +510,22 @@ nav{
 
 @media (max-width: 1400px) {
 
-    html {
-        font-size: 12px;
-    }
+  html {
+    font-size: 12px;
+  }
 
 }
 
 @media (max-width: 1400px) {
 
-    .logo {
-        font-size: 18px;
-        letter-spacing: 1.5px;
-        padding: 2px 5px;
-        border-radius: 6px;
-    }
-
-    
-
-
+  .logo {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    padding: 2px 5px;
+    border-radius: 6px;
   }
+
+
+
+
+}

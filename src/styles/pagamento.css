@@ -6,7 +6,7 @@
   padding: calc(8vh + 3rem) 3rem 4rem 3rem;
 }
 
-.payment{
+.payment {
   text-align: center;
   max-width: 700px;
   margin: 0 auto 3rem auto;
@@ -15,7 +15,7 @@
 
 .payment i {
   font-size: 3rem;
-  color:  rgb(223, 143, 44);
+  color: rgb(223, 143, 44);
   margin-bottom: 1rem;
 }
 
@@ -33,11 +33,11 @@
 
 .payment-page .error,
 .payment-page .ok {
-    position: absolute;
-    top: 10vh;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2000;
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
 }
 
 .payment-form {
@@ -118,7 +118,7 @@
 .input-box {
   width: 100%;
   position: relative;
- 
+
 }
 
 .input-box input,
@@ -146,7 +146,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: 5%;   
+  width: 5%;
   height: 100%;
   opacity: 0;
   cursor: pointer;
@@ -169,7 +169,7 @@
   color: #fff;
 }
 
-.input-box > i {
+.input-box>i {
   position: absolute;
   right: 0.9rem;
   top: 50%;
@@ -182,92 +182,92 @@
 
 
 .aluno-pesquisa .ts-wrapper {
-    width: 100%;
+  width: 100%;
 }
 
 .aluno-pesquisa .ts-control {
-    width: 100%;
-    min-height: 3.2rem;
+  width: 100%;
+  min-height: 3.2rem;
 
-    padding: 0.9rem 2.6rem 0.9rem 1rem;
+  padding: 0.9rem 2.6rem 0.9rem 1rem;
 
-    font-size: 1rem;
+  font-size: 1rem;
 
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.6rem;
 
-    background: rgba(0, 0, 0, 0.25) !important;
-    color: #fff !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  color: #fff !important;
 
-    box-shadow: none;
+  box-shadow: none;
 }
 
 
 
 
 .aluno-pesquisa .ts-wrapper.focus .ts-control {
-    border-color: rgb(190, 150, 255);
-    background: rgba(0, 0, 0, 0.4) !important;
+  border-color: rgb(190, 150, 255);
+  background: rgba(0, 0, 0, 0.4) !important;
 }
 
 
 
 
 .aluno-pesquisa .ts-control input {
-    color: #fff !important;
-    font-size: 1rem;
+  color: #fff !important;
+  font-size: 1rem;
 }
 
 .aluno-pesquisa .ts-control input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 
 
 
 .aluno-pesquisa .ts-control .item {
-    color: #fff !important;
+  color: #fff !important;
 }
 
 
 
 
 .aluno-pesquisa .ts-dropdown {
-    background: rgb(20, 25, 100) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 0.6rem;
+  background: rgb(20, 25, 100) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.6rem;
 
-    color: #fff !important;
+  color: #fff !important;
 
-    z-index: 1000;
+  z-index: 1000;
 }
 
 
 
 
 .aluno-pesquisa .ts-dropdown .option {
-    padding: 0.8rem 1rem;
-    color: #fff !important;
+  padding: 0.8rem 1rem;
+  color: #fff !important;
 }
 
 
 
 
 .aluno-pesquisa .ts-dropdown .active {
-    background: rgba(190, 150, 255, 0.25) !important;
-    color: #fff !important;
+  background: rgba(190, 150, 255, 0.25) !important;
+  color: #fff !important;
 }
 
 
 
 .aluno-pesquisa .ts-control::after {
-    border-color: rgba(190, 150, 255, 0.8) transparent transparent transparent !important;
+  border-color: rgba(190, 150, 255, 0.8) transparent transparent transparent !important;
 }
 
 
-.form-right a{
-  max-height:7%;
-  
+.form-right a {
+  max-height: 7%;
+
 }
 
 
@@ -325,13 +325,14 @@
   .payment-page {
     padding: calc(8vh + 2rem) 1.5rem 3rem 1.5rem;
   }
+
   .payment-actions {
     flex-direction: column;
   }
 }
 
-@media (max-height: 600px){
-  .payment-form{
+@media (max-height: 600px) {
+  .payment-form {
     height: 50%;
   }
 }

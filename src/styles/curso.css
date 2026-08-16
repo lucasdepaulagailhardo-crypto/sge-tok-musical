@@ -1,7 +1,3 @@
-
-
-
-
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 
 * {
@@ -9,7 +5,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Nunito", sans-serif;
-  
+
 }
 
 body {
@@ -19,7 +15,7 @@ body {
   min-height: 100vh;
   background: url(../assets/images/background/Background.png) center/cover no-repeat;
   padding: 2rem;
-  
+
 }
 
 
@@ -28,8 +24,8 @@ body {
   margin-top: 8vh;
   width: 90%;
   max-width: 600px;
-  height: auto;        
-  max-height: none;  
+  height: auto;
+  max-height: none;
   background-color: #ffffffde;
   border: 0.2rem solid #2706fb;
   border-radius: 1rem;
@@ -41,8 +37,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: 5rem; 
-  
+  padding-top: 5rem;
+
 }
 
 
@@ -50,21 +46,22 @@ body {
 
 
 .container h1 {
-  font-size: clamp(1.5rem, 5vw, 2.5rem); 
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   text-align: center;
   color: #160066;
   margin-top: 5%;
-  
-  
+
+
 }
+
 .container h5 {
-   
+
   text-align: center;
   color: #000000b0;
 }
 
 
-.container > i {
+.container>i {
   font-size: clamp(1.8rem, 5vw, 3rem);
   position: absolute;
   top: clamp(0.5rem, 2vw, 1rem);
@@ -75,9 +72,10 @@ body {
   border-radius: 50%;
   padding: 1rem;
   transition: 1s;
-  
+
 }
-.container > i:hover {
+
+.container>i:hover {
   transform: scale(1.1) translateX(-50%);
   color: black;
 }
@@ -89,26 +87,30 @@ body {
   position: relative;
   margin-top: 2rem;
 }
+
 .input-box input {
   width: 100%;
-    padding: 1rem 1rem 1rem 2.8rem; 
+  padding: 1rem 1rem 1rem 2.8rem;
   font-size: 1rem;
   border: 0.15rem solid rgba(55, 15, 255, 0.328);
   border-radius: 0.5rem;
   background: transparent;
   color: #000;
- 
+
 }
-.input-box input:hover{
-    box-shadow: 0 0 8px #530fff;
+
+.input-box input:hover {
+  box-shadow: 0 0 8px #530fff;
 }
-.input-box input:focus{
-    border-color: #530fff;
-    box-shadow: 
-        0 0 5px #530fff,
-        0 0 15px #530fff,
-        0 0 25px #530fff;
+
+.input-box input:focus {
+  border-color: #530fff;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff,
+    0 0 25px #530fff;
 }
+
 .input-box i {
   position: absolute;
   left: 0.5rem;
@@ -117,16 +119,17 @@ body {
   font-size: 2rem;
   background-color: #5b24e857;
   border-radius: 0.3rem;
-   pointer-events: none; 
+  pointer-events: none;
 }
 
 
 
-.labels{
- 
-    color:#000000;
+.labels {
+
+  color: #000000;
 
 }
+
 .register {
   margin-top: 5%;
   width: 80%;
@@ -141,11 +144,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition:1s;
+  transition: 1s;
   margin-left: auto;
   margin-right: auto;
   overflow: hidden;
 }
+
 .register:hover {
   transform: scale(1.05);
   color: #000;
@@ -153,8 +157,8 @@ body {
   cursor: pointer;
 }
 
-.back{
- margin-top:2%;
+.back {
+  margin-top: 2%;
   width: 55%;
   margin-left: auto;
   margin-right: auto;
@@ -169,15 +173,16 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition:1s; 
+  transition: 1s;
   white-space: nowrap;
   overflow: hidden;
 
 }
-.back:hover{
-    transform: scale(1.05);
-    color:#000;
-    transition: 1s;
+
+.back:hover {
+  transform: scale(1.05);
+  color: #000;
+  transition: 1s;
 }
 
 
@@ -185,26 +190,41 @@ body {
 
 
 .wrapper {
-  background: linear-gradient(45deg, #3300ff, #fc713e, #ba35fd, #3301f8,#7f1dff,pink);
+  background: linear-gradient(45deg, #3300ff, #fc713e, #ba35fd, #3301f8, #7f1dff, pink);
   background-size: 600% 100%;
   animation: gradient 10s linear infinite alternate;
 }
+
 @keyframes gradient {
-  0% { background-position: 0% }
-  100% { background-position: 100% }
+  0% {
+    background-position: 0%
+  }
+
+  100% {
+    background-position: 100%
+  }
 }
 
 
 @media (max-width: 768px) {
-  .container h1 { margin-top: 5%; }
-  .login { font-size: 1rem; height: 2.5rem; }
-}
-@media (max-width: 480px) {
-  .container h1 { font-size: 1.5rem; }
- 
+  .container h1 {
+    margin-top: 5%;
+  }
+
+  .login {
+    font-size: 1rem;
+    height: 2.5rem;
+  }
 }
 
- .input-box input::placeholder {
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 1.5rem;
+  }
+
+}
+
+.input-box input::placeholder {
   font-size: clamp(0.8rem, 3vw, 1rem);
 }
 
@@ -212,19 +232,20 @@ body {
   .input-box input {
     padding: 0.8rem 2rem 0.8rem 1rem;
     padding-left: 45px;
-   
+
   }
 }
 
 @media (max-width: 900px) {
   .form-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 por linha em telas médias */
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 por linha em telas médias */
   }
 }
 
 @media (max-width: 600px) {
   .form-grid {
-    grid-template-columns: 1fr; /* 1 por linha no celular */
+    grid-template-columns: 1fr;
+    /* 1 por linha no celular */
   }
 }
-

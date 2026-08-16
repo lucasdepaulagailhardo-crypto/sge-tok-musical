@@ -14,19 +14,19 @@ $sql = "UPDATE Professor
             token_hash_expiracao = ?
         WHERE  Email_professor = ?";
 
-$stmt = $conexao -> prepare($sql);
+$stmt = $conexao->prepare($sql);
 
-$stmt -> bind_param("sss", $token_hash, $expiracao, $email);
-$stmt -> execute();
+$stmt->bind_param("sss", $token_hash, $expiracao, $email);
+$stmt->execute();
 
-if ($conexao -> affected_rows) {
+if ($conexao->affected_rows) {
 
     $mail = require __DIR__ . "/mailer.php";
 
-    $mail -> setFrom("TokMusical@gmail.com");
-    $mail -> addAddress($email);
-    $mail -> Assunto = "Recuperação de Senha";
-    $mail -> Body = <<<END
+    $mail->setFrom("TokMusical@gmail.com");
+    $mail->addAddress($email);
+    $mail->Assunto = "Recuperação de Senha";
+    $mail->Body = <<<END
 
     Clique <a href="localhost/sge-tok-musical/src/php/troca_senha.php?token=$token">AQUI</a>
     para trocar sua senha
@@ -35,14 +35,9 @@ if ($conexao -> affected_rows) {
 
     try {
 
-    $mail -> send();
-
+        $mail->send();
     } catch (Exception $e) {
 
-    echo "Mensagem não pode ser enviada. Erro de Mailer: {$mail -> ErrorInfo}";
-
+        echo "Mensagem não pode ser enviada. Erro de Mailer: {$mail->ErrorInfo}";
     }
-}
-
-else echo "Mensagem Enviada, Cheque a sua inbox.";
-?>
+} else echo "Mensagem Enviada, Cheque a sua inbox.";

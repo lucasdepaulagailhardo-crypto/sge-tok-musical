@@ -19,13 +19,11 @@ $stmt->bind_param("i", $id);
 if ($stmt->execute()) {
 
     $_SESSION['mensagem'] =
-    "<p class='ok' id='erro_login'>Aula excluída com sucesso!</p>";
-
+        "<p class='ok' id='erro_login'>Aula excluída com sucesso!</p>";
 } else {
 
     $_SESSION['mensagem'] =
-    "<p class='error' id='erro_login'>Erro ao excluir a aula.</p>";
-
+        "<p class='error' id='erro_login'>Erro ao excluir a aula.</p>";
 }
 
 
@@ -35,5 +33,3 @@ if ($_SESSION['tipo'] == 'ADM') {
     header("Location: ../pages/Prof/Lista_aulas.php");
 }
 exit();
-
-?>

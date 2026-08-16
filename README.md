@@ -40,7 +40,7 @@ git push <nome> <nome-branch>
 -manda as alterações para o repositorio remoto, para cada branch
 
 git pull <nome> <nome-branch>
-- Pega as alterações do repositorio e joga pro vs code
+-Pega as alterações do repositorio e joga pro vs code
 
 git fetch
 -atualiza o historico local de acordo com o historico salvo no github

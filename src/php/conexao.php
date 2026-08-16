@@ -7,12 +7,13 @@ $banco = "tokmusical";
 
 $conexao = new mysqli($host, $usuario, $senha, $banco, 3306);
 
-if($conexao->connect_error){
+if ($conexao->connect_error) {
 
-    die("Erro na conexão: ". $conexao->connect_error);
+    die("Erro na conexão: " . $conexao->connect_error);
 }
 
-function nomeExibido($nomeCompleto) {
+function nomeExibido($nomeCompleto)
+{
 
     $partes = explode(" ", trim($nomeCompleto));
 
@@ -22,5 +23,3 @@ function nomeExibido($nomeCompleto) {
 
     return $partes[0];
 }
-
-?>

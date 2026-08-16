@@ -99,15 +99,17 @@ if (!$pagamento) {
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar pagamento</title>
     <link rel="stylesheet" href="../../styles/Tok.css">
     <link rel="stylesheet" href="../../styles/pagamento.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
+
 <body>
     <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
@@ -155,7 +157,7 @@ if (!$pagamento) {
                 <h3><i class='bx bx-music'></i> Curso</h3>
                 <div class="input-box">
                     <input type="text" value="<?= htmlspecialchars($pagamento['Nome_curso']); ?>" readonly>
-                </div>    
+                </div>
             </div>
 
             <div class="form-right">
@@ -193,4 +195,5 @@ if (!$pagamento) {
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/clear.js"></script>
 </body>
+
 </html>

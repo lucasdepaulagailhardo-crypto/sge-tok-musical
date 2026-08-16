@@ -14,54 +14,55 @@ $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-$dadoscurso=$stmt->get_result()->fetch_assoc();
+$dadoscurso = $stmt->get_result()->fetch_assoc();
 
-    if($_SERVER['REQUEST_METHOD']=='POST'){
-        $curso = htmlspecialchars($_POST['curso']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $curso = htmlspecialchars($_POST['curso']);
 
     $sql =  "UPDATE Curso
         SET Nome_curso = ?
         WHERE ID_curso = ?";
 
-      $stmt = $conexao->prepare($sql);
+    $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
         "si",
         $curso,
         $id
-        );
+    );
 
-          if ($stmt->execute()) {
+    if ($stmt->execute()) {
 
-       
+
 
         $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
-
     } else {
         $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
     }
 
-    header("Location: Lista_cursos.php?id=".$id);
+    header("Location: Lista_cursos.php?id=" . $id);
     exit();
-} 
+}
 
 ?>
 
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Curso</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
-<link rel="stylesheet" href="../../styles/curso.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/curso.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
+
 <body>
-    
-    
-      <nav>
+
+
+    <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -70,7 +71,7 @@ $dadoscurso=$stmt->get_result()->fetch_assoc();
             <div class="line4"></div>
         </div>
 
-          <ul class="nav-list">
+        <ul class="nav-list">
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
@@ -82,30 +83,31 @@ $dadoscurso=$stmt->get_result()->fetch_assoc();
         </ul>
     </nav>
 
-         <main class="container">
-     <i class='bx bx-edit wrapper'></i>
+    <main class="container">
+        <i class='bx bx-edit wrapper'></i>
         <form method="POST">
             <h1>Editar Curso</h1>
             <h5>Atualize o nome do instrumento</h5>
-            
-            
-           
+
+
+
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do instrumento </b></label>
-                <input name="curso" value="<?php echo $dadoscurso['Nome_curso'];?>" type="text" id="nome" pattern="[A-Za-zÀ-ÿ\s]+" required>
-              <i class='bx bxs-piano'></i>
+                <input name="curso" value="<?php echo $dadoscurso['Nome_curso']; ?>" type="text" id="nome" pattern="[A-Za-zÀ-ÿ\s]+" required>
+                <i class='bx bxs-piano'></i>
             </div>
 
-               <button type="submit" class="register wrapper">Salvar
+            <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
-          
-   </form>
-         </main>
-         
-    
+
+        </form>
+    </main>
+
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
 
 </body>
+
 </html>

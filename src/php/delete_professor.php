@@ -12,17 +12,13 @@ $sql = "UPDATE Professor
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
 
-if($stmt->execute()){
+if ($stmt->execute()) {
 
     $_SESSION['mensagem'] = "Professor excluido com sucesso!";
-
-}else{
+} else {
 
     $_SESSION['mensagem'] = "Erro ao excluir professor.";
-
 }
 
 header("Location: ../pages/Adm/Lista_professores.php");
 exit();
-
-?>

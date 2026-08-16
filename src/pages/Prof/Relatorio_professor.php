@@ -11,22 +11,22 @@ include('../../php/conexao.php');
 $mes = $_GET['mes'] ?? date('m');
 $ano = $_GET['ano'] ?? date('Y');
 
-    $sqlCursos = "SELECT ID_curso, Nome_curso
+$sqlCursos = "SELECT ID_curso, Nome_curso
               FROM Curso
               WHERE Status_curso='ATIVO'
               ORDER BY Nome_curso";
 
 $cursos = $conexao->query($sqlCursos);
 
-    $total = 0;
+$total = 0;
 $meuTotal = 0;
 
-if(isset($_GET['curso']) && !empty($_GET['curso'])){
+if (isset($_GET['curso']) && !empty($_GET['curso'])) {
 
     $idCurso = $_GET['curso'];
     $idProfessor = $_SESSION['id_professor'];
 
-    
+
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
@@ -36,17 +36,17 @@ if(isset($_GET['curso']) && !empty($_GET['curso'])){
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-    "iii",
-    $idCurso,
-    $mes,
-    $ano
-);
+        "iii",
+        $idCurso,
+        $mes,
+        $ano
+    );
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
     $total = $dados['total'] ?? 0;
 
-    
+
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
@@ -57,41 +57,40 @@ if(isset($_GET['curso']) && !empty($_GET['curso'])){
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-    "iiii",
-    $idCurso,
-    $idProfessor,
-    $mes,
-    $ano
-);
+        "iiii",
+        $idCurso,
+        $idProfessor,
+        $mes,
+        $ano
+    );
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
     $meuTotal = $dados['total'] ?? 0;
+} else {
 
-}else{
 
-    
     $sql = "SELECT SUM(Valor) AS total
         FROM Pagamento
         WHERE MONTH(Data_pagamento)=?
         AND YEAR(Data_pagamento)=?";
 
 
-$stmt = $conexao->prepare($sql);
+    $stmt = $conexao->prepare($sql);
 
-$stmt->bind_param(
-    "ii",
-    $mes,
-    $ano
-);
+    $stmt->bind_param(
+        "ii",
+        $mes,
+        $ano
+    );
 
-$stmt->execute();
+    $stmt->execute();
 
-$dados = $stmt->get_result()->fetch_assoc();
+    $dados = $stmt->get_result()->fetch_assoc();
 
-$total = $dados['total'] ?? 0;
+    $total = $dados['total'] ?? 0;
 
-   
+
     $idProfessor = $_SESSION['id_professor'];
 
     $sql = "SELECT SUM(p.Valor) AS total
@@ -103,11 +102,11 @@ $total = $dados['total'] ?? 0;
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-    "iii",
-    $idProfessor,
-    $mes,
-    $ano
-);
+        "iii",
+        $idProfessor,
+        $mes,
+        $ano
+    );
     $stmt->execute();
 
     $dados = $stmt->get_result()->fetch_assoc();
@@ -118,17 +117,19 @@ $total = $dados['total'] ?? 0;
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatório de Pagamentos</title>
     <link rel="stylesheet" href="../../styles/Tok.css">
     <link rel="stylesheet" href="../../styles/relatorio.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
+
 <body>
-     <nav>
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -144,73 +145,74 @@ $total = $dados['total'] ?? 0;
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-    
-    
-      <form method="GET">
+
+
+    <form method="GET">
 
 
 
-    <main class="report-page">
+        <main class="report-page">
 
-        <div class="report-header">
-          <i class='bx bx-bar-chart-alt-2'></i>
-            <h1>Relatório de Pagamentos</h1>
-            <p>Relatório dos pagamentos realizados do mês</p>
-        </div>
-
-        <div class="report">
-       
-
-            <div class="report-left">
-                <h3><i class='bx bxs-music'></i>Resumo por curso:</h3>
-                <div class="input-box">
-                   <select name="curso" id="curso" onchange="this.form.submit()">
-
-<option value="">Geral</option>
-
-<?php while($curso = $cursos->fetch_assoc()){ ?>
-
-<option
-    value="<?php echo $curso['ID_curso']; ?>"
-    <?php if(isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) echo "selected"; ?>
->
-    <?php echo $curso['Nome_curso']; ?>
-</option>
-
-<?php } ?>
-
-</select>
-                    <i class='bx bx-chevron-down'></i>
-                </div>
+            <div class="report-header">
+                <i class='bx bx-bar-chart-alt-2'></i>
+                <h1>Relatório de Pagamentos</h1>
+                <p>Relatório dos pagamentos realizados do mês</p>
             </div>
-            <div class="report-side">
 
-        
+            <div class="report">
 
-                 <div class="report-right">
-                <h3><i class='bx bx-dollar'></i></i> Seu faturamento do mês:</h3>
-                 <h2>R$ <?php echo number_format($meuTotal, 2, ",", "."); ?></h2>
-                </div> </div>
 
-               </div>
-            
+                <div class="report-left">
+                    <h3><i class='bx bxs-music'></i>Resumo por curso:</h3>
+                    <div class="input-box">
+                        <select name="curso" id="curso" onchange="this.form.submit()">
 
-           
-               
-        
+                            <option value="">Geral</option>
 
-       
+                            <?php while ($curso = $cursos->fetch_assoc()) { ?>
 
-       
+                                <option
+                                    value="<?php echo $curso['ID_curso']; ?>"
+                                    <?php if (isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) echo "selected"; ?>>
+                                    <?php echo $curso['Nome_curso']; ?>
+                                </option>
 
-    </main>
+                            <?php } ?>
+
+                        </select>
+                        <i class='bx bx-chevron-down'></i>
+                    </div>
+                </div>
+                <div class="report-side">
+
+
+
+                    <div class="report-right">
+                        <h3><i class='bx bx-dollar'></i></i> Seu faturamento do mês:</h3>
+                        <h2>R$ <?php echo number_format($meuTotal, 2, ",", "."); ?></h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+        </main>
     </form>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
 
 </body>
+
 </html>

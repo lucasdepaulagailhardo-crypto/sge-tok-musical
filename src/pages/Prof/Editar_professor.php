@@ -6,15 +6,15 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 
-     include('../../php/conexao.php');
+include('../../php/conexao.php');
 
-    
 
-    if($_SERVER['REQUEST_METHOD']=='POST'){
-        $professor = htmlspecialchars($_POST['professor']);
-        $telefone = htmlspecialchars($_POST['telefone']);
-        $email = htmlspecialchars($_POST['email']);
-        $senha = htmlspecialchars($_POST['senha']);
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $professor = htmlspecialchars($_POST['professor']);
+    $telefone = htmlspecialchars($_POST['telefone']);
+    $email = htmlspecialchars($_POST['email']);
+    $senha = htmlspecialchars($_POST['senha']);
 
 
     $sql = "UPDATE Professor
@@ -36,42 +36,44 @@ if (!isset($_SESSION['usuario'])) {
 
     if ($stmt->execute()) {
 
-       
+
         $_SESSION['usuario'] = $professor;
         $_SESSION['telefone'] = $telefone;
         $_SESSION['email'] = $email;
         $_SESSION['senha'] = $senha;
 
         $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
-
     } else {
         $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
     }
 
     header("Location: Editar_professor.php");
     exit();
-} 
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Professor</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
-<link rel="stylesheet" href="../../styles/professor.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+    <title>Editar Professor</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/professor.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
 
 
 
 </head>
+
 <body>
-    
-    
-      <nav>
+
+
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -87,66 +89,66 @@ rel='stylesheet'>
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
 
-   
-   
-    
-     
-   
-  
+
+
+
+
+
+
     <main class="container">
-     <i class='bx bx-edit wrapper'></i>
+        <i class='bx bx-edit wrapper'></i>
         <form method="POST">
             <h1>Editar Professor</h1>
             <h5>Atualize os dados do professor</h5>
-            
-            
+
+
             <?php
-if (isset($_SESSION['mensagem'])) {
-    echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
-    unset($_SESSION['mensagem']);
-}
-?>
-            
-           
-          <div class="input-box">
+            if (isset($_SESSION['mensagem'])) {
+                echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+                unset($_SESSION['mensagem']);
+            }
+            ?>
+
+
+            <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input name="professor" value="<?php echo $_SESSION['usuario']; ?>" type="text" id="nome" required  pattern="[A-Za-zÀ-ÿ\s]+">
+                <input name="professor" value="<?php echo $_SESSION['usuario']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
-                 <div class="input-box">
-                    <label class="labels" for="tel"><b>Telefone</b></label>
+            <div class="input-box">
+                <label class="labels" for="tel"><b>Telefone</b></label>
                 <input name="telefone" value="<?php echo $_SESSION['telefone']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
-                    <i class='bx bx-phone'></i>
-                 </div>
-                  <div class="input-box">
+                <i class='bx bx-phone'></i>
+            </div>
+            <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
                 <input name="email" value="<?php echo $_SESSION['email']; ?>" type="email" id="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
-                    <label class="labels" for="senha"><b>Senha</b></label>
+                <label class="labels" for="senha"><b>Senha</b></label>
                 <input name="senha" value="<?php echo $_SESSION['senha']; ?>" type="password" id="senha" required minlength="6">
-                    <i class="bx bx-lock-alt"></i>
-                    <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
+                <i class="bx bx-lock-alt"></i>
+                <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
-           
-        
-          
+
+
+
             <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
-            
-                
+
+
             </a>
-         
+
         </form>
     </main>
-    
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
@@ -154,4 +156,5 @@ if (isset($_SESSION['mensagem'])) {
     <script src="../../js/password.js"></script>
 
 </body>
+
 </html>

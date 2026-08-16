@@ -12,17 +12,13 @@ $sql = "UPDATE Curso
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
 
-if($stmt->execute()){
+if ($stmt->execute()) {
 
     $_SESSION['mensagem'] = "Curso excluido com sucesso!";
-
-}else{
+} else {
 
     $_SESSION['mensagem'] = "Erro ao excluir curso.";
-
 }
 
 header("Location: ../pages/Adm/Lista_cursos.php");
 exit();
-
-?>

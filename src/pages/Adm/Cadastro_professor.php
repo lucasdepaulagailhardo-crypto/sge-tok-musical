@@ -15,54 +15,57 @@ if (!isset($_SESSION['usuario'])) {
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Professor</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/Tok.css">
-<link rel="stylesheet" href="../../styles/professor.css">
+    <title>Cadastro de Professor</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/Tok.css">
+    <link rel="stylesheet" href="../../styles/professor.css">
 
 
 
 
 </head>
+
 <body>
-    <?php 
+    <?php
     include('../../php/conexao.php');
 
-    
 
-    if($_SERVER['REQUEST_METHOD']=='POST'){
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $professor = htmlspecialchars($_POST['professor']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $email = htmlspecialchars($_POST['email']);
         $senha = htmlspecialchars($_POST['senha']);
 
 
-      
 
-      if (isset($_POST['tipo'])) {
-    $tipo = "ADM";
-} else {
-    $tipo = "PROF";
-}
 
-$sql = "SELECT ID_professor, Status_professor FROM Professor WHERE Email_professor = ?";
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("s", $email);
-$stmt->execute();
-$resultado = $stmt->get_result();
+        if (isset($_POST['tipo'])) {
+            $tipo = "ADM";
+        } else {
+            $tipo = "PROF";
+        }
 
-if ($resultado->num_rows > 0) {
+        $sql = "SELECT ID_professor, Status_professor FROM Professor WHERE Email_professor = ?";
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
 
-    $dados = $resultado->fetch_assoc();
+        if ($resultado->num_rows > 0) {
 
-    if ($dados['Status_professor'] == 'INATIVO') {
+            $dados = $resultado->fetch_assoc();
 
-        $sql = "UPDATE Professor
+            if ($dados['Status_professor'] == 'INATIVO') {
+
+                $sql = "UPDATE Professor
                 SET Nome_professor = ?,
                     Telefone_professor = ?,
                     Email_professor = ?,
@@ -71,69 +74,63 @@ if ($resultado->num_rows > 0) {
                     Status_professor = 'ATIVO'
                 WHERE ID_professor = ?";
 
+                $stmt = $conexao->prepare($sql);
+                $stmt->bind_param(
+                    "sssssi",
+                    $professor,
+                    $telefone,
+                    $email,
+                    $senha,
+                    $tipo,
+                    $dados['ID_professor']
+                );
+
+                $stmt->execute();
+
+                $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Professor reativado com sucesso!</p>";
+                header("Location: Cadastro_professor.php");
+                exit();
+            } else {
+                $_SESSION['dados_professor'] = $_POST;
+
+                $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
+                header("Location: Cadastro_professor.php");
+                exit();
+            }
+        }
+
+
+        $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor,Status_professor)
+        VALUES (?, ?, ?, ?, ?,?)";
+        $status = 'ATIVO';
+
         $stmt = $conexao->prepare($sql);
+
         $stmt->bind_param(
-            "sssssi",
+            "ssssss",
             $professor,
             $telefone,
             $email,
             $senha,
             $tipo,
-            $dados['ID_professor']
+            $status
         );
 
-        $stmt->execute();
+        if ($stmt->execute()) {
 
-        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Professor reativado com sucesso!</p>";
+            $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+        } else {
+            $_SESSION['dados_professor'] = $_POST;
+
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
+        }
+
         header("Location: Cadastro_professor.php");
         exit();
-
-    } else {
-        $_SESSION['dados_professor'] = $_POST;
-
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este e-mail já está cadastrado!</p>";
-        header("Location: Cadastro_professor.php");
-        exit();
-
     }
-}
-     
+    ?>
 
-        $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor,Status_professor)
-        VALUES (?, ?, ?, ?, ?,?)";  
-        $status='ATIVO';
-
-         $stmt = $conexao->prepare($sql);
-
-         $stmt->bind_param(
-        "ssssss",
-        $professor,
-        $telefone,
-        $email,
-        $senha,
-        $tipo,
-        $status
-    );
-
-   if ($stmt->execute()) {
-
-    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
-
-} else {
-    $_SESSION['dados_professor'] = $_POST;
-
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao cadastrar professor: " . $conexao->error . "</p>";
-
-}
-
-header("Location: Cadastro_professor.php");
-exit();
-
-
-}
-?>
-    
-       <nav>
+    <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -142,7 +139,7 @@ exit();
             <div class="line4"></div>
         </div>
 
-         <ul class="nav-list">
+        <ul class="nav-list">
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
@@ -153,74 +150,74 @@ exit();
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-   
-   
-    
-     
-   
-  
+
+
+
+
+
+
     <main class="container">
-     <i class='bx bx-briefcase wrapper'></i>
+        <i class='bx bx-briefcase wrapper'></i>
         <form method="POST">
             <h1>Cadastro de Professor</h1>
             <h5>Preencha os dados do professor</h5>
-            
-    <?php
-if (isset($_SESSION['mensagem'])) {
-    echo $_SESSION['mensagem'];
-    unset($_SESSION['mensagem']);
-}
-?>
-           
+
+            <?php
+            if (isset($_SESSION['mensagem'])) {
+                echo $_SESSION['mensagem'];
+                unset($_SESSION['mensagem']);
+            }
+            ?>
+
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor" 
-                 value="<?= htmlspecialchars($inf['professor'] ?? '') ?>" required pattern="[A-Za-zÀ-ÿ\s]+">
+                <input placeholder="Digite o nome completo do professor" type="text" id="nome" name="professor"
+                    value="<?= htmlspecialchars($inf['professor'] ?? '') ?>" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
 
-                 <div class="input-box">
-                    <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" 
-                 value="<?= htmlspecialchars($inf['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
-                    <i class='bx bx-phone'></i>
-                 </div>
-                  <div class="input-box">
+            <div class="input-box">
+                <label class="labels" for="tel"><b>Telefone</b></label>
+                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone"
+                    value="<?= htmlspecialchars($inf['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                <i class='bx bx-phone'></i>
+            </div>
+            <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-                <input placeholder="Digite seu email" type="email" id="email" name="email" 
-                 value="<?= htmlspecialchars($inf['email'] ?? '') ?>" required>
+                <input placeholder="Digite seu email" type="email" id="email" name="email"
+                    value="<?= htmlspecialchars($inf['email'] ?? '') ?>" required>
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
-                    <label class="labels" for="senha"><b>Senha</b></label>
-                <input placeholder="Digite sua senha" type="password" id="senha" name="senha" 
-                 value="<?= htmlspecialchars($inf['senha'] ?? '') ?>" required minlength="6">
-                    <i class="bx bx-lock-alt"></i>
-                    <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
+                <label class="labels" for="senha"><b>Senha</b></label>
+                <input placeholder="Digite sua senha" type="password" id="senha" name="senha"
+                    value="<?= htmlspecialchars($inf['senha'] ?? '') ?>" required minlength="6">
+                <i class="bx bx-lock-alt"></i>
+                <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
             <div class="checkbox">
-                <label class="labels" ><b>Habilitar como administrador</b></label> 
+                <label class="labels"><b>Habilitar como administrador</b></label>
                 <input type="checkbox" id="adm" name="tipo" <?= isset($inf['tipo']) && $inf['tipo'] === 'ADM' ? 'checked' : '' ?>>
             </div>
-           
-        
-          
-            <button type="submit" class="register wrapper">Registrar 
+
+
+
+            <button type="submit" class="register wrapper">Registrar
                 <i class='bx bx-save'></i>
             </button>
-             <a href="Lista_professores.php" class="back">Lista de Professores
+            <a href="Lista_professores.php" class="back">Lista de Professores
                 <i class='bx bx-list-ul'></i>
             </a>
-         
+
         </form>
     </main>
-    
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/password.js"></script>
 </body>
- 
+
 </html>

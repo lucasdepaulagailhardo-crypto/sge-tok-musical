@@ -6,7 +6,7 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 include('../../php/conexao.php');
-    $id = $_GET['id'];
+$id = $_GET['id'];
 
 $sql = "SELECT * FROM Professor WHERE ID_professor = ?";
 $stmt = $conexao->prepare($sql);
@@ -15,16 +15,16 @@ $stmt->execute();
 
 $dadosprofessor = $stmt->get_result()->fetch_assoc();
 
-  if($_SERVER['REQUEST_METHOD']=='POST'){
-        $professor = htmlspecialchars($_POST['professor']);
-        $telefone = htmlspecialchars($_POST['telefone']);
-        $email = htmlspecialchars($_POST['email']);
-        $senha = htmlspecialchars($_POST['senha']);
-        
-        if (isset($_POST['tipo'])) {
-      $tipo = "ADM";
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $professor = htmlspecialchars($_POST['professor']);
+    $telefone = htmlspecialchars($_POST['telefone']);
+    $email = htmlspecialchars($_POST['email']);
+    $senha = htmlspecialchars($_POST['senha']);
+
+    if (isset($_POST['tipo'])) {
+        $tipo = "ADM";
     } else {
-    $tipo = "PROF";
+        $tipo = "PROF";
     }
 
 
@@ -49,38 +49,40 @@ $dadosprofessor = $stmt->get_result()->fetch_assoc();
 
     if ($stmt->execute()) {
 
-       
+
 
         $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
-
     } else {
         $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
     }
 
-    header("Location: Lista_professores.php?id=".$id);
+    header("Location: Lista_professores.php?id=" . $id);
     exit();
 } ?>
 
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Professor</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
-<link rel="stylesheet" href="../../styles/professor.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+    <title>Editar Professor</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/professor.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
 
 
 
 </head>
+
 <body>
-    
-    
-     <nav>
+
+
+    <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -89,7 +91,7 @@ rel='stylesheet'>
             <div class="line4"></div>
         </div>
 
-            <ul class="nav-list">
+        <ul class="nav-list">
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
@@ -100,64 +102,65 @@ rel='stylesheet'>
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-   
-   
-    
-     
-   
-  
+
+
+
+
+
+
     <main class="container">
-     <i class='bx bx-edit wrapper'></i>
+        <i class='bx bx-edit wrapper'></i>
         <form method="POST">
             <h1>Editar Professor</h1>
             <h5>Atualize os dados do professor</h5>
-            
-            
-           
+
+
+
             <div class="input-box">
                 <label class="labels" for="nome"><b>Nome do professor </b></label>
-                <input name="professor" value="<?php echo $dadosprofessor['Nome_professor']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">          
+                <input name="professor" value="<?php echo $dadosprofessor['Nome_professor']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">
                 <i class='bx bx-edit-alt'></i>
             </div>
-                 <div class="input-box">
-                    <label class="labels" for="tel"><b>Telefone</b></label>
-                   <input name="telefone" value="<?php echo $dadosprofessor['Telefone_professor']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
-                    <i class='bx bx-phone'></i>
-                 </div>
-                  <div class="input-box">
+            <div class="input-box">
+                <label class="labels" for="tel"><b>Telefone</b></label>
+                <input name="telefone" value="<?php echo $dadosprofessor['Telefone_professor']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                <i class='bx bx-phone'></i>
+            </div>
+            <div class="input-box">
                 <label class="labels" for="email"><b>Email </b></label>
-               <input name="email" value="<?php echo $dadosprofessor['Email_professor']; ?>" type="email" id="email" required> 
+                <input name="email" value="<?php echo $dadosprofessor['Email_professor']; ?>" type="email" id="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
             <div class="input-box">
-                    <label class="labels" for="senha"><b>Senha</b></label>
+                <label class="labels" for="senha"><b>Senha</b></label>
                 <input name="senha" value="<?php echo $dadosprofessor['Senha_professor']; ?>" type="password" id="senha" required minlength="6">
-                    <i class="bx bx-lock-alt"></i>
-                    <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
+                <i class="bx bx-lock-alt"></i>
+                <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
 
-              <div class="checkbox">
-                <label class="labels"><b>Habilitar como administrador</b></label> 
+            <div class="checkbox">
+                <label class="labels"><b>Habilitar como administrador</b></label>
                 <input type="checkbox" id="adm" name="tipo" value="ADM" <?php echo ($dadosprofessor['Tipo_professor'] == 'ADM') ? 'checked' : ''; ?>>
             </div>
-           
-        
-          
+
+
+
             <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
-           
 
-                
+
+
             </a>
-         
+
         </form>
     </main>
-    
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/password.js"></script>
 
 </body>
+
 </html>

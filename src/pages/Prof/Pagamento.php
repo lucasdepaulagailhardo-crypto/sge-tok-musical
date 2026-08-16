@@ -6,8 +6,8 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 
-    include('../../php/conexao.php');
-    $idProfessor = $_SESSION['id_professor'];
+include('../../php/conexao.php');
+$idProfessor = $_SESSION['id_professor'];
 
 
 $sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
@@ -30,6 +30,7 @@ $resultadoAlunos = $stmt->get_result();
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,11 +38,12 @@ $resultadoAlunos = $stmt->get_result();
     <link rel="stylesheet" href="../../styles/Tok.css">
     <link rel="stylesheet" href="../../styles/pagamento.css">
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
 </head>
+
 <body>
-     <nav>
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -57,10 +59,10 @@ $resultadoAlunos = $stmt->get_result();
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-    
+
 
     <main class="payment-page">
 
@@ -71,55 +73,55 @@ $resultadoAlunos = $stmt->get_result();
         </div>
 
 
-<?php
+        <?php
 
-if (isset($_SESSION['mensagem'])) {
-    echo $_SESSION['mensagem'];
-    unset($_SESSION['mensagem']);
-}
-?>
-    <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
+        if (isset($_SESSION['mensagem'])) {
+            echo $_SESSION['mensagem'];
+            unset($_SESSION['mensagem']);
+        }
+        ?>
+        <form method="POST" action="../../php/cadastrar_pagamento.php" class="payment-form" id="formPagamento">
             <div class="form-left">
 
-              <div class="input-box aluno-pesquisa">
+                <div class="input-box aluno-pesquisa">
 
-    <label class="labels" for="aluno">
-        <h3><i class='bx bx-user'></i> Aluno</h3>
-    </label>
+                    <label class="labels" for="aluno">
+                        <h3><i class='bx bx-user'></i> Aluno</h3>
+                    </label>
 
-    <select name="aluno" id="aluno" required>
+                    <select name="aluno" id="aluno" required>
 
-        <option value="">Selecione o aluno</option>
+                        <option value="">Selecione o aluno</option>
 
-        <?php while ($aluno = $resultadoAlunos->fetch_assoc()) { ?>
+                        <?php while ($aluno = $resultadoAlunos->fetch_assoc()) { ?>
 
-            <option value="<?php echo $aluno['ID_aluno']; ?>">
-                <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
-            </option>
+                            <option value="<?php echo $aluno['ID_aluno']; ?>">
+                                <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
+                            </option>
 
-        <?php } ?>
+                        <?php } ?>
 
-    </select>
+                    </select>
 
-</div>
+                </div>
                 <h3>
-<i class='bx bx-music'></i>
-Aula
-</h3>
+                    <i class='bx bx-music'></i>
+                    Aula
+                </h3>
 
 
-<div class="input-box">
+                <div class="input-box">
 
-<select name="aula" id="aula" required>
+                    <select name="aula" id="aula" required>
 
-<option value="">
-Selecione a aula
-</option>
+                        <option value="">
+                            Selecione a aula
+                        </option>
 
 
-</select>
+                    </select>
 
-</div>
+                </div>
             </div>
 
             <div class="form-right">
@@ -128,28 +130,28 @@ Selecione a aula
                     <input placeholder="R$ 0,00" type="text" name="valor" id="valor" inputmode="decimal" required>
                     <i class='bx bx-money'></i>
                 </div>
-            
 
-           
+
+
                 <h3><i class='bx bx-calendar'></i> Referência</h3>
                 <div class="input-box">
-                    <input type="month" id="referencia" name="referencia"  min="2026-01" required>
+                    <input type="month" id="referencia" name="referencia" min="2026-01" required>
                     <i class='bx bx-calendar'></i>
                 </div>
-           
 
-            
+
+
                 <h3><i class='bx bx-calendar-check'></i> Data do Pagamento</h3>
                 <div class="input-box">
-                    <input type="date" id="dataPagamento" name="dataPagamento" >
+                    <input type="date" id="dataPagamento" name="dataPagamento">
                     <i class='bx bx-calendar-check'></i>
                 </div>
-                 <a  
-                href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
-              
+                <a
+                    href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
+
                 </a>
-            
-        </div>
+
+            </div>
 
             <div class="payment-actions">
                 <button type="submit" class="register">
@@ -161,7 +163,7 @@ Selecione a aula
                     Limpar Campos
                 </button>
 
-               
+
             </div>
 
         </form>
@@ -173,54 +175,51 @@ Selecione a aula
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
     <script src="../../js/clear.js"></script>
-   
+
     <script>
-
-const aluno = document.getElementById("aluno");
-const aula = document.getElementById("aula");
-
-
-aluno.addEventListener("change", function(){
+        const aluno = document.getElementById("aluno");
+        const aula = document.getElementById("aula");
 
 
-let idAluno = this.value;
+        aluno.addEventListener("change", function() {
 
 
-aula.innerHTML = 
-'<option value="">Carregando aulas...</option>';
+            let idAluno = this.value;
+
+
+            aula.innerHTML =
+                '<option value="">Carregando aulas...</option>';
 
 
 
-fetch("../../php/buscar_aulas.php?id=" + idAluno)
+            fetch("../../php/buscar_aulas.php?id=" + idAluno)
 
-.then(resposta => resposta.text())
+                .then(resposta => resposta.text())
 
-.then(dados => {
-
-
-aula.innerHTML = 
-'<option value="">Selecione a aula</option>'
-+
-dados;
+                .then(dados => {
 
 
-});
+                    aula.innerHTML =
+                        '<option value="">Selecione a aula</option>' +
+                        dados;
 
 
-});
+                });
 
 
-</script>
+        });
+    </script>
 
-<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
-<script>
-new TomSelect("#aluno", {
-    placeholder: "Selecione ou pesquise o aluno...",
-    searchField: ["text"],
-    allowEmptyOption: true
-});
-</script>
+    <script>
+        new TomSelect("#aluno", {
+            placeholder: "Selecione ou pesquise o aluno...",
+            searchField: ["text"],
+            allowEmptyOption: true
+        });
+    </script>
 
 </body>
+
 </html>

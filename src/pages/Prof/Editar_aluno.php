@@ -5,47 +5,47 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
-    include('../../php/conexao.php');
-    $id =$_GET['id'];
+include('../../php/conexao.php');
+$id = $_GET['id'];
 
-    $sql = "SELECT * FROM Aluno WHERE ID_aluno = ?";
-    $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("i",$id);
-    $stmt->execute();
+$sql = "SELECT * FROM Aluno WHERE ID_aluno = ?";
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
 
-    $dadosaluno = $stmt->get_result()->fetch_assoc();
+$dadosaluno = $stmt->get_result()->fetch_assoc();
 
-    if($_SERVER['REQUEST_METHOD']=='POST'){
-       $aluno = htmlspecialchars($_POST['aluno']);
-        $telefone = htmlspecialchars($_POST['telefone']);
-        $cpf = htmlspecialchars($_POST['cpf']);
-        $rg = htmlspecialchars($_POST['rg']);
-        $datam = htmlspecialchars($_POST['datam']);
-        $datan = htmlspecialchars($_POST['datan']);
-        $endereco = htmlspecialchars($_POST['endereco']);
-        $responsaveln = htmlspecialchars($_POST['responsaveln']);
-        $responsavelt = htmlspecialchars($_POST['responsavelt']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $aluno = htmlspecialchars($_POST['aluno']);
+    $telefone = htmlspecialchars($_POST['telefone']);
+    $cpf = htmlspecialchars($_POST['cpf']);
+    $rg = htmlspecialchars($_POST['rg']);
+    $datam = htmlspecialchars($_POST['datam']);
+    $datan = htmlspecialchars($_POST['datan']);
+    $endereco = htmlspecialchars($_POST['endereco']);
+    $responsaveln = htmlspecialchars($_POST['responsaveln']);
+    $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
-               $dataMatricula = new DateTime($datam);
-        $dataNascimento = new DateTime($datan);
-
-
-if ($dataMatricula < $dataNascimento) {
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
-    header("Location: Lista_aluno_professor.php?id=".$id);
-    exit();
-}
+    $dataMatricula = new DateTime($datam);
+    $dataNascimento = new DateTime($datan);
 
 
-$idade = $dataNascimento->diff($dataMatricula)->y;
+    if ($dataMatricula < $dataNascimento) {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
+        header("Location: Lista_aluno_professor.php?id=" . $id);
+        exit();
+    }
 
-if ($idade < 5) {
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
-    header("Location: Lista_aluno_professor.php?id=".$id);
-    exit();
-}
-    
-        $sql = "UPDATE Aluno
+
+    $idade = $dataNascimento->diff($dataMatricula)->y;
+
+    if ($idade < 5) {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+        header("Location: Lista_aluno_professor.php?id=" . $id);
+        exit();
+    }
+
+    $sql = "UPDATE Aluno
         SET Nome_aluno = ?,
         Telefone_aluno = ?,
         RG_aluno = ?,
@@ -56,60 +56,60 @@ if ($idade < 5) {
         Telefone_responsavel = ?,
         Nome_responsavel = ?
         WHERE ID_aluno = ?";
-    
-        $stmt = $conexao->prepare($sql);
 
-$stmt->bind_param(
-    "sssssssssi",
-    $aluno,
-    $telefone,
-    $rg,
-    $endereco,
-    $cpf,
-    $datam,
-    $datan,
-    $responsavelt,
-    $responsaveln,
-    $id
-);
-     if ($stmt->execute()) {
+    $stmt = $conexao->prepare($sql);
 
-       
+    $stmt->bind_param(
+        "sssssssssi",
+        $aluno,
+        $telefone,
+        $rg,
+        $endereco,
+        $cpf,
+        $datam,
+        $datan,
+        $responsavelt,
+        $responsaveln,
+        $id
+    );
+    if ($stmt->execute()) {
+
+
 
         $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Dados atualizados com sucesso!</p>";
-
     } else {
-   
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao atualizar os dados.</p>";
 
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao atualizar os dados.</p>";
     }
 
-    header("Location: Lista_aluno_professor.php?id=".$id);
+    header("Location: Lista_aluno_professor.php?id=" . $id);
     exit();
-    
-        }
+}
 ?>
 
 
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Aluno</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
-<link rel="stylesheet" href="../../styles/aluno.css">
-<link rel="stylesheet" href="../../styles/Tok.css">
+    <title>Cadastro de Aluno</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/aluno.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
 
 
 
 </head>
+
 <body>
 
-      <nav>
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -125,91 +125,92 @@ rel='stylesheet'>
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-   
-   
-    
-     
-   
-  
+
+
+
+
+
+
     <main class="container">
         <i class='bx bx-edit wrapper'></i>
         <form method="POST">
             <h1>Editar Aluno</h1>
             <h5>Atualize os dados do aluno</h5>
-            
-            
-           <div class="form-grid">
-            <div class="input-box">
-                <label class="labels" for="nome"><b>Nome do aluno </b></label>
-                <input name="aluno" value="<?php echo $dadosaluno['Nome_aluno']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">  
-                <i class='bx bx-edit-alt'></i>
-            </div>
-                 <div class="input-box">
+
+
+            <div class="form-grid">
+                <div class="input-box">
+                    <label class="labels" for="nome"><b>Nome do aluno </b></label>
+                    <input name="aluno" value="<?php echo $dadosaluno['Nome_aluno']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">
+                    <i class='bx bx-edit-alt'></i>
+                </div>
+                <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input name="telefone" value="<?php echo $dadosaluno['Telefone_aluno'];?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                    <input name="telefone" value="<?php echo $dadosaluno['Telefone_aluno']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
-            </div>
+                </div>
 
-            <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="date"><b>Data da Matrícula</b></label>
-                <input name="datam" value="<?php echo $dadosaluno['Data_matricula'];?>" type="date" id="date"  min="2000-01-01"
-                    max="<?= date('Y-m-d') ?>" required>
+                    <input name="datam" value="<?php echo $dadosaluno['Data_matricula']; ?>" type="date" id="date" min="2000-01-01"
+                        max="<?= date('Y-m-d') ?>" required>
                     <i class='bx bx-calendar'></i>
-            </div>
-            <div class="input-box">
-                <label class="labels" for="born"><b>Data de Nascimento</b></label>
-                <input name="datan" value="<?php echo $dadosaluno['Data_nascimento'];?>" type="date" required id="born" min="1900-01-01" max="<?= date('Y-m-d') ?>">
-                <i class='bx bx-calendar'></i>
-            </div>
-            <div class="input-box">
+                </div>
+                <div class="input-box">
+                    <label class="labels" for="born"><b>Data de Nascimento</b></label>
+                    <input name="datan" value="<?php echo $dadosaluno['Data_nascimento']; ?>" type="date" required id="born" min="1900-01-01" max="<?= date('Y-m-d') ?>">
+                    <i class='bx bx-calendar'></i>
+                </div>
+                <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
-                <input name="endereco" value="<?php echo $dadosaluno['Endereco_aluno'];?>" type="text" id="end" required>
+                    <input name="endereco" value="<?php echo $dadosaluno['Endereco_aluno']; ?>" type="text" id="end" required>
                     <i class='bx bx-map'></i>
-            </div>
+                </div>
 
-             <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="cpf"><b>CPF</b></label>
-                <input name="cpf" value="<?php echo $dadosaluno['Cpf_aluno'];?>" type="text" id="cpf" inputmode="numeric"
-                maxlength="14"
-                 pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
-                   <i class='bx bx-id-card'></i>
-            </div>
+                    <input name="cpf" value="<?php echo $dadosaluno['Cpf_aluno']; ?>" type="text" id="cpf" inputmode="numeric"
+                        maxlength="14"
+                        pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
+                    <i class='bx bx-id-card'></i>
+                </div>
 
-              <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
-                <input name="rg" value="<?php echo $dadosaluno['RG_aluno'];?>" type="text" id="rg" inputmode="numeric"
-                maxlength="14" required>
-            
-                   <i class='bx bxs-id-card'></i>
-            </div>
+                    <input name="rg" value="<?php echo $dadosaluno['RG_aluno']; ?>" type="text" id="rg" inputmode="numeric"
+                        maxlength="14" required>
 
-             <div class="input-box">
-                <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
-                <input name="responsaveln" value="<?php echo $dadosaluno['Nome_responsavel'];?>" type="text" id="nomer">
-                <i class='bx bx-user-circle'></i>
-            </div>
+                    <i class='bx bxs-id-card'></i>
+                </div>
 
-            <div class="input-box">
+                <div class="input-box">
+                    <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
+                    <input name="responsaveln" value="<?php echo $dadosaluno['Nome_responsavel']; ?>" type="text" id="nomer">
+                    <i class='bx bx-user-circle'></i>
+                </div>
+
+                <div class="input-box">
                     <label class="labels" for="telr"><b>Telefone Responsável</b></label>
-                <input name="responsavelt" value="<?php echo $dadosaluno['Telefone_responsavel'];?>" type="tel" id="telr">
+                    <input name="responsavelt" value="<?php echo $dadosaluno['Telefone_responsavel']; ?>" type="tel" id="telr">
                     <i class='bx bx-phone'></i>
+                </div>
             </div>
-            </div>
-        
-          
-            <button type="submit" class="register wrapper">Salvar 
+
+
+            <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
-        
-         
+
+
         </form>
     </main>
-    
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/maskFormatter.js"></script>
 </body>
+
 </html>

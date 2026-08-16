@@ -9,19 +9,19 @@ $token_hash = hash("sha256", $token);
 $sql = "SELECT * FROM Professor
         WHERE token_hash = ?";
 
-$stmt = $conexao -> prepare($sql);
+$stmt = $conexao->prepare($sql);
 
-$stmt -> bind_param("s", $token_hash);
-$stmt -> execute();
+$stmt->bind_param("s", $token_hash);
+$stmt->execute();
 
-$resultado = $stmt -> get_result();
-$usuario = $resultado -> fetch_assoc();
+$resultado = $stmt->get_result();
+$usuario = $resultado->fetch_assoc();
 
-if ($usuario == null){
+if ($usuario == null) {
     die("token não encontrado");
 }
 
-if (strtotime($usuario["token_hash_expiracao"]) <= time()){
+if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
     die("token foi Expirado");
 }
 
@@ -39,10 +39,9 @@ $sql = "UPDATE Professor
             token_hash_expiracao = NULL
         WHERE ID_professor = ?";
 
-$stmt = $conexao -> prepare($sql);
+$stmt = $conexao->prepare($sql);
 
-$stmt -> bind_param("ss", $senha_hash, $usuario["ID_professor"]);
-$stmt -> execute();
+$stmt->bind_param("ss", $senha_hash, $usuario["ID_professor"]);
+$stmt->execute();
 
 echo "Senha Atualizada. Você Consegue Logar Agora.";
-?>

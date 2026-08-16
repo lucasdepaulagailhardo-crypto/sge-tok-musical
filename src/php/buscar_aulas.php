@@ -31,7 +31,7 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 
 $stmt = $conexao->prepare($sql);
 
-$stmt->bind_param("i",$idAluno);
+$stmt->bind_param("i", $idAluno);
 
 $stmt->execute();
 
@@ -39,17 +39,13 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 
 
-while($aula = $resultado->fetch_assoc()){
+while ($aula = $resultado->fetch_assoc()) {
 
 
-echo "
+    echo "
 <option value='{$aula['ID_aula']}'>
 {$aula['Nome_curso']} - {$aula['Dia_semana']} 
 ({$aula['Horario_inicio']} às {$aula['Horario_final']})
 </option>
 ";
-
-
 }
-
-?>

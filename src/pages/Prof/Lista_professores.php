@@ -25,7 +25,7 @@ if (isset($_GET['id'])) {
 
     $sqlInfo = "SELECT * FROM Professor WHERE ID_professor = ?";
     $stmt = $conexao->prepare($sqlInfo);
-   $stmt->bind_param("i", $id);
+    $stmt->bind_param("i", $id);
     $stmt->execute();
 
     $professorSelecionado = $stmt->get_result()->fetch_assoc();
@@ -34,21 +34,23 @@ if (isset($_GET['id'])) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de professores</title>
-   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/lista_aluno_professores.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/lista_aluno_professores.css">
 
-<link rel="stylesheet" href="../../styles/Tok.css">
+    <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
+
 <body>
 
-    
-      <nav>
+
+    <nav>
         <a class="logo" href="Dashboard_professor.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -57,100 +59,101 @@ rel='stylesheet'>
             <div class="line4"></div>
         </div>
 
-          <ul class="nav-list">
+        <ul class="nav-list">
             <li><a href="Dashboard_professor.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
             <li><a href="Relatorio_professor.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
-           <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
+            <li><a href="Editar_professor.php" class="welcome">Olá, Prof-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-               <main>
-                <h1>Lista de professores </h1>
+    <main>
+        <h1>Lista de professores </h1>
 
-                <?php
-if (isset($_SESSION['mensagem'])) {
-    echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
-    unset($_SESSION['mensagem']);
-}
-?>
+        <?php
+        if (isset($_SESSION['mensagem'])) {
+            echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+            unset($_SESSION['mensagem']);
+        }
+        ?>
 
-    <div class="container-students">
-        
+        <div class="container-students">
 
-        <div class="list">
 
-            <h2>  Professores <i class='bx bx-group'></i></h2>
+            <div class="list">
 
-            <table class="table-students">
-    <tbody>
-    <?php while($professor = $resultado->fetch_assoc()) { ?>
+                <h2> Professores <i class='bx bx-group'></i></h2>
 
-    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
-    onclick="window.location='Lista_professores.php?id=<?php echo $professor['ID_professor']; ?>'">
+                <table class="table-students">
+                    <tbody>
+                        <?php while ($professor = $resultado->fetch_assoc()) { ?>
 
-    <td>
-        <?php echo $professor['Nome_professor']; ?>
-    </td>
+                            <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
+                                onclick="window.location='Lista_professores.php?id=<?php echo $professor['ID_professor']; ?>'">
 
-    </tr>
+                                <td>
+                                    <?php echo $professor['Nome_professor']; ?>
+                                </td>
 
-<?php } ?>
-    </tbody>
-            </table>
+                            </tr>
 
-        </div>
+                        <?php } ?>
+                    </tbody>
+                </table>
 
-        <div class="info">
+            </div>
 
-            <h2>Informações do professor <i class='bx bx-id-card'></i></h2>
+            <div class="info">
 
-            <div class="data">
+                <h2>Informações do professor <i class='bx bx-id-card'></i></h2>
 
-                <?php if ($professorSelecionado) { ?>
+                <div class="data">
 
-<p><strong>Nome:</strong>
-<?= $professorSelecionado['Nome_professor']; ?>
-</p>
+                    <?php if ($professorSelecionado) { ?>
 
-<p><strong>Telefone:</strong>
-<?= $professorSelecionado['Telefone_professor']; ?>
-</p>
+                        <p><strong>Nome:</strong>
+                            <?= $professorSelecionado['Nome_professor']; ?>
+                        </p>
 
-<p><strong>E-mail:</strong>
-<?= $professorSelecionado['Email_professor']; ?>
-</p>
+                        <p><strong>Telefone:</strong>
+                            <?= $professorSelecionado['Telefone_professor']; ?>
+                        </p>
 
-<p><strong>Status:</strong>
-<?= $professorSelecionado['Status_professor']; ?>
-</p>
+                        <p><strong>E-mail:</strong>
+                            <?= $professorSelecionado['Email_professor']; ?>
+                        </p>
 
-<p><strong>Tipo:</strong>
-<?= $professorSelecionado['Tipo_professor']; ?>
-</p>
+                        <p><strong>Status:</strong>
+                            <?= $professorSelecionado['Status_professor']; ?>
+                        </p>
 
-<?php } else { ?>
+                        <p><strong>Tipo:</strong>
+                            <?= $professorSelecionado['Tipo_professor']; ?>
+                        </p>
 
-<p>Selecione um professor na lista.</p>
+                    <?php } else { ?>
 
-<?php } ?>
-               
-               
-                
+                        <p>Selecione um professor na lista.</p>
+
+                    <?php } ?>
+
+
+
+                </div>
+
             </div>
 
         </div>
 
-    </div>
-    
-</main>
-    
+    </main>
+
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
 
 </body>
+
 </html>

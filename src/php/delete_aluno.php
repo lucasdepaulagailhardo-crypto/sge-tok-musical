@@ -33,13 +33,11 @@ $aulasDesativadas = $stmt->execute();
 if ($alunoDesativado && $aulasDesativadas) {
 
     $_SESSION['mensagem'] =
-    "<p class='ok' id='erro_login'>Aluno desativado com sucesso!</p>";
-
+        "<p class='ok' id='erro_login'>Aluno desativado com sucesso!</p>";
 } else {
 
     $_SESSION['mensagem'] =
-    "<p class='error' id='erro_login'>Erro ao desativar aluno.</p>";
-
+        "<p class='error' id='erro_login'>Erro ao desativar aluno.</p>";
 }
 
 
@@ -49,5 +47,3 @@ if ($_SESSION['tipo'] == 'ADM') {
     header("Location: ../pages/Prof/Lista_aluno_professor.php");
 }
 exit();
-
-?>

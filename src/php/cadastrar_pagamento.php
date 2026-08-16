@@ -5,83 +5,83 @@ session_start();
 include("conexao.php");
 
 
-if($_SERVER['REQUEST_METHOD'] == "POST"){
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
 
     $aula = htmlspecialchars($_POST['aula']);
     $valor = htmlspecialchars($_POST['valor']);
     $referencia = htmlspecialchars($_POST['referencia']);
-    $dataPagamento = !empty($_POST['dataPagamento']) 
-        ? $_POST['dataPagamento'] 
+    $dataPagamento = !empty($_POST['dataPagamento'])
+        ? $_POST['dataPagamento']
         : NULL;
 
-    
-
-$minReferencia = '2026-01';
 
 
-// Não permite referência anterior a janeiro de 2026
-if ($referencia < $minReferencia) {
+    $minReferencia = '2026-01';
 
-    $_SESSION['mensagem'] =
-        "<p class='error' id='erro_login'>
+
+    // Não permite referência anterior a janeiro de 2026
+    if ($referencia < $minReferencia) {
+
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>
             A referência não pode ser anterior a janeiro de 2026.
         </p>";
 
-    if ($_SESSION['tipo'] == 'ADM') {
-        header("Location: ../pages/Adm/Pagamento.php");
-    } else {
-        header("Location: ../pages/Prof/Pagamento.php");
+        if ($_SESSION['tipo'] == 'ADM') {
+            header("Location: ../pages/Adm/Pagamento.php");
+        } else {
+            header("Location: ../pages/Prof/Pagamento.php");
+        }
+
+        exit();
     }
 
-    exit();
-}
 
 
+    if (empty($dataPagamento)) {
 
-if (empty($dataPagamento)) {
-
-    $_SESSION['mensagem'] =
-        "<p class='error' id='erro_login'>
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>
             Informe a data do pagamento.
         </p>";
 
-    if ($_SESSION['tipo'] == 'ADM') {
-        header("Location: ../pages/Adm/Pagamento.php");
-    } else {
-        header("Location: ../pages/Prof/Pagamento.php");
+        if ($_SESSION['tipo'] == 'ADM') {
+            header("Location: ../pages/Adm/Pagamento.php");
+        } else {
+            header("Location: ../pages/Prof/Pagamento.php");
+        }
+
+        exit();
     }
 
-    exit();
-}
+
+
+    $mesPagamento = date(
+        'Y-m',
+        strtotime($dataPagamento)
+    );
 
 
 
-$mesPagamento = date(
-    'Y-m',
-    strtotime($dataPagamento)
-);
+    if ($referencia > $mesPagamento) {
 
-
-
-if ($referencia > $mesPagamento) {
-
-    $_SESSION['mensagem'] =
-        "<p class='error' id='erro_login'>
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>
             A referência não pode ser posterior ao mês do pagamento.
         </p>";
 
-    if ($_SESSION['tipo'] == 'ADM') {
-        header("Location: ../pages/Adm/Pagamento.php");
-    } else {
-        header("Location: ../pages/Prof/Pagamento.php");
+        if ($_SESSION['tipo'] == 'ADM') {
+            header("Location: ../pages/Adm/Pagamento.php");
+        } else {
+            header("Location: ../pages/Prof/Pagamento.php");
+        }
+
+        exit();
     }
 
-    exit();
-}
 
-
-$mesReferencia = $referencia . "-01";
+    $mesReferencia = $referencia . "-01";
 
 
 
@@ -92,10 +92,10 @@ $mesReferencia = $referencia . "-01";
 
 
 
-   
 
-    
-$sql = "
+
+
+    $sql = "
 SELECT Aluno.Data_matricula
 FROM Aula
 INNER JOIN Aluno
@@ -104,37 +104,37 @@ WHERE Aula.ID_aula = ?
 AND Aula.Status_aula = 'ATIVO'
 ";
 
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("i", $aula);
-$stmt->execute();
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("i", $aula);
+    $stmt->execute();
 
-$dadosAluno = $stmt->get_result()->fetch_assoc();
-
-
-
-$diaMatricula = date(
-    "d",
-    strtotime($dadosAluno['Data_matricula'])
-);
+    $dadosAluno = $stmt->get_result()->fetch_assoc();
 
 
 
-$vencimento = $referencia . "-" . $diaMatricula;
+    $diaMatricula = date(
+        "d",
+        strtotime($dadosAluno['Data_matricula'])
+    );
 
 
+
+    $vencimento = $referencia . "-" . $diaMatricula;
 
 
 
 
 
 
-        $status = "PAGO";
-
-   
 
 
+    $status = "PAGO";
 
-    
+
+
+
+
+
 
     $sql = "
     SELECT ID_pagamento
@@ -160,24 +160,23 @@ $vencimento = $referencia . "-" . $diaMatricula;
 
 
 
-    if($resultado->num_rows > 0){
+    if ($resultado->num_rows > 0) {
 
         $_SESSION['mensagem'] =
-        "<p class='error' id='erro_login'>Esse pagamento já foi registrado!</p>";
+            "<p class='error' id='erro_login'>Esse pagamento já foi registrado!</p>";
 
-     if ($_SESSION['tipo'] == 'ADM') {
-    header("Location: ../pages/Adm/Pagamento.php");
-} else {
-    header("Location: ../pages/Prof/Pagamento.php");
-}
-exit();
-
+        if ($_SESSION['tipo'] == 'ADM') {
+            header("Location: ../pages/Adm/Pagamento.php");
+        } else {
+            header("Location: ../pages/Prof/Pagamento.php");
+        }
+        exit();
     }
 
 
 
 
-    
+
 
     $sql = "
     INSERT INTO Pagamento
@@ -193,50 +192,42 @@ exit();
 
     VALUES
     (?,?,?,?,?,?)";
-    
+
 
 
     $stmt = $conexao->prepare($sql);
 
 
     $stmt->bind_param(
-    "dssssi",
-    $valor,
-    $mesReferencia,
-    $vencimento,
-    $dataPagamento,
-    $status,
-    $aula
-);
+        "dssssi",
+        $valor,
+        $mesReferencia,
+        $vencimento,
+        $dataPagamento,
+        $status,
+        $aula
+    );
 
 
 
-    if($stmt->execute()){
-
-
-        $_SESSION['mensagem'] =
-        "<p class='ok' id='erro_login'>Pagamento registrado com sucesso!</p>";
-
-
-    }else{
+    if ($stmt->execute()) {
 
 
         $_SESSION['mensagem'] =
-        "<p class='error' id='erro_login'>Erro ao registrar pagamento.</p>";
+            "<p class='ok' id='erro_login'>Pagamento registrado com sucesso!</p>";
+    } else {
 
+
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>Erro ao registrar pagamento.</p>";
     }
 
 
 
-   if ($_SESSION['tipo'] == 'ADM') {
-    header("Location: ../pages/Adm/Pagamento.php");
-} else {
-    header("Location: ../pages/Prof/Pagamento.php");
+    if ($_SESSION['tipo'] == 'ADM') {
+        header("Location: ../pages/Adm/Pagamento.php");
+    } else {
+        header("Location: ../pages/Prof/Pagamento.php");
+    }
+    exit();
 }
-exit();
-
-
-}
-
-
-?>

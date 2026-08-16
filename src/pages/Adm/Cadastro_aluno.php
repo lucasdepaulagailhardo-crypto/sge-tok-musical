@@ -15,29 +15,32 @@ if (!isset($_SESSION['usuario'])) {
 <!DOCTYPE html>
 
 <html lang="pt-br">
-<head> 
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Aluno</title><link
-href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
-rel='stylesheet'> 
- <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
- <link rel="stylesheet" href="../../styles/Tok.css">
-<link rel="stylesheet" href="../../styles/aluno.css">
+    <title>Cadastro de Aluno</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../../styles/Tok.css">
+    <link rel="stylesheet" href="../../styles/aluno.css">
 
 
 
 
 </head>
+
 <body>
 
-<?php 
-    
+    <?php
+
     include('../../php/conexao.php');
 
-     if($_SERVER['REQUEST_METHOD']=='POST'){
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
-     
+
 
         $aluno = htmlspecialchars($_POST['aluno']);
         $telefone = htmlspecialchars($_POST['telefone']);
@@ -53,38 +56,38 @@ rel='stylesheet'>
         $dataNascimento = new DateTime($datan);
 
 
-if ($dataMatricula < $dataNascimento) {
+        if ($dataMatricula < $dataNascimento) {
 
-    $_SESSION['dados_aluno'] = $_POST;
+            $_SESSION['dados_aluno'] = $_POST;
 
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
-    header("Location: Cadastro_aluno.php");
-    exit();
-}
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
 
 
-$idade = $dataNascimento->diff($dataMatricula)->y;
+        $idade = $dataNascimento->diff($dataMatricula)->y;
 
-if ($idade < 5) {
-    $_SESSION['dados_aluno'] = $_POST;
-    $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
-    header("Location: Cadastro_aluno.php");
-    exit();
-}
+        if ($idade < 5) {
+            $_SESSION['dados_aluno'] = $_POST;
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
 
         $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE RG_aluno = ? OR Cpf_aluno = ?";
-    $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("ss", $rg,$cpf);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param("ss", $rg, $cpf);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
 
-    if ($resultado->num_rows > 0) {
+        if ($resultado->num_rows > 0) {
 
-    $dado = $resultado->fetch_assoc();
+            $dado = $resultado->fetch_assoc();
 
-    if ($dado['Status_aluno'] == 'INATIVO') {
+            if ($dado['Status_aluno'] == 'INATIVO') {
 
-        $sql = "UPDATE Aluno
+                $sql = "UPDATE Aluno
                 SET Nome_aluno = ?,
                     Telefone_aluno = ?,
                     RG_aluno = ?,
@@ -97,78 +100,77 @@ if ($idade < 5) {
                     Nome_responsavel = ?
                 WHERE ID_aluno = ?";
 
+                $stmt = $conexao->prepare($sql);
+                $stmt->bind_param(
+                    "sssssssssi",
+                    $aluno,
+                    $telefone,
+                    $rg,
+                    $endereco,
+                    $cpf,
+                    $datam,
+                    $datan,
+                    $responsavelt,
+                    $responsaveln,
+                    $dado['ID_aluno']
+                );
+
+                $stmt->execute();
+
+                $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Aluno reativado com sucesso!</p>";
+                header("Location: Cadastro_aluno.php");
+                exit();
+            } else {
+                $_SESSION['dados_aluno'] = $_POST;
+                $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Já existe um aluno com este RG ou CPF.</p>";
+                header("Location: Cadastro_aluno.php");
+                exit();
+            }
+        }
+
+
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $status = "ATIVO";
+
         $stmt = $conexao->prepare($sql);
+
         $stmt->bind_param(
-            "sssssssssi",
+            "ssssssssss",
             $aluno,
             $telefone,
             $rg,
+            $status,
             $endereco,
             $cpf,
             $datam,
             $datan,
             $responsavelt,
-            $responsaveln,
-            $dado['ID_aluno']
+            $responsaveln
         );
 
-        $stmt->execute();
 
-        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Aluno reativado com sucesso!</p>";
-        header("Location: Cadastro_aluno.php");
-        exit();
-    } else {
-        $_SESSION['dados_aluno'] = $_POST;
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Já existe um aluno com este RG ou CPF.</p>";
+        try {
+            $stmt->execute();
+            $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
+        } catch (mysqli_sql_exception $e) {
+
+            if ($e->getCode() == 1062) {
+                $_SESSION['dados_aluno'] = $_POST;
+                $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG ou CPF já cadastrado!</p>";
+            } else {
+                $_SESSION['dados_aluno'] = $_POST;
+                $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro: " . $e->getMessage() . "</p>";
+            }
+        }
+
         header("Location: Cadastro_aluno.php");
         exit();
     }
-}
-    
-    
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";  
-  $status = "ATIVO";
 
-$stmt = $conexao->prepare($sql);
+    ?>
 
-$stmt->bind_param(
-    "ssssssssss",
-    $aluno,
-    $telefone,
-    $rg,
-    $status,
-    $endereco,
-    $cpf,
-    $datam,
-    $datan,
-    $responsavelt,
-    $responsaveln
-);
-
-
-     try {
-    $stmt->execute();
-    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
-} catch (mysqli_sql_exception $e) {
-
-    if ($e->getCode() == 1062) {
-        $_SESSION['dados_aluno'] = $_POST;
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG ou CPF já cadastrado!</p>";
-    } else {
-        $_SESSION['dados_aluno'] = $_POST;
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro: " . $e->getMessage() . "</p>";
-    }
-}
-
-header("Location: Cadastro_aluno.php");
-exit();
-
-     }
-
-?>
-
-      <nav>
+    <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
@@ -177,7 +179,7 @@ exit();
             <div class="line4"></div>
         </div>
 
-          <ul class="nav-list">
+        <ul class="nav-list">
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
@@ -188,99 +190,99 @@ exit();
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>
         </ul>
     </nav>
-   
-   
-    
-     
-   
-  
+
+
+
+
+
+
     <main class="container">
         <i class='bx bx-user-plus wrapper'></i>
         <form method="POST">
             <h1>Cadastro de Aluno</h1>
             <h5>Preencha os dados do alunos</h5>
 
-               <?php
-    if (isset($_SESSION['mensagem'])) {
-    echo $_SESSION['mensagem'];
-    unset($_SESSION['mensagem']);
-    }
-    ?>
-            
-            
-           <div class="form-grid">
-            <div class="input-box">
-                <label class="labels" for="nome"><b>Nome do aluno </b></label>
+            <?php
+            if (isset($_SESSION['mensagem'])) {
+                echo $_SESSION['mensagem'];
+                unset($_SESSION['mensagem']);
+            }
+            ?>
 
-                <input placeholder="Digite o nome completo do aluno" type="text" id="nome" name="aluno" 
-                value="<?= htmlspecialchars($dados['aluno'] ?? '') ?>" required pattern="[A-Za-zÀ-ÿ\s]+">
 
-                <i class='bx bx-edit-alt'></i>
-            </div>
-                 <div class="input-box">
+            <div class="form-grid">
+                <div class="input-box">
+                    <label class="labels" for="nome"><b>Nome do aluno </b></label>
+
+                    <input placeholder="Digite o nome completo do aluno" type="text" id="nome" name="aluno"
+                        value="<?= htmlspecialchars($dados['aluno'] ?? '') ?>" required pattern="[A-Za-zÀ-ÿ\s]+">
+
+                    <i class='bx bx-edit-alt'></i>
+                </div>
+                <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone"  value="<?= htmlspecialchars($dados['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                    <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" value="<?= htmlspecialchars($dados['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
-            </div>
+                </div>
 
-            <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="date"><b>Data da Matrícula</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="date"  value="<?= htmlspecialchars($dados['datam'] ?? '') ?>" name="datam"  min="2000-01-01"
-                    max="<?= date('Y-m-d') ?>" required>
+                    <input placeholder="dd/mm/aaaa" type="date" id="date" value="<?= htmlspecialchars($dados['datam'] ?? '') ?>" name="datam" min="2000-01-01"
+                        max="<?= date('Y-m-d') ?>" required>
                     <i class='bx bx-calendar'></i>
-            </div>
-            <div class="input-box">
-                <label class="labels" for="born"><b>Data de Nascimento</b></label>
-                <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>"  value="<?= htmlspecialchars($dados['datan'] ?? '') ?>" required>
-                <i class='bx bx-calendar'></i>
-            </div>
-            <div class="input-box">
+                </div>
+                <div class="input-box">
+                    <label class="labels" for="born"><b>Data de Nascimento</b></label>
+                    <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($dados['datan'] ?? '') ?>" required>
+                    <i class='bx bx-calendar'></i>
+                </div>
+                <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
-                <input placeholder="Digite o endereço do aluno" type="text" id="end"  value="<?= htmlspecialchars($dados['endereco'] ?? '') ?>" name="endereco" required>
+                    <input placeholder="Digite o endereço do aluno" type="text" id="end" value="<?= htmlspecialchars($dados['endereco'] ?? '') ?>" name="endereco" required>
                     <i class='bx bx-map'></i>
-            </div>
+                </div>
 
-             <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="cpf"><b>CPF</b></label>
-                <input placeholder="Digite o CPF do aluno" type="text" name="cpf" id="cpf"  value="<?= htmlspecialchars($dados['cpf'] ?? '') ?>" inputmode="numeric"
-                maxlength="14"
-                 pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
-                   <i class='bx bx-id-card'></i>
-            </div>
+                    <input placeholder="Digite o CPF do aluno" type="text" name="cpf" id="cpf" value="<?= htmlspecialchars($dados['cpf'] ?? '') ?>" inputmode="numeric"
+                        maxlength="14"
+                        pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
+                    <i class='bx bx-id-card'></i>
+                </div>
 
-              <div class="input-box">
+                <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
-                <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg"  value="<?= htmlspecialchars($dados['rg'] ?? '') ?>" inputmode="numeric"
-                maxlength="14" required pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
-            
-                   <i class='bx bxs-id-card'></i>
-            </div>
+                    <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg" value="<?= htmlspecialchars($dados['rg'] ?? '') ?>" inputmode="numeric"
+                        maxlength="14" required pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
 
-             <div class="input-box">
-                <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
-                <input placeholder="Digite o nome completo do responsável" type="text" id="nomer" name="responsaveln"  value="<?= htmlspecialchars($dados['responsaveln'] ?? '') ?>" pattern="[A-Za-zÀ-ÿ\s]+">
-                <i class='bx bx-user-circle'></i>
-            </div>
+                    <i class='bx bxs-id-card'></i>
+                </div>
 
-            <div class="input-box">
+                <div class="input-box">
+                    <label class="labels" for="nomer"><b>Nome do Responsável </b></label>
+                    <input placeholder="Digite o nome completo do responsável" type="text" id="nomer" name="responsaveln" value="<?= htmlspecialchars($dados['responsaveln'] ?? '') ?>" pattern="[A-Za-zÀ-ÿ\s]+">
+                    <i class='bx bx-user-circle'></i>
+                </div>
+
+                <div class="input-box">
                     <label class="labels" for="telr"><b>Telefone Responsável</b></label>
-                <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt"  value="<?= htmlspecialchars($dados['responsavelt'] ?? '') ?>" maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
+                    <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt" value="<?= htmlspecialchars($dados['responsavelt'] ?? '') ?>" maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
+                </div>
             </div>
-            </div>
-        
-          
+
+
             <button type="submit" class="register wrapper">Registrar Aluno
                 <i class='bx bx-save'></i>
             </button>
-             <a href="Lista_alunos.php" class="back ">Lista de Alunos
+            <a href="Lista_alunos.php" class="back ">Lista de Alunos
                 <i class='bx bx-list-ul'></i>
-             
+
             </a>
-         
+
         </form>
     </main>
-    
+
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>

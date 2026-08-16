@@ -8,6 +8,9 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
     $idProfessor = $_SESSION['id_professor'];
 
+    $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+    $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
+    $filtroProfessor = $idProfessor;
 
 $porPagina = 4;
 
@@ -27,16 +30,7 @@ INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 
 WHERE Aula.Status_aula = 'ATIVO'
-AND Aula.COD_professor = ?
-
-ORDER BY Aluno.Nome_aluno
-LIMIT ?, ?";
-
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("iii", $idProfessor, $inicio, $porPagina);
-$stmt->execute();
-
-$resultado = $stmt->get_result();
+AND Aula.COD_professor = ?";
 
 $sqlTotal = "
 SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
@@ -46,13 +40,65 @@ ON Aula.COD_aluno = Aluno.ID_aluno
 WHERE Aula.Status_aula = 'ATIVO'
 AND Aula.COD_professor = ?";
 
-$stmt = $conexao->prepare($sqlTotal);
-$stmt->bind_param("i", $idProfessor);
+$params = [];
+$params[] = $idProfessor;
+$tipo = 'i';
+
+if (!empty($filtroAluno)) {
+    $sql .= " AND Aluno.Nome_aluno LIKE ?";
+    $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+    $params[] = "%" . $filtroAluno . "%";
+    $tipo .= 's';
+}
+if (!empty($filtroCurso)) {
+    $sql .= " AND Aula.COD_curso = ?";
+    $sqlTotal .= " AND Aula.COD_curso = ?";
+    $params[] = $filtroCurso;
+    $tipo .= 'i';
+}
+
+$sql .= " ORDER BY Aluno.Nome_aluno
+LIMIT ?, ?";
+
+$stmt = $conexao->prepare($sql);
+
+$paramQuery = $params;
+$paramQuery[] = $inicio;
+$paramQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
+$stmt->bind_param($tipoQuery, ...$paramQuery);
 $stmt->execute();
-$totalRegistros = $stmt->get_result()->fetch_assoc()['total'];
+$resultado = $stmt->get_result();
+
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
+
+$resultTotal = $stmtTotal->get_result();
+$totalRegistros = $resultTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
+//Consulta sobre cursos registrados
+$sqlCursos = "SELECT DISTINCT Curso.* FROM Curso 
+INNER JOIN Aula ON Aula.COD_curso = Curso.ID_curso 
+WHERE Aula.COD_professor = ?
+ORDER BY Curso.Nome_curso";
+$stmtCursos = $conexao->prepare($sqlCursos);
+$stmtCursos->bind_param("i", $idProfessor);
+$stmtCursos->execute();
+$resultadoCursos = $stmtCursos->get_result();
 
+//Consulta sobre professores registrados
+$sqlProfessores = "SELECT DISTINCT Professor.* FROM Professor 
+WHERE Professor.ID_professor = ?
+ORDER BY Nome_professor";
+$stmtProfessores = $conexao->prepare($sqlProfessores);
+$stmtProfessores->bind_param("i", $idProfessor);
+$stmtProfessores->execute();
+$resultadoProfessores = $stmtProfessores->get_result();
 
 $aulaSelecionada = null;
 
@@ -144,7 +190,65 @@ rel='stylesheet'>
     </nav>
                <main>
                 <h1>Lista de aulas</h1>
+<div class="filtros">
 
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="aluno"
+        placeholder="Pesquisar aluno..."
+        value="<?php echo $_GET['aluno'] ?? ''; ?>"
+    >
+
+
+    <select name="curso">
+
+        <option value="">Cursos</option>
+
+        <?php 
+    if ($resultadoCursos && $resultadoCursos->num_rows > 0) {
+        while ($curso = $resultadoCursos->fetch_assoc()) {
+            // Mantém a opção selecionada caso já tenha sido enviada via GET
+            $selected = (isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) ? 'selected' : '';
+            
+            echo "<option value='" . $curso['ID_curso'] . "' $selected>" 
+                 . htmlspecialchars($curso['Nome_curso']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <select name="professor">
+
+
+        <?php 
+    if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
+        while ($professor = $resultadoProfessores->fetch_assoc()) {
+            $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
+            
+            echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
+                 . htmlspecialchars($professor['Nome_professor']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+</form>
+</div>
                 
 <?php
 if (isset($_SESSION['mensagem'])) {

@@ -289,7 +289,6 @@ href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'rel='stylesheet'>
 <body>
          <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
-        <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
             <div class="line1"></div>
             <div class="line2"></div>
@@ -298,7 +297,6 @@ href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'rel='stylesheet'>
         </div>
 
           <ul class="nav-list">
-            <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Dashboard_adm.php">Início</a></li>
             <li><a href="Cadastro_aluno.php">Cadastrar Aluno</a></li>
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>

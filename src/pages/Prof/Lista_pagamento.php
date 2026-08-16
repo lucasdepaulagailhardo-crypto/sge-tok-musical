@@ -9,7 +9,11 @@ if (!isset($_SESSION['usuario'])) {
 include('../../php/conexao.php');
 $idProfessor = $_SESSION['id_professor'];
 
-$porPagina = 4; 
+$filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+$filtroMes = isset($_GET['mes']) ? trim($_GET['mes']) : '';
+$filtroAno = isset($_GET['ano']) ? trim($_GET['ano']) : '';
+
+$porPagina = 2; 
 
 $pagina = isset($_GET['pagina']) ? $_GET['pagina'] : 1;
 
@@ -35,27 +39,79 @@ ON Aula.COD_aluno = Aluno.ID_aluno
 INNER JOIN Curso
 ON Aula.COD_curso = Curso.ID_curso
 
-WHERE Aula.COD_professor = ?
+WHERE Aula.COD_professor = ?";
 
-ORDER BY Pagamento.Mes_referencia DESC,
-         Aluno.Nome_aluno
+$sqlTotal = "SELECT COUNT(*) as total FROM Pagamento
 
-LIMIT ?, ?";
+INNER JOIN Aula
+ON Pagamento.COD_aula = Aula.ID_aula
+
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+
+INNER JOIN Curso
+ON Aula.COD_curso = Curso.ID_curso
+WHERE Aula.COD_professor = ?";
+
+$params = [];
+$params[] = $idProfessor;
+$tipo = 'i';
+
+if(!empty($filtroAluno) || !empty($filtroMes) || !empty($filtroAno)
+){
+    if(!empty($filtroAluno)){
+        $sql .= " AND Aluno.Nome_aluno LIKE ?";
+        $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+        $params[] = "%$filtroAluno%";
+        $tipo .= 's';
+    }
+
+    if(!empty($filtroMes)){
+        $sql .= " AND MONTH(Pagamento.Mes_referencia) = ?";
+        $sqlTotal .= " AND MONTH(Pagamento.Mes_referencia) = ?";
+        $params[] = $filtroMes;
+        $tipo .= 'i';
+    }
+
+    if(!empty($filtroAno)){
+        $sql .= " AND YEAR(Pagamento.Mes_referencia) = ?";
+        $sqlTotal .= " AND YEAR(Pagamento.Mes_referencia) = ?";
+        $params[] = $filtroAno;
+        $tipo .= 'i';
+    }
+}
+
+
+$paramsQuery = $params;
+$paramsQuery[] = $inicio;
+$paramsQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
+$sql .= " ORDER BY Pagamento.Mes_referencia DESC,
+         Aluno.Nome_aluno 
+         LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param(
-    "iii",
-    $idProfessor,
-    $inicio,
-    $porPagina
+    $tipoQuery,
+    ...$paramsQuery
 );
 
 
-$stmt->execute();
 
+$stmt->execute();
 $resultado = $stmt->get_result();
 
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
+
+$resultadoTotal = $stmtTotal->get_result();
+$totalRegistros = $resultadoTotal->fetch_assoc()['total'];
+$totalPaginas = ceil($totalRegistros / $porPagina);
 
 $pagamentoSelecionado = null;
 
@@ -151,18 +207,26 @@ rel='stylesheet'>
 
         <option value="">Todos os meses</option>
 
-        <option value="01">Janeiro</option>
-        <option value="02">Fevereiro</option>
-        <option value="03">Março</option>
-        <option value="04">Abril</option>
-        <option value="05">Maio</option>
-        <option value="06">Junho</option>
-        <option value="07">Julho</option>
-        <option value="08">Agosto</option>
-        <option value="09">Setembro</option>
-        <option value="10">Outubro</option>
-        <option value="11">Novembro</option>
-        <option value="12">Dezembro</option>
+        <?php 
+    $meses = [
+        1 => 'Janeiro',
+        2 => 'Fevereiro',
+        3 => 'Março',
+        4 => 'Abril',
+        5 => 'Maio',
+        6 => 'Junho',
+        7 => 'Julho',
+        8 => 'Agosto',
+        9 => 'Setembro',
+        10 => 'Outubro',
+        11 => 'Novembro',
+        12 => 'Dezembro'
+    ];
+    foreach ($meses as $numero => $nome) {
+        $selected = (isset($_GET['mes']) && $_GET['mes'] == $numero) ? 'selected' : '';
+        echo "<option value='$numero' $selected>$nome</option>";
+    }
+?>
 
     </select>
 
@@ -171,9 +235,34 @@ rel='stylesheet'>
 
         <option value="">Todos os anos</option>
 
-        <option value="2026">2026</option>
-        <option value="2025">2025</option>
-        <option value="2024">2024</option>
+         <?php 
+            // Usamos DISTINCT para não repetir o mesmo ano várias vezes
+    $sqlAnoPagamento = "SELECT DISTINCT YEAR(Data_pagamento) AS ano 
+                        FROM Pagamento 
+                        INNER JOIN Aula ON Pagamento.COD_aula = Aula.ID_aula
+                        WHERE Data_pagamento IS NOT NULL
+                        AND Aula.COD_professor = ? 
+                        ORDER BY ano DESC";
+
+                        $sqlAnoPagamento = $conexao->prepare($sqlAnoPagamento);
+                        $sqlAnoPagamento->bind_param("i", $idProfessor);
+                        $sqlAnoPagamento->execute();
+                        
+                        $resultadoAno = $sqlAnoPagamento->get_result();
+
+    if ($resultadoAno && $resultadoAno->num_rows > 0) {
+        while ($linha = $resultadoAno->fetch_assoc()) {
+            $valorAno = $linha['ano'];
+            
+            // Verifica se este ano é o que já está selecionado na busca (via GET)
+            $selected = (isset($_GET['ano']) && $_GET['ano'] == $valorAno) ? 'selected' : '';
+            
+            echo "<option value='" . $valorAno . "' $selected>" 
+                 . $valorAno 
+                 . "</option>";
+        }
+    }
+        ?>
 
     </select>
 
@@ -228,16 +317,21 @@ if (isset($_SESSION['mensagem'])) {
 
 
 <div class="paginas">
+    <?php if ($pagina > 1){ ?>
+        <?php 
+            $paramsPrev = $_GET;
+            $paramsPrev['pagina'] = $pagina - 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsPrev); ?>">←</a>
+    <?php } ?>
 
-<a href="?pagina=<?php echo $pagina-1; ?>">
-← 
-</a>
-
-
-<a href="?pagina=<?php echo $pagina+1; ?>">
- →
-</a>
-
+    <?php if ($pagina < $totalPaginas){ ?>
+        <?php 
+            $paramsNext = $_GET;
+            $paramsNext['pagina'] = $pagina + 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsNext); ?>">→</a>
+    <?php } ?>
 </div>
 
         </div>

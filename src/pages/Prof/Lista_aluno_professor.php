@@ -8,6 +8,10 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 $idProfessor = $_SESSION['id_professor'];
 
+    $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+    $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
+    $filtroProfessor = $idProfessor;
+
 $porPagina = 4;
 
 $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
@@ -20,15 +24,7 @@ SELECT DISTINCT Aluno.*
 FROM Aluno
 INNER JOIN Aula ON Aula.COD_aluno = Aluno.ID_aluno
 WHERE Aluno.Status_aluno = 'ATIVO'
-AND Aula.COD_professor = ?
-ORDER BY Aluno.Nome_aluno
-LIMIT ?, ?
-";
-
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("iii", $idProfessor, $inicio, $porPagina);
-$stmt->execute();
-$resultado = $stmt->get_result();
+AND Aula.COD_professor = ?";
 
 $sqlTotal = "
 SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
@@ -38,12 +34,66 @@ WHERE Aluno.Status_aluno = 'ATIVO'
 AND Aula.COD_professor = ?
 ";
 
-$stmt = $conexao->prepare($sqlTotal);
-$stmt->bind_param("i", $idProfessor);
+$params = [];
+$params[] = $idProfessor;
+$tipo = 'i';
+
+
+if (!empty($filtroAluno)) {
+    $sql .= " AND Aluno.Nome_aluno LIKE ?";
+    $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+    $params[] = "%" . $filtroAluno . "%";
+    $tipo .= 's';
+}
+if (!empty($filtroCurso)) {
+    $sql .= " AND Aula.COD_curso = ?";
+    $sqlTotal .= " AND Aula.COD_curso = ?";
+    $params[] = $filtroCurso;
+    $tipo .= 'i';
+}
+
+$paramQuery = $params;
+$paramQuery[] = $inicio;
+$paramQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
+$sql .=" ORDER BY Aluno.Nome_aluno
+LIMIT ?, ?
+";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param($tipoQuery, ...$paramQuery);
 $stmt->execute();
-$totalRegistros = $stmt->get_result()->fetch_assoc()['total'];
+$resultado = $stmt->get_result();
+
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
+
+$resultadoTotal = $stmtTotal->get_result();
+$totalRegistros = $resultadoTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
+//Consulta sobre cursos registrados
+$sqlCursos = "SELECT DISTINCT Curso.* FROM Curso 
+INNER JOIN Aula ON Aula.COD_curso = Curso.ID_curso 
+WHERE Aula.COD_professor = ?
+ORDER BY Curso.Nome_curso";
+$stmtCursos = $conexao->prepare($sqlCursos);
+$stmtCursos->bind_param("i", $idProfessor);
+$stmtCursos->execute();
+$resultadoCursos = $stmtCursos->get_result();
+
+//Consulta sobre professores registrados
+$sqlProfessores = "SELECT DISTINCT Professor.* FROM Professor 
+WHERE Professor.ID_professor = ?
+ORDER BY Nome_professor";
+$stmtProfessores = $conexao->prepare($sqlProfessores);
+$stmtProfessores->bind_param("i", $idProfessor);
+$stmtProfessores->execute();
+$resultadoProfessores = $stmtProfessores->get_result();
 
 $alunoSelecionado = null;
 
@@ -63,7 +113,6 @@ $stmt->bind_param("ii", $id, $idProfessor);
 $stmt->execute();
 
 $alunoSelecionado = $stmt->get_result()->fetch_assoc();
-
 }
 
 ?>
@@ -119,7 +168,7 @@ rel='stylesheet'>
     >
 
 
-    <select name="cursos">
+    <select name="curso">
 
         <option value="">Cursos</option>
 
@@ -139,10 +188,8 @@ rel='stylesheet'>
     </select>
 
 
-    <select name="professores">
+    <select name="professor">
 
-        <option value="">Professor</option>
-        
 
         <?php 
     if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {

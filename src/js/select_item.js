@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-  
+
     const container = document.querySelector('[data-selecionavel]');
     if (!container) return;
 
@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded', function () {
             const id = this.dataset.id;
             if (!id) return;
 
-       
+
             linhas.forEach(l => l.classList.remove('selecionado'));
             this.classList.add('selecionado');
 
-           
+
             botoesComUrl.forEach(function (botao) {
                 const template = botao.dataset.urlTemplate;
                 botao.href = template.replace('{id}', id);

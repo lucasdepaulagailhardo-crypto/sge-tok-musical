@@ -4,94 +4,98 @@ const telefones = [
 ];
 
 telefones.forEach(telefone => {
-    if(telefone){
-    telefone.addEventListener("input", function () {
+    if (telefone) {
+        telefone.addEventListener("input", function () {
+            let valor = this.value.replace(/\D/g, "");
+
+            if (valor.length > 11) {
+                valor = valor.substring(0, 11);
+            }
+
+            if (valor.length > 10) {
+                valor = valor.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+            } else if (valor.length > 6) {
+                valor = valor.replace(/(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
+            } else if (valor.length > 2) {
+                valor = valor.replace(/(\d{2})(\d+)/, "($1) $2");
+            } else if (valor.length > 0) {
+                valor = valor.replace(/(\d+)/, "($1");
+            }
+
+            this.value = valor;
+        });
+    }
+});
+
+const cpf = document.getElementById("cpf");
+if (cpf) {
+
+    cpf.addEventListener("input", function () {
         let valor = this.value.replace(/\D/g, "");
 
         if (valor.length > 11) {
             valor = valor.substring(0, 11);
         }
 
-        if (valor.length > 10) {
-            valor = valor.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-        } else if (valor.length > 6) {
-            valor = valor.replace(/(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
-        } else if (valor.length > 2) {
-            valor = valor.replace(/(\d{2})(\d+)/, "($1) $2");
-        } else if (valor.length > 0) {
-            valor = valor.replace(/(\d+)/, "($1");
+        valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+        valor = valor.replace(/(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
+        valor = valor.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3-$4");
+
+        this.value = valor;
+    });
+}
+
+const rg = document.getElementById("rg");
+if (rg) {
+
+    rg.addEventListener("input", function () {
+        let valor = this.value.toUpperCase();
+
+
+        valor = valor.replace(/[^0-9X]/g, "");
+
+        if (valor.length > 9) {
+            valor = valor.substring(0, 9);
+        }
+
+        if (valor.length > 2) {
+            valor = valor.replace(/(\d{2})(\d)/, "$1.$2");
+        }
+
+        if (valor.length > 6) {
+            valor = valor.replace(/(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+        }
+
+        if (valor.length > 8) {
+            valor = valor.replace(/(\d{2})\.(\d{3})\.(\d{3})([0-9X])/, "$1.$2.$3-$4");
         }
 
         this.value = valor;
     });
-}});
-
-const cpf = document.getElementById("cpf");
-if(cpf){
-
-cpf.addEventListener("input", function () {
-    let valor = this.value.replace(/\D/g, "");
-
-    if (valor.length > 11) {
-        valor = valor.substring(0, 11);
-    }
-
-    valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
-    valor = valor.replace(/(\d{3})\.(\d{3})(\d)/, "$1.$2.$3");
-    valor = valor.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, "$1.$2.$3-$4");
-
-    this.value = valor;
-});}
-
-const rg = document.getElementById("rg");
-if(rg){
-
-rg.addEventListener("input", function () {
-    let valor = this.value.toUpperCase();
-
-
-    valor = valor.replace(/[^0-9X]/g, "");
-
-    if (valor.length > 9) {
-        valor = valor.substring(0, 9);
-    }
-
-    if (valor.length > 2) {
-        valor = valor.replace(/(\d{2})(\d)/, "$1.$2");
-    }
-
-    if (valor.length > 6) {
-        valor = valor.replace(/(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
-    }
-
-    if (valor.length > 8) {
-        valor = valor.replace(/(\d{2})\.(\d{3})\.(\d{3})([0-9X])/, "$1.$2.$3-$4");
-    }
-
-    this.value = valor;
-});}
+}
 
 const valor = document.getElementById("valor");
-if(valor){
+if (valor) {
 
-valor.addEventListener("input", function () {
+    valor.addEventListener("input", function () {
 
-    let numero = this.value.replace(/\D/g, "");
+        let numero = this.value.replace(/\D/g, "");
 
-    if (numero === "") {
-        this.value = "";
-        return;
-    }
+        if (numero === "") {
+            this.value = "";
+            return;
+        }
 
-    numero = (Number(numero) / 100).toFixed(2);
+        numero = (Number(numero) / 100).toFixed(2);
 
-    numero = numero.replace(".", ",");
+        numero = numero.replace(".", ",");
 
-    numero = numero.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        numero = numero.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-    this.value = "R$ " + numero;
+        this.value = "R$ " + numero;
 
-});}
+    });
+}
 
 const dataPagamento = document.getElementById("dataPagamento");
 

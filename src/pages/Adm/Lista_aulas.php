@@ -56,6 +56,12 @@ if (!empty($filtroProfessor)) {
     $sqlTotal .= " AND Aula.COD_professor = ?";
     $params[] = $filtroProfessor;
     $tipo .= 'i';
+}elseif(!isset($_GET['professor'])) {
+    $sql .= " AND Aula.COD_professor = ? ";
+    $sqlTotal .= " AND Aula.COD_professor = ? ";
+    $filtroProfessor = $_SESSION['id_professor'];
+    $params[] = $filtroProfessor;
+    $tipo .= "i";
 }
 
 $sql .= " ORDER BY Aluno.Nome_aluno

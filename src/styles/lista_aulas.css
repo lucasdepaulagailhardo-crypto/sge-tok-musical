@@ -69,7 +69,56 @@ i{
     cursor: pointer;
 }
 
+.filtros {
+    width: 90%;
+    margin: 10px auto;
+}
 
+.filtros form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filtros input,
+.filtros select {
+    height: 32px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    
+}
+
+
+.filtros button {
+    height: 32px;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #ff7a00;
+    color: white;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filtros button i {
+    font-size: 16px;
+    color:black;
+}
+
+.filtros button:hover {
+    opacity: .85;
+}
 
 
 .container-students{

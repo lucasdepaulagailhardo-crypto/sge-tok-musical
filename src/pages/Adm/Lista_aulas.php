@@ -7,6 +7,9 @@ if (!isset($_SESSION['usuario'])) {
 }
     include('../../php/conexao.php');
 
+    $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+    $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
+    $filtroProfessor = isset($_GET['professor']) ? trim($_GET['professor']) : '';
 
 $porPagina = 4;
 
@@ -24,30 +27,69 @@ FROM Aula
 
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
-
-WHERE Aula.Status_aula = 'ATIVO'
-
-ORDER BY Aluno.Nome_aluno
-LIMIT ?, ?";
-
-$stmt = $conexao->prepare($sql);
-$stmt->bind_param("ii", $inicio, $porPagina);
-$stmt->execute();
-
-$resultado = $stmt->get_result();
+WHERE Aula.Status_aula = 'ATIVO' ";
 
 $sqlTotal = "
 SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
 FROM Aula
 INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
-WHERE Aula.Status_aula = 'ATIVO'";
+WHERE Aula.Status_aula = 'ATIVO' ";
 
-$resultadoTotal = $conexao->query($sqlTotal);
+$params = [];
+$tipo = '';
+
+if (!empty($filtroAluno)) {
+    $sql .= " AND Aluno.Nome_aluno LIKE ?";
+    $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+    $params[] = "%" . $filtroAluno . "%";
+    $tipo .= 's';
+}
+if (!empty($filtroCurso)) {
+    $sql .= " AND Aula.COD_curso = ?";
+    $sqlTotal .= " AND Aula.COD_curso = ?";
+    $params[] = $filtroCurso;
+    $tipo .= 'i';
+}
+if (!empty($filtroProfessor)) {
+    $sql .= " AND Aula.COD_professor = ?";
+    $sqlTotal .= " AND Aula.COD_professor = ?";
+    $params[] = $filtroProfessor;
+    $tipo .= 'i';
+}
+
+$sql .= " ORDER BY Aluno.Nome_aluno
+LIMIT ?, ?";
+
+$stmt = $conexao->prepare($sql);
+
+$paramsQuery = $params;
+$paramsQuery[] = $inicio;
+$paramsQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
+$stmt->bind_param($tipoQuery, ...$paramsQuery);
+$stmt->execute();
+
+$resultado = $stmt->get_result();
+
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
+
+$resultadoTotal = $stmtTotal->get_result();
 $totalRegistros = $resultadoTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
+//Consulta sobre cursos registrados
+$sqlCursos = "SELECT * FROM Curso ORDER BY Nome_curso";
+$resultadoCursos = $conexao->query($sqlCursos);
 
+//Consulta sobre professores registrados
+$sqlProfessores = "SELECT * FROM Professor ORDER BY Nome_professor";
+$resultadoProfessores = $conexao->query($sqlProfessores);
 
 $aulaSelecionada = null;
 
@@ -113,7 +155,6 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 rel='stylesheet'> 
  <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
  <link rel="stylesheet" href="../../styles/lista_aulas.css">
-
 <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
 <body>
@@ -141,7 +182,68 @@ rel='stylesheet'>
     </nav>
                <main>
                 <h1>Lista de aulas (Adm)</h1>
+                <div class="filtros">
 
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="aluno"
+        placeholder="Pesquisar aluno..."
+        value="<?php echo $_GET['aluno'] ?? ''; ?>"
+    >
+
+
+    <select name="curso">
+
+        <option value="">Cursos</option>
+
+        <?php 
+    if ($resultadoCursos && $resultadoCursos->num_rows > 0) {
+        while ($curso = $resultadoCursos->fetch_assoc()) {
+            // Mantém a opção selecionada caso já tenha sido enviada via GET
+            $selected = (isset($_GET['curso']) && $_GET['curso'] == $curso['ID_curso']) ? 'selected' : '';
+            
+            echo "<option value='" . $curso['ID_curso'] . "' $selected>" 
+                 . htmlspecialchars($curso['Nome_curso']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <select name="professor">
+
+        <option value="">Professor</option>
+        
+
+        <?php 
+    if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
+        while ($professor = $resultadoProfessores->fetch_assoc()) {
+            $selected = ($filtroProfessor == $professor['ID_professor']) ? 'selected' : '';
+            
+            echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
+                 . htmlspecialchars($professor['Nome_professor']) 
+                 . "</option>";
+        }
+    }
+    ?>
+
+    </select>
+
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+</form>
+</div>
+        
                 
 <?php
 if (isset($_SESSION['mensagem'])) {
@@ -177,16 +279,20 @@ onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>&pa
 
             <div class="paginas">
 
-    <?php if($pagina > 1){ ?>
-        <a href="?pagina=<?php echo $pagina-1; ?>">
-            ←
-        </a>
+    <?php if ($pagina > 1){ ?>
+        <?php 
+            $paramsPrev = $_GET;
+            $paramsPrev['pagina'] = $pagina - 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsPrev); ?>">←</a>
     <?php } ?>
 
-    <?php if($pagina < $totalPaginas){ ?>
-        <a href="?pagina=<?php echo $pagina+1; ?>">
-            →
-        </a>
+    <?php if ($pagina < $totalPaginas){ ?>
+        <?php 
+            $paramsNext = $_GET;
+            $paramsNext['pagina'] = $pagina + 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsNext); ?>">→</a>
     <?php } ?>
 
 </div>

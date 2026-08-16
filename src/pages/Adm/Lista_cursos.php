@@ -6,13 +6,26 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 
+    $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
+
     include('../../php/conexao.php');
 
 $sql = "SELECT * FROM Curso
         WHERE Status_curso = 'ATIVO'";
+
+ $params = [];
+$tipo = '';
         
+if (!empty($filtroCurso)) {
+    $sql .= " AND Nome_curso LIKE ?";
+    $params[] = "%" . $filtroCurso . "%";
+    $tipo .= 's';
+}
 
 $stmt = $conexao->prepare($sql);
+if (!empty($params)) {
+    $stmt->bind_param($tipo, ...$params);
+}
 $stmt->execute();
 
 $resultado = $stmt->get_result();
@@ -69,7 +82,26 @@ rel='stylesheet'>
     </nav>
                <main>
                 <h1>Lista de Cursos</h1>
+<div class="filtros">
 
+<form method="GET">
+
+    <input 
+        type="text" 
+        name="curso"
+        placeholder="Pesquisar curso..."
+        value="<?php echo $_GET['curso'] ?? ''; ?>"
+    >
+
+    <button type="submit">
+
+        <i class='bx bx-search'></i>
+
+        Pesquisar
+
+    </button>
+</form>
+</div>
                               <?php
 if (isset($_SESSION['mensagem'])) {
     echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";

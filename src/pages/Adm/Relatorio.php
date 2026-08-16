@@ -235,26 +235,27 @@ $total = $dados['total'] ?? 0;
 
     <select name="ano" onchange="this.form.submit()">
 
-        <?php
+        <?php 
+            // Usamos DISTINCT para não repetir o mesmo ano várias vezes
+    $sqlAnoPagamento = "SELECT DISTINCT YEAR(Data_pagamento) AS ano 
+                        FROM Pagamento 
+                        WHERE Data_pagamento IS NOT NULL 
+                        ORDER BY ano DESC";
+                        
+    $resultadoAno = $conexao->query($sqlAnoPagamento);
 
-        $anoInicio = 2026;
-        $anoAtual = date('Y');
-
-        for($i = $anoAtual; $i >= $anoInicio; $i--){
-
-            echo "
-            <option value='$i'";
-
-            if($ano == $i){
-                echo " selected ";
-            }
-
-            echo ">
-                $i
-            </option>";
-
+    if ($resultadoAno && $resultadoAno->num_rows > 0) {
+        while ($linha = $resultadoAno->fetch_assoc()) {
+            $valorAno = $linha['ano'];
+            
+            // Verifica se este ano é o que já está selecionado na busca (via GET)
+            $selected = (isset($_GET['ano']) && $_GET['ano'] == $valorAno) ? 'selected' : '';
+            
+            echo "<option value='" . $valorAno . "' $selected>" 
+                 . $valorAno 
+                 . "</option>";
         }
-
+    }
         ?>
 
     </select>

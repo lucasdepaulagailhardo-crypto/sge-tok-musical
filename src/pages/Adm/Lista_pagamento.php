@@ -8,6 +8,9 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+    $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+    $filtroMes = isset($_GET['mes']) ? trim($_GET['mes']) : '';
+    $filtroAno = isset($_GET['ano']) ? trim($_GET['ano']) : '';
 
 $porPagina = 2; 
 
@@ -33,26 +36,74 @@ INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 
 INNER JOIN Curso
-ON Aula.COD_curso = Curso.ID_curso
+ON Aula.COD_curso = Curso.ID_curso";
 
-ORDER BY Pagamento.Mes_referencia DESC,
+$sqlTotal = "SELECT COUNT(*) as total FROM Pagamento
+
+INNER JOIN Aula
+ON Pagamento.COD_aula = Aula.ID_aula
+
+INNER JOIN Aluno
+ON Aula.COD_aluno = Aluno.ID_aluno
+
+INNER JOIN Curso
+ON Aula.COD_curso = Curso.ID_curso";
+
+$params = [];
+$tipo = '';
+
+if(!empty($filtroAluno) || !empty($filtroMes) || !empty($filtroAno)
+){
+    $sql .= " WHERE 1=1";
+    $sqlTotal .= " WHERE 1=1";
+
+    if(!empty($filtroAluno)){
+        $sql .= " AND Aluno.Nome_aluno LIKE ?";
+        $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+        $params[] = "%$filtroAluno%";
+        $tipo .= 's';
+    }
+
+    if(!empty($filtroMes)){
+        $sql .= " AND MONTH(Pagamento.Mes_referencia) = ?";
+        $sqlTotal .= " AND MONTH(Pagamento.Mes_referencia) = ?";
+        $params[] = $filtroMes;
+        $tipo .= 'i';
+    }
+
+    if(!empty($filtroAno)){
+        $sql .= " AND YEAR(Pagamento.Mes_referencia) = ?";
+        $sqlTotal .= " AND YEAR(Pagamento.Mes_referencia) = ?";
+        $params[] = $filtroAno;
+        $tipo .= 'i';
+    }
+}
+
+$sql .= " ORDER BY Pagamento.Mes_referencia DESC,
          Aluno.Nome_aluno
-
-LIMIT ?, ?";
+         LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
 
+$paramsQuery = $params;
+$paramsQuery[] = $inicio;
+$paramsQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
 $stmt->bind_param(
-    "ii",
-    $inicio,
-    $porPagina
+    $tipoQuery,
+    ...$paramsQuery
 );
 $stmt->execute();
-
 $resultado = $stmt->get_result();
 
-$sqlTotal = "SELECT COUNT(*) as total FROM Pagamento";
-$resultadoTotal = $conexao->query($sqlTotal);
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
+
+$resultadoTotal = $stmtTotal->get_result();
 $totalRegistros = $resultadoTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
@@ -149,19 +200,26 @@ rel='stylesheet'>
     <select name="mes">
 
         <option value="">Todos os meses</option>
-
-        <option value="01">Janeiro</option>
-        <option value="02">Fevereiro</option>
-        <option value="03">Março</option>
-        <option value="04">Abril</option>
-        <option value="05">Maio</option>
-        <option value="06">Junho</option>
-        <option value="07">Julho</option>
-        <option value="08">Agosto</option>
-        <option value="09">Setembro</option>
-        <option value="10">Outubro</option>
-        <option value="11">Novembro</option>
-        <option value="12">Dezembro</option>
+<?php 
+    $meses = [
+        1 => 'Janeiro',
+        2 => 'Fevereiro',
+        3 => 'Março',
+        4 => 'Abril',
+        5 => 'Maio',
+        6 => 'Junho',
+        7 => 'Julho',
+        8 => 'Agosto',
+        9 => 'Setembro',
+        10 => 'Outubro',
+        11 => 'Novembro',
+        12 => 'Dezembro'
+    ];
+    foreach ($meses as $numero => $nome) {
+        $selected = (isset($_GET['mes']) && $_GET['mes'] == $numero) ? 'selected' : '';
+        echo "<option value='$numero' $selected>$nome</option>";
+    }
+?>
 
     </select>
 
@@ -247,19 +305,21 @@ if (isset($_SESSION['mensagem'])) {
 
 
 <div class="paginas">
-
-    <?php if($pagina > 1){ ?>
-        <a href="?pagina=<?php echo $pagina-1; ?>">
-            ←
-        </a>
+    <?php if ($pagina > 1){ ?>
+        <?php 
+            $paramsPrev = $_GET;
+            $paramsPrev['pagina'] = $pagina - 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsPrev); ?>">←</a>
     <?php } ?>
 
-    <?php if($pagina < $totalPaginas){ ?>
-        <a href="?pagina=<?php echo $pagina+1; ?>">
-            →
-        </a>
+    <?php if ($pagina < $totalPaginas){ ?>
+        <?php 
+            $paramsNext = $_GET;
+            $paramsNext['pagina'] = $pagina + 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsNext); ?>">→</a>
     <?php } ?>
-
 </div>
 
         </div>
@@ -289,7 +349,7 @@ R$ <?= number_format($pagamentoSelecionado['Valor'],2,",","."); ?>
 
 <p>
 <strong>Referência:</strong>
-<?= date("m/Y", strtotime($pagamentoSelecionado['Mes_referencia']."-01")); ?>
+<?= date("m/Y", strtotime($pagamentoSelecionado['Mes_referencia'])); ?>
 </p>
 
 <p>

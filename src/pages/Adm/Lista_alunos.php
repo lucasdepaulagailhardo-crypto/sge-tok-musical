@@ -7,7 +7,10 @@ if (!isset($_SESSION['usuario'])) {
 }
     include('../../php/conexao.php');
 
-
+    $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
+    $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
+    $filtroProfessor = isset($_GET['professor']) ? trim($_GET['professor']) : '';
+    
 $porPagina = 4;
 
 $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
@@ -15,20 +18,58 @@ if ($pagina < 1) $pagina = 1;
 
 $inicio = ($pagina - 1) * $porPagina;
 
-$sql = "SELECT * FROM Aluno 
-    WHERE Status_aluno = 'ATIVO'
-    ORDER BY Nome_aluno
+$sql = "SELECT DISTINCT Aluno.* FROM Aluno 
+LEFT JOIN Aula ON Aluno.ID_aluno = Aula.COD_aluno
+    WHERE Status_aluno = 'ATIVO'";
+
+$sqlTotal = "SELECT COUNT(DISTINCT Aluno.ID_aluno) as total FROM Aluno
+LEFT JOIN Aula ON Aluno.ID_aluno = Aula.COD_aluno
+ WHERE Status_aluno = 'ATIVO'";
+
+$params = [];
+$tipo = '';
+
+if (!empty($filtroAluno)) {
+    $sql .= " AND Aluno.Nome_aluno LIKE ?";
+    $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
+    $params[] = "%" . $filtroAluno . "%";
+    $tipo .= 's';
+}
+if (!empty($filtroCurso)) {
+    $sql .= " AND Aula.COD_curso = ?";
+    $sqlTotal .= " AND Aula.COD_curso = ?";
+    $params[] = $filtroCurso;
+    $tipo .= 'i';
+}
+if (!empty($filtroProfessor)) {
+    $sql .= " AND Aula.COD_professor = ?";
+    $sqlTotal .= " AND Aula.COD_professor = ?";
+    $params[] = $filtroProfessor;
+    $tipo .= 'i';
+}
+
+$sql .= " ORDER BY Aluno.Nome_aluno
     LIMIT ?, ?";
 
 $stmt = $conexao->prepare($sql);
-$stmt->bind_param("ii", $inicio, $porPagina);
-$stmt->execute();
 
+$paramsQuery = $params;
+$paramsQuery[] = $inicio;
+$paramsQuery[] = $porPagina;
+$tipoQuery = $tipo . 'ii';
+
+$stmt->bind_param($tipoQuery, ...$paramsQuery);
+
+$stmt->execute();
 $resultado = $stmt->get_result();
 
+$stmtTotal = $conexao->prepare($sqlTotal);
+if (!empty($params)) {
+    $stmtTotal->bind_param($tipo, ...$params);
+}
+$stmtTotal->execute();
 
-$sqlTotal = "SELECT COUNT(*) as total FROM Aluno WHERE Status_aluno = 'ATIVO'";
-$resultadoTotal = $conexao->query($sqlTotal);
+$resultadoTotal = $stmtTotal->get_result();
 $totalRegistros = $resultadoTotal->fetch_assoc()['total'];
 $totalPaginas = ceil($totalRegistros / $porPagina);
 
@@ -107,7 +148,7 @@ rel='stylesheet'>
     >
 
 
-    <select name="cursos">
+    <select name="curso">
 
         <option value="">Cursos</option>
 
@@ -127,7 +168,7 @@ rel='stylesheet'>
     </select>
 
 
-    <select name="professores">
+    <select name="professor">
 
         <option value="">Professor</option>
         
@@ -135,7 +176,7 @@ rel='stylesheet'>
         <?php 
     if ($resultadoProfessores && $resultadoProfessores->num_rows > 0) {
         while ($professor = $resultadoProfessores->fetch_assoc()) {
-            $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
+            $selected = ($filtroProfessor == $professor['ID_professor']) ? 'selected' : '';
             
             echo "<option value='" . $professor['ID_professor'] . "' $selected>" 
                  . htmlspecialchars($professor['Nome_professor']) 
@@ -179,7 +220,7 @@ if (isset($_SESSION['mensagem'])) {
         onclick="window.location='Lista_alunos.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
     <td>    
-        <?php echo $aluno['Nome_aluno']; ?>
+        <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
     </td>
 
     </tr>
@@ -190,19 +231,21 @@ if (isset($_SESSION['mensagem'])) {
 
 
 <div class="paginas">
-
-    <?php if($pagina > 1){ ?>
-        <a href="?pagina=<?php echo $pagina-1; ?>">
-            ←
-        </a>
+ <?php if ($pagina > 1){ ?>
+        <?php 
+            $paramsPrev = $_GET;
+            $paramsPrev['pagina'] = $pagina - 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsPrev); ?>">←</a>
     <?php } ?>
 
-    <?php if($pagina < $totalPaginas){ ?>
-        <a href="?pagina=<?php echo $pagina+1; ?>">
-            →
-        </a>
+    <?php if ($pagina < $totalPaginas){ ?>
+        <?php 
+            $paramsNext = $_GET;
+            $paramsNext['pagina'] = $pagina + 1;
+        ?>
+        <a href="?<?php echo http_build_query($paramsNext); ?>">→</a>
     <?php } ?>
-
 </div>
 
         </div>

@@ -30,6 +30,12 @@ if (!empty($filtroProfessor)) {
     $sql .= " AND Professor.Nome_professor LIKE ?";
     $params[] = "%" . $filtroProfessor . "%";
     $tipo .= 's';
+}elseif(!isset($_GET['professor'])) {
+    $sql .= " AND Aula.COD_professor = ? ";
+    $sqlTotal .= " AND Aula.COD_professor = ? ";
+    $filtroProfessor = $_SESSION['id_professor'];
+    $params[] = $filtroProfessor;
+    $tipo .= "i";
 }
 
     $sql .= " ORDER BY Professor.Nome_professor";

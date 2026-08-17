@@ -13,34 +13,26 @@ $filtroProfessor = isset($_GET['professor']) ? trim($_GET['professor']) : '';
 
 $sql = "SELECT DISTINCT Professor.* FROM Professor 
         LEFT JOIN Aula ON Aula.COD_professor = Professor.ID_professor
-        WHERE Status_professor = 'ATIVO'
-        AND ID_professor <> ?";
+        WHERE Professor.Status_professor = 'ATIVO'
+        ";
 
 $params = [];
-$params[] = $_SESSION['id_professor'];
 $tipo = '';
 
 if (!empty($filtroCurso)) {
-    $sql .= " AND Aula.COD_curso = ?";
+    $sql .= " AND Aula.COD_curso = ? ";
     $params[] = $filtroCurso;
     $tipo .= 'i';
 }
-
 if (!empty($filtroProfessor)) {
-    $sql .= " AND Professor.Nome_professor LIKE ?";
+    $sql .= " AND Professor.Nome_professor LIKE ? ";
     $params[] = "%" . $filtroProfessor . "%";
     $tipo .= 's';
-} elseif (!isset($_GET['professor'])) {
-    $sql .= " AND Aula.COD_professor = ? ";
-    $sqlTotal .= " AND Aula.COD_professor = ? ";
-    $filtroProfessor = $_SESSION['id_professor'];
-    $params[] = $filtroProfessor;
-    $tipo .= "i";
 }
 
 $sql .= " ORDER BY Professor.Nome_professor";
 
-$tipoQuery = 'i' . $tipo;
+$tipoQuery = $tipo;
 $paramsQuery = $params;
 
 $stmt = $conexao->prepare($sql);
@@ -54,6 +46,7 @@ $resultado = $stmt->get_result();
 //Consulta sobre cursos registrados
 $sqlCursos = "SELECT * FROM Curso ORDER BY Nome_curso";
 $resultadoCursos = $conexao->query($sqlCursos);
+
 
 $professorSelecionado = null;
 
@@ -164,18 +157,16 @@ if (isset($_GET['id'])) {
 
                 <table class="table-students">
                     <tbody>
-                        <?php while ($professor = $resultado->fetch_assoc()) { ?>
 
+                        <?php while ($professor = $resultado->fetch_assoc()) { ?>
                             <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
                                 onclick="window.location='Lista_professores.php?id=<?php echo $professor['ID_professor']; ?>'">
-
                                 <td>
                                     <?php echo $professor['Nome_professor']; ?>
                                 </td>
-
                             </tr>
-
                         <?php } ?>
+
                     </tbody>
                 </table>
 

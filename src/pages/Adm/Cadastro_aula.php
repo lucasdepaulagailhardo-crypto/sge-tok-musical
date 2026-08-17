@@ -298,7 +298,6 @@ LIMIT 1
             <li><a href="Cadastro_professor.php">Cadastrar Professor</a></li>
             <li><a href="Cadastro_curso.php">Cadastrar Curso</a></li>
             <li><a href="Cadastro_aula.php">Cadastrar Aula</a></li>
-            <li><a href="Relatorio_adm.php">Relatórios</a></li>
             <li><a href="Pagamento.php"> Pagamento</a></li>
             <li><a href="../../php/logout.php" onclick="return confirmarSaida();">Sair</a></li>
             <li><a href="Editar_adm.php" class="welcome">Olá, Admin-<?php echo nomeExibido($_SESSION['usuario']); ?></a></li>

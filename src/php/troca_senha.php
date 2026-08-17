@@ -72,8 +72,8 @@ if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
 
         </form>
     </main>
-    <script src="../../js/ocult.js"></script>
-    <script src="../../js/password.js"></script>
+    <script src="../js/ocult.js"></script>
+    <script src="../js/password.js"></script>
 </body>
 
 </html>

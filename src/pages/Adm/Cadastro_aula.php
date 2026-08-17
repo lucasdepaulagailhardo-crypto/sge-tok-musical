@@ -379,7 +379,7 @@ LIMIT 1
 
 
                         <?php
-                        $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO' AND ID_professor='$idProfessor'";
+                        $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO' ";
                         $resultado = $conexao->query($sql);
 
                         while ($professor = $resultado->fetch_assoc()) {

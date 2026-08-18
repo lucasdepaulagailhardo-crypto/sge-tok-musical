@@ -215,10 +215,12 @@ $resultadoAlunos = $stmt->get_result();
 
     <script>
         new TomSelect("#aluno", {
-            placeholder: "Selecione ou pesquise o aluno...",
-            searchField: ["text"],
-            allowEmptyOption: true
-        });
+    placeholder: "Selecione o aluno...",
+    searchField: ["text"],
+    create: false,
+    allowEmptyOption: false,
+    hidePlaceholder: true
+});
     </script>
 
 </body>

@@ -213,11 +213,13 @@ $resultadoAlunos = $stmt->get_result();
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
     <script>
-        new TomSelect("#aluno", {
-            placeholder: "Selecione ou pesquise o aluno...",
-            searchField: ["text"],
-            allowEmptyOption: true
-        });
+         new TomSelect("#aluno", {
+    placeholder: "Selecione o aluno...",
+    searchField: ["text"],
+    create: false,
+    allowEmptyOption: false,
+    hidePlaceholder: true
+});
     </script>
 
 </body>

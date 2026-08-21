@@ -235,7 +235,7 @@ if (!empty($filtroProfessor)) {
 ?>
 
     <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-        onclick="window.location='<?php echo $urlAluno; ?>'">
+        onclick="window.location='<?php echo $urlAluno; ?>&pagina=<?php echo $pagina; ?>'">
 
         <td>
             <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>

@@ -189,7 +189,7 @@ AND Aula.COD_professor = ?
                 </select>
 
 
-                <select name="professor">
+             
 
 
                     <?php
@@ -197,9 +197,7 @@ AND Aula.COD_professor = ?
                         while ($professor = $resultadoProfessores->fetch_assoc()) {
                             $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
 
-                            echo "<option value='" . $professor['ID_professor'] . "' $selected>"
-                                . htmlspecialchars($professor['Nome_professor'])
-                                . "</option>";
+                           
                         }
                     }
                     ?>
@@ -234,21 +232,37 @@ AND Aula.COD_professor = ?
 
                 <table class="table-students">
                     <tbody>
-                        <?php while ($aluno = $resultado->fetch_assoc()) { ?>
+                          <?php while ($aluno = $resultado->fetch_assoc()) { ?>
 
-                            <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_aluno_professor.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
+    <?php
+$urlAluno = 'Lista_aluno_professor.php?id=' . $aluno['ID_aluno'];
 
+if (!empty($filtroAluno)) {
+    $urlAluno .= '&aluno=' . urlencode($filtroAluno);
+}
 
-                                <td>
-                                    <?php echo $aluno['Nome_aluno']; ?>
-                                </td>
+if (!empty($filtroCurso)) {
+    $urlAluno .= '&curso=' . urlencode($filtroCurso);
+}
 
-                            </tr>
+if (!empty($filtroProfessor)) {
+    $urlAluno .= '&professor=' . urlencode($filtroProfessor);
+}
+?>
 
-                        <?php } ?>
-                    </tbody>
-                </table>
+    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlAluno; ?>&pagina=<?php echo $pagina; ?>'">
+
+        <td>
+            <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
+        </td>
+
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
 
                 <div class="paginas">
 

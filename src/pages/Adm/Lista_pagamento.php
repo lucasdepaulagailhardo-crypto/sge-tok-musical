@@ -286,24 +286,50 @@ WHERE Pagamento.ID_pagamento = ?";
 
                 <table class="table-students">
                     <tbody>
-                        <?php while ($pagamento = $resultado->fetch_assoc()) { ?>
+                    <?php while ($pagamento = $resultado->fetch_assoc()) { ?>
 
-                            <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $pagamento['ID_pagamento']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_pagamento.php?id=<?php echo $pagamento['ID_pagamento']; ?>&pagina=<?php echo $pagina; ?>'">
+    <?php
+    $urlPagamento = 'Lista_pagamento.php?id=' . $pagamento['ID_pagamento'];
 
-                                <td>
-                                    <strong><?= $pagamento['Nome_aluno']; ?></strong><br>
-                                    <?= $pagamento['Nome_curso']; ?><br>
-                                    <?= date("m/Y", strtotime($pagamento['Mes_referencia'] . "-01")); ?>
-                                </td>
+    if (!empty($filtroAluno)) {
+        $urlPagamento .= '&aluno=' . urlencode($filtroAluno);
+    }
 
-                            </tr>
+    if (!empty($filtroCurso)) {
+        $urlPagamento .= '&curso=' . urlencode($filtroCurso);
+    }
 
-                        <?php } ?>
+    if (!empty($filtroProfessor)) {
+        $urlPagamento .= '&professor=' . urlencode($filtroProfessor);
+    }
 
-                    </tbody>
-                </table>
+      if (!empty($filtroAno)) {
+        $urlPagamento .= '&ano=' . urlencode($filtroAno);
+    }
 
+    if (!empty($filtroMes)) {
+        $urlPagamento .= '&mes=' . urlencode($filtroMes);
+    }
+
+    $urlPagamento .= '&pagina=' . $pagina;
+    ?>
+
+    <tr
+        class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $pagamento['ID_pagamento']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlPagamento; ?>&pagina=<?php echo $pagina; ?>'">
+
+        <td>
+            <strong><?= htmlspecialchars($pagamento['Nome_aluno']); ?></strong><br>
+            <?= htmlspecialchars($pagamento['Nome_curso']); ?><br>
+            <?= date("m/Y", strtotime($pagamento['Mes_referencia'] . "-01")); ?>
+        </td>
+
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
 
                 <div class="paginas">
                     <?php if ($pagina > 1) { ?>

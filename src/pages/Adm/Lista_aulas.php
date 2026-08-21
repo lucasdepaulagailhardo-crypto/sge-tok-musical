@@ -263,34 +263,37 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 
                 <table class="table-students">
                     <tbody>
-                        <?php while ($aluno = $resultado->fetch_assoc()) { ?>
-<?php
-$urlAluno = 'Lista_aula.php?id=' . $aluno['ID_aluno'];
+                       <?php while ($aula = $resultado->fetch_assoc()) { ?>
+
+    <?php
+$urlAula = 'Lista_aulas.php?id=' . $aula['ID_aluno'];
 
 if (!empty($filtroAluno)) {
-    $urlAluno .= '&aluno=' . urlencode($filtroAluno);
+    $urlAula .= '&aluno=' . urlencode($filtroAluno);
 }
 
 if (!empty($filtroCurso)) {
-    $urlAluno .= '&curso=' . urlencode($filtroCurso);
+    $urlAula .= '&curso=' . urlencode($filtroCurso);
 }
 
 if (!empty($filtroProfessor)) {
-    $urlAluno .= '&professor=' . urlencode($filtroProfessor);
+    $urlAula.= '&professor=' . urlencode($filtroProfessor);
 }
 ?>
-                            <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_aulas.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
-                                <td>
-                                    <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
-                                </td>
+    <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlAula; ?>&pagina=<?php echo $pagina; ?>'">
 
-                            </tr>
+        <td>
+            <?php echo htmlspecialchars($aula['Nome_aluno']); ?>
+        </td>
 
-                        <?php } ?>
-                    </tbody>
-                </table>
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
 
                 <div class="paginas">
 

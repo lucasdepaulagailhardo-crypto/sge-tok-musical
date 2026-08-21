@@ -223,7 +223,6 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
                 </select>
 
 
-                <select name="professor">
 
 
                     <?php
@@ -231,9 +230,7 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
                         while ($professor = $resultadoProfessores->fetch_assoc()) {
                             $selected = (isset($_SESSION['id_professor']) && $_SESSION['id_professor'] == $professor['ID_professor']) ? 'selected' : '';
 
-                            echo "<option value='" . $professor['ID_professor'] . "' $selected>"
-                                . htmlspecialchars($professor['Nome_professor'])
-                                . "</option>";
+                          
                         }
                     }
                     ?>
@@ -270,18 +267,35 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
                     <tbody>
                         <?php while ($aula = $resultado->fetch_assoc()) { ?>
 
-                            <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
+    <?php
+$urlAula = 'Lista_aulas.php?id=' . $aula['ID_aluno'];
 
-                                <td>
-                                    <?php echo $aula['Nome_aluno']; ?>
-                                </td>
+if (!empty($filtroAluno)) {
+    $urlAula .= '&aluno=' . urlencode($filtroAluno);
+}
 
-                            </tr>
+if (!empty($filtroCurso)) {
+    $urlAula .= '&curso=' . urlencode($filtroCurso);
+}
 
-                        <?php } ?>
-                    </tbody>
-                </table>
+if (!empty($filtroProfessor)) {
+    $urlAula.= '&professor=' . urlencode($filtroProfessor);
+}
+?>
+
+    <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlAula; ?>&pagina=<?php echo $pagina; ?>'">
+
+        <td>
+            <?php echo htmlspecialchars($aula['Nome_aluno']); ?>
+        </td>
+
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
 
                 <div class="paginas">
 

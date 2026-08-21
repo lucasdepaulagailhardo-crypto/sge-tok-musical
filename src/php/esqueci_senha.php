@@ -10,14 +10,24 @@ $token_hash = hash("sha256", $token);
 $expiracao = date("Y-m-d H:i:s", time() + 60 * 1);
 
 $sql = "UPDATE Professor
-        SET token_hash = ?,
-            token_hash_expiracao = ?
+        SET    token_hash = ?,
+               token_hash_expiracao = ?
         WHERE  Email_professor = ?";
 
 $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param("sss", $token_hash, $expiracao, $email);
 $stmt->execute();
+$retorno = $stmt->get_result();
+$professor = $retorno->fetch_assoc();
+
+if ($professor['Email_professor'] != $email) {
+
+        $_SESSION['nao_autenticado'] = true;
+
+        header("Location: ../pages/Adm/senha.php");
+        exit();
+    }
 
 if ($conexao->affected_rows) {
 
@@ -36,9 +46,40 @@ if ($conexao->affected_rows) {
     try {
 
         $mail->send();
+
     } catch (Exception $e) {
 
         echo "Mensagem não pode ser enviada. Erro de Mailer: {$mail->ErrorInfo}";
     }
 }
 ?>
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueci Minha Senha</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../styles/Login.css">
+
+</head>
+
+<body>
+
+
+    <main class="container">
+        <i class="bx bx-user wrapper"></i>
+        <form action="../../php/esqueci_senha.php" method="POST">
+            <h1>Mensagem Enviada! Verifique a Inbox do seu Email!</h1>
+
+            <div class="logo"> </div>
+            <div class="input-box">
+            </div>
+        </form>
+    </main>
+</body>
+</html>

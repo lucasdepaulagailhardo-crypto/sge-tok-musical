@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $professor = htmlspecialchars($_POST['professor']);
     $telefone = htmlspecialchars($_POST['telefone']);
     $email = htmlspecialchars($_POST['email']);
-    $senha = htmlspecialchars($_POST['senha']);
+    $senha = password_hash(htmlspecialchars($_POST['senha']), PASSWORD_DEFAULT);
 
 
     $sql = "UPDATE Professor

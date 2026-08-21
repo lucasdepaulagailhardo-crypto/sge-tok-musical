@@ -157,19 +157,35 @@ if (isset($_GET['id'])) {
 
                 <table class="table-students">
                     <tbody>
+                        
 
-                        <?php while ($professor = $resultado->fetch_assoc()) { ?>
-                            <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_professores.php?id=<?php echo $professor['ID_professor']; ?>'">
-                                <td>
-                                    <?php echo $professor['Nome_professor']; ?>
-                                </td>
-                            </tr>
-                        <?php } ?>
+    <?php while ($professor = $resultado->fetch_assoc()) { ?>
 
-                    </tbody>
-                </table>
+    <?php
+    $urlProfessor = 'Lista_professores.php?id=' . $professor['ID_professor'];
 
+    if (!empty($filtroProfessor)) {
+        $urlProfessor .= '&professor=' . urlencode($filtroProfessor);
+    }
+
+    if (!empty($filtroCurso)) {
+        $urlProfessor .= '&curso=' . urlencode($filtroCurso);
+    }
+    ?>
+
+    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $professor['ID_professor']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlProfessor; ?>'">
+
+        <td>
+            <?php echo htmlspecialchars($professor['Nome_professor']); ?>
+        </td>
+
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
             </div>
 
             <div class="info">

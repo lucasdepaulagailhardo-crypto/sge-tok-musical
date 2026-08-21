@@ -46,13 +46,7 @@ if (!empty($filtroProfessor)) {
     $sqlTotal .= " AND Aula.COD_professor = ?";
     $params[] = $filtroProfessor;
     $tipo .= 'i';
-} elseif (!isset($_GET['professor'])) {
-    $sql .= " AND Aula.COD_professor = ? ";
-    $sqlTotal .= " AND Aula.COD_professor = ? ";
-    $filtroProfessor = $_SESSION['id_professor'];
-    $params[] = $filtroProfessor;
-    $tipo .= "i";
-}
+} 
 
 $sql .= " ORDER BY Aluno.Nome_aluno
     LIMIT ?, ?";
@@ -221,20 +215,38 @@ if (isset($_GET['id'])) {
 
                 <table class="table-students">
                     <tbody>
+                       
                         <?php while ($aluno = $resultado->fetch_assoc()) { ?>
 
-                            <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_alunos.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
+    <?php
+$urlAluno = 'Lista_alunos.php?id=' . $aluno['ID_aluno'];
 
-                                <td>
-                                    <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
-                                </td>
+if (!empty($filtroAluno)) {
+    $urlAluno .= '&aluno=' . urlencode($filtroAluno);
+}
 
-                            </tr>
+if (!empty($filtroCurso)) {
+    $urlAluno .= '&curso=' . urlencode($filtroCurso);
+}
 
-                        <?php } ?>
-                    </tbody>
-                </table>
+if (!empty($filtroProfessor)) {
+    $urlAluno .= '&professor=' . urlencode($filtroProfessor);
+}
+?>
+
+    <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
+        onclick="window.location='<?php echo $urlAluno; ?>'">
+
+        <td>
+            <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
+        </td>
+
+    </tr>
+
+<?php } ?>
+
+</tbody>
+</table>
 
 
                 <div class="paginas">

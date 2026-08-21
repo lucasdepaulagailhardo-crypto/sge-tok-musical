@@ -56,18 +56,6 @@ if (!empty($filtroProfessor)) {
     $sqlTotal .= " AND Aula.COD_professor = ?";
     $params[] = $filtroProfessor;
     $tipo .= 'i';
-} elseif (!isset($_GET['professor'])) {
-    $sql .= " AND Aula.COD_professor = ? ";
-    $sqlTotal .= " AND Aula.COD_professor = ? ";
-    $filtroProfessor = $_SESSION['id_professor'];
-    $params[] = $filtroProfessor;
-    $tipo .= "i";
-} elseif (!isset($_GET['professor'])) {
-    $sql .= " AND Aula.COD_professor = ? ";
-    $sqlTotal .= " AND Aula.COD_professor = ? ";
-    $filtroProfessor = $_SESSION['id_professor'];
-    $params[] = $filtroProfessor;
-    $tipo .= "i";
 }
 
 $sql .= " ORDER BY Aluno.Nome_aluno
@@ -275,13 +263,27 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 
                 <table class="table-students">
                     <tbody>
-                        <?php while ($aula = $resultado->fetch_assoc()) { ?>
+                        <?php while ($aluno = $resultado->fetch_assoc()) { ?>
+<?php
+$urlAluno = 'Lista_aula.php?id=' . $aluno['ID_aluno'];
 
-                            <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
-                                onclick="window.location='Lista_aulas.php?id=<?php echo $aula['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
+if (!empty($filtroAluno)) {
+    $urlAluno .= '&aluno=' . urlencode($filtroAluno);
+}
+
+if (!empty($filtroCurso)) {
+    $urlAluno .= '&curso=' . urlencode($filtroCurso);
+}
+
+if (!empty($filtroProfessor)) {
+    $urlAluno .= '&professor=' . urlencode($filtroProfessor);
+}
+?>
+                            <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
+                                onclick="window.location='Lista_aulas.php?id=<?php echo $aluno['ID_aluno']; ?>&pagina=<?php echo $pagina; ?>'">
 
                                 <td>
-                                    <?php echo $aula['Nome_aluno']; ?>
+                                    <?php echo htmlspecialchars($aluno['Nome_aluno']); ?>
                                 </td>
 
                             </tr>

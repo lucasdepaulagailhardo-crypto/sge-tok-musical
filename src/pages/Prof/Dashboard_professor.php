@@ -54,7 +54,51 @@ $dados = $resultado->fetch_assoc();
 $recebidoMes = $dados['total'] ?? 0;
 
 
+    $diasSemana = [
+    'Sunday'    => 'Domingo',
+    'Monday'    => 'Segunda-feira',
+    'Tuesday'   => 'Terça-feira',
+    'Wednesday' => 'Quarta-feira',
+    'Thursday'  => 'Quinta-feira',
+    'Friday'    => 'Sexta-feira',
+    'Saturday'  => 'Sábado'
+];
 
+$diaHoje = $diasSemana[date("l")];
+
+$sql = "
+SELECT 
+    a.Dia_semana,
+    a.Horario_inicio,
+    a.Horario_final,
+    al.Nome_aluno,
+    p.Nome_professor,
+    c.Nome_curso
+
+FROM Aula a
+
+INNER JOIN Aluno al
+ON a.COD_aluno = al.ID_aluno
+
+INNER JOIN Professor p
+ON a.COD_professor = p.ID_professor
+
+INNER JOIN Curso c
+ON a.COD_curso = c.ID_curso
+
+WHERE a.Status_aula = 'ATIVO'
+AND al.Status_aluno = 'ATIVO'
+AND a.Dia_semana = ?
+AND a.COD_professor = ?
+
+ORDER BY a.Horario_inicio
+";
+
+$stmt = $conexao->prepare($sql);
+$stmt->bind_param("si", $diaHoje, $idProfessor);
+$stmt->execute();
+
+$horarios = $stmt->get_result();
 
 
 
@@ -167,7 +211,11 @@ $sql = "
 SELECT 
     al.Nome_aluno,
     al.Data_matricula,
-    a.ID_aula
+    a.ID_aula,
+    LEAST(
+        LAST_DAY(CURDATE()),
+        DATE(CONCAT(YEAR(CURDATE()), '-', LPAD(MONTH(CURDATE()),2,'0'), '-', LPAD(DAY(al.Data_matricula),2,'0')))
+    ) AS data_vencimento
 
 FROM Aula a
 
@@ -183,7 +231,7 @@ AND al.Status_aluno = 'ATIVO'
 AND a.Status_aula = 'ATIVO'
 AND p.ID_pagamento IS NULL
 
-ORDER BY al.Data_matricula
+ORDER BY data_vencimento ASC
 
 LIMIT 3
 ";
@@ -316,45 +364,118 @@ $vencimentos = $stmt->get_result();
 
         <div class="dashboard-bottom">
 
-            <div class="panel">
-                <h3><i class='bx bx-receipt'></i> Últimos Pagamentos</h3>
-                <ul class="list">
-                    <?php while ($pagamento = $ultimosPagamentos->fetch_assoc()) { ?>
-                        <li>
-                            <span class="list-name"> <?php echo $pagamento['Nome_aluno']; ?></span>
-                            <span class="list-value">R$ <?php echo number_format($pagamento['Valor'], 2, ",", "."); ?></span>
-                            <span class="badge badge-ok">Pago</span>
-                        </li>
+         <div class="panel panel-horario">
+         <div class="tabela-scroll">
+        <h3><i class='bx bx-time-five'></i> Aulas de Hoje (<?= $diaHoje; ?>)</h3>
+
+        <?php if ($horarios->num_rows === 0) { ?>
+
+            <p class="sem-aulas">Nenhuma aula agendada para hoje.</p>
+
+        <?php } else { ?>
+
+            <table class="tabela-horarios">
+                <thead>
+                    <tr>
+                        <th>Aluno</th>
+                        <th>Início</th>
+                        <th>Fim</th>
+                        <th>Curso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($aula = $horarios->fetch_assoc()) { ?>
+                        <tr>
+                            <td><?= $aula['Nome_aluno']; ?></td>
+                            <td><?= date("H:i", strtotime($aula['Horario_inicio'])); ?></td>
+                            <td><?= date("H:i", strtotime($aula['Horario_final'])); ?></td>
+                            <td><?= $aula['Nome_curso']; ?></td>
+                        </tr>
                     <?php } ?>
-                </ul>
-            </div>
+                </tbody>
+            </table>
 
-            <div class="panel">
-                <h3><i class='bx bx-calendar-exclamation'></i> Próximos Vencimentos</h3>
-                <ul class="list">
-                    <?php while ($vencimento = $vencimentos->fetch_assoc()) {
+        <?php } ?>
 
-                        $dia = date("d", strtotime($vencimento['Data_matricula']));
+    </div>
+    </div>
 
-                        $anoMes = date("Y-m");
 
-                        $ultimoDia = date("t");
+           <div class="panel">
+    <h3><i class='bx bx-receipt'></i> Últimos Pagamentos</h3>
 
-                        if ($dia > $ultimoDia) {
-                            $dia = $ultimoDia;
-                        }
+    <?php if ($ultimosPagamentos->num_rows === 0) { ?>
 
-                        $data = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
+        <p class="sem-aulas">Nenhum pagamento feito.</p>
 
-                    ?>
-                        <li>
-                            <span class="list-name"><?= $vencimento['Nome_aluno']; ?></span>
-                            <span class="list-value"><?= date("d/m/Y", strtotime($data)); ?></span>
-                        </li>
+    <?php } else { ?>
 
-                    <?php } ?>
-                </ul>
-            </div>
+        <ul class="list">
+            <?php while ($pagamento = $ultimosPagamentos->fetch_assoc()) { ?>
+
+                <li>
+                    <span class="list-name">
+                        <?php echo $pagamento['Nome_aluno']; ?>
+                    </span>
+
+                    <span class="list-value">
+                        R$ <?php echo number_format($pagamento['Valor'], 2, ",", "."); ?>
+                    </span>
+
+                    <span class="badge badge-ok">
+                        Pago
+                    </span>
+                </li>
+
+            <?php } ?>
+        </ul>
+
+    <?php } ?>
+
+</div>
+
+           <div class="panel">
+    <h3><i class='bx bx-calendar-exclamation'></i> Próximos Vencimentos</h3>
+
+    <?php if ($vencimentos->num_rows === 0) { ?>
+
+        <p class="sem-aulas">Nenhum vencimento próximo.</p>
+
+    <?php } else { ?>
+
+        <ul class="list">
+            <?php while ($vencimento = $vencimentos->fetch_assoc()) {
+
+                $dia = date("d", strtotime($vencimento['Data_matricula']));
+
+                $anoMes = date("Y-m");
+
+                $ultimoDia = date("t");
+
+                if ($dia > $ultimoDia) {
+                    $dia = $ultimoDia;
+                }
+
+                $data = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
+
+            ?>
+
+                <li>
+                    <span class="list-name">
+                        <?= $vencimento['Nome_aluno']; ?>
+                    </span>
+
+                    <span class="list-value">
+                        <?= date("d/m/Y", strtotime($data)); ?>
+                    </span>
+                </li>
+
+            <?php } ?>
+        </ul>
+
+    <?php } ?>
+
+</div>
 
             <div>
                 <a href="Relatorio_professor.php" class="payment-report">

@@ -155,6 +155,50 @@ nav {
   font-size: 1rem;
 }
 
+.tabela-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+     grid-column: 1 / -1;
+}
+
+.tabela-horarios th,
+.tabela-horarios td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+    color:white;
+     
+}
+.panel-horario{
+   grid-column: 1 / -1;
+}
+
+
+.tabela-horarios th {
+    font-weight: 600;
+    color: #a77405;
+}
+
+.tabela-horarios tbody tr:hover {
+    background-color: rgb(170, 99, 12);
+}
+.sem-aulas {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+.tabela-scroll {
+  max-height: 250px;
+  overflow-y: auto;
+}
+.tabela-horarios thead th {
+  position: sticky;
+  top: 0;
+  background: #1a1245; 
+}
+
+
 
 .summary-grid {
   max-width: 1200px;
@@ -318,7 +362,7 @@ nav {
   background: rgba(6, 15, 74, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1rem;
-  padding: 4.6rem;
+  padding: 1.5rem;
   backdrop-filter: blur(10px);
 }
 

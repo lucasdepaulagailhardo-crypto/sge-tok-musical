@@ -5,7 +5,7 @@ $usuario = "root";
 $senha = "";
 $banco = "tokmusical";
 
-$conexao = new mysqli($host, $usuario, $senha, $banco, 3308);
+$conexao = new mysqli($host, $usuario, $senha, $banco, 3306);
 
 if ($conexao->connect_error) {
 

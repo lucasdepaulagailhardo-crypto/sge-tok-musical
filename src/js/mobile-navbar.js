@@ -1,3 +1,4 @@
+// Código desenvolvido com auxílio de vídeo do youtube
 class MobileNavBar {
     constructor(mobileMenu, navList, navLinks) {
         this.mobileMenu = document.querySelector(mobileMenu);

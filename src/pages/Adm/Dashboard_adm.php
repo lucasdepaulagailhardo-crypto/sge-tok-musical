@@ -1,5 +1,6 @@
 <?php
 session_start();
+//Usado para os horários serem sempre de São Paulo
 date_default_timezone_set('America/Sao_Paulo');
 
 if (!isset($_SESSION['usuario'])) {

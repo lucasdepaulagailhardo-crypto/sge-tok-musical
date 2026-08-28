@@ -7,9 +7,12 @@ if (!isset($_SESSION['usuario'])) {
 }
 include('../../php/conexao.php');
 
+// Pega os filtros de aluno, curso e professor enviados pela URL e remove espaços extras.
 $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
 $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
 $filtroProfessor = isset($_GET['professor']) ? trim($_GET['professor']) : '';
+
+// Define quantos registros aparecem por página, calcula a página atual e a posição inicial dos registros.
 
 $porPagina = 4;
 
@@ -17,6 +20,8 @@ $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
 if ($pagina < 1) $pagina = 1;
 
 $inicio = ($pagina - 1) * $porPagina;
+
+// Cria as consultas para buscar os alunos ativos e contar quantos alunos ativos existem, evitando duplicados causados pelo JOIN com Aula
 
 $sql = "SELECT DISTINCT Aluno.* FROM Aluno 
 LEFT JOIN Aula ON Aluno.ID_aluno = Aula.COD_aluno
@@ -26,9 +31,11 @@ $sqlTotal = "SELECT COUNT(DISTINCT Aluno.ID_aluno) as total FROM Aluno
 LEFT JOIN Aula ON Aluno.ID_aluno = Aula.COD_aluno
  WHERE Status_aluno = 'ATIVO'";
 
+// Cria um array para armazenar os valores dos filtros e uma variável para definir o tipo dos parâmetros
 $params = [];
 $tipo = '';
 
+// Adiciona à consulta os filtros preenchidos de aluno, curso e professor, armazenando seus valores e tipos para o bind_param.
 if (!empty($filtroAluno)) {
     $sql .= " AND Aluno.Nome_aluno LIKE ?";
     $sqlTotal .= " AND Aluno.Nome_aluno LIKE ?";
@@ -47,6 +54,8 @@ if (!empty($filtroProfessor)) {
     $params[] = $filtroProfessor;
     $tipo .= 'i';
 } 
+
+// Ordena os alunos pelo nome, aplica a paginação, executa as consultas e calcula o total de páginas.
 
 $sql .= " ORDER BY Aluno.Nome_aluno
     LIMIT ?, ?";
@@ -82,6 +91,8 @@ $sqlProfessores = "SELECT * FROM Professor ORDER BY Nome_professor";
 $resultadoProfessores = $conexao->query($sqlProfessores);
 
 $alunoSelecionado = null;
+
+// Verifica se foi informado um ID na URL e, se houver, busca os dados do aluno correspondente.
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
@@ -154,6 +165,7 @@ if (isset($_GET['id'])) {
                     <option value="">Cursos</option>
 
                     <?php
+        // Verifica se existem cursos e mostra cada um no select, mantendo selecionado o curso escolhido anteriormente pelo filtro.
                     if ($resultadoCursos && $resultadoCursos->num_rows > 0) {
                         while ($curso = $resultadoCursos->fetch_assoc()) {
                             // Mantém a opção selecionada caso já tenha sido enviada via GET
@@ -219,7 +231,10 @@ if (isset($_GET['id'])) {
                         <?php while ($aluno = $resultado->fetch_assoc()) { ?>
 
     <?php
-$urlAluno = 'Lista_alunos.php?id=' . $aluno['ID_aluno'];
+    // Cria a URL da página do aluno, passando o ID dele como parâmetro.
+    $urlAluno = 'Lista_alunos.php?id=' . $aluno['ID_aluno'];
+
+    // Adiciona o filtro à URL, caso ele tenha sido preenchido//
 
 if (!empty($filtroAluno)) {
     $urlAluno .= '&aluno=' . urlencode($filtroAluno);
@@ -234,6 +249,7 @@ if (!empty($filtroProfessor)) {
 }
 ?>
 
+    <!-- Destaca o aluno selecionado e, ao clicar na linha, abre a página dele mantendo o filtro e a página atual-->
     <tr class="professor-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aluno['ID_aluno']) ? 'selecionado' : ''; ?>"
         onclick="window.location='<?php echo $urlAluno; ?>&pagina=<?php echo $pagina; ?>'">
 
@@ -250,13 +266,17 @@ if (!empty($filtroProfessor)) {
 
 
                 <div class="paginas">
+                <!-- Mostra o botão de voltar para a página anterior, mantendo os filtros atuais
+                 Código de paginação desenvolvido com auxílio de inteligência artificial (ChatGPT)-->
                     <?php if ($pagina > 1) { ?>
                         <?php
                         $paramsPrev = $_GET;
                         $paramsPrev['pagina'] = $pagina - 1;
                         ?>
                         <a href="?<?php echo http_build_query($paramsPrev); ?>">←</a>
-                    <?php } ?>
+
+
+                    <?php } // Mostra o botão para avançar para a próxima página, mantendo os filtros atuais ?>
 
                     <?php if ($pagina < $totalPaginas) { ?>
                         <?php
@@ -274,7 +294,7 @@ if (!empty($filtroProfessor)) {
                 <h2>Informações do aluno <i class='bx bx-id-card'></i></h2>
 
                 <div class="data">
-
+    <!-- Mostra os dados do aluno selecionado ou uma mensagem pedindo para selecionar um aluno na lista -->
                     <?php if ($alunoSelecionado) { ?>
 
                         <p><strong>Nome:</strong>
@@ -330,13 +350,17 @@ if (!empty($filtroProfessor)) {
         </div>
         <div class="btn">
             <a href="Cadastro_aluno.php" class="add">Adicionar aluno</a>
+            <!-- Verifica se existe um ID de aluno informado na URL-->
             <?php if (isset($_GET['id'])) { ?>
+        <!--Cria o link para editar o aluno selecionado ou exibe um aviso caso nenhum aluno tenha sido selecionado-->
                 <a href="Editar_aluno.php?id=<?php echo $_GET['id']; ?>&pagina=<?php echo $pagina; ?>" class="edit">Editar aluno</a>
             <?php } else { ?>
                 <a href="#" class="edit" onclick="alert('Selecione um aluno primeiro!'); return false;">
                     Editar aluno
                 </a>
-            <?php } ?>
+
+
+            <?php } // Cria o botão para desativar o aluno selecionado ou mostra um aviso caso nenhum aluno tenha sido selecionado ?>
 
             <?php if (isset($_GET['id'])) { ?>
 

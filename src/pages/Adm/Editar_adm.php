@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = htmlspecialchars($_POST['email']);
     $senha = htmlspecialchars($_POST['senha']);
 
-
+    //Atualiza os dados do professor (Adm)
     $sql = "UPDATE Professor
             SET Nome_professor = ?,
                 Telefone_professor = ?,

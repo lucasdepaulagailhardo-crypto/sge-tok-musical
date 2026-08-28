@@ -37,21 +37,26 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 
 
+        //htmlspecialchars é usado para o html não interpretar caracteres especiais como código
 
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $professor = htmlspecialchars($_POST['professor']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $email = htmlspecialchars($_POST['email']);
+
+        // Criptografa a senha informada pelo usuário antes de salvá-la no banco de dados.
         $senha = password_hash(htmlspecialchars($_POST['senha']), PASSWORD_DEFAULT);
 
 
-
+// Define o tipo de usuário como ADM se o campo "tipo" foi enviado; caso contrário, define como PROF.
 
         if (isset($_POST['tipo'])) {
             $tipo = "ADM";
         } else {
             $tipo = "PROF";
         }
+
+        // Consulta no banco se já existe um professor com o e-mail informado e verifica seu ID e status
 
         $sql = "SELECT ID_professor, Status_professor FROM Professor WHERE Email_professor = ?";
         $stmt = $conexao->prepare($sql);
@@ -62,7 +67,7 @@ if (!isset($_SESSION['usuario'])) {
         if ($resultado->num_rows > 0) {
 
             $dados = $resultado->fetch_assoc();
-
+    //Se o email já existir e o professor estiver inativo ele reativa, senão erro
             if ($dados['Status_professor'] == 'INATIVO') {
 
                 $sql = "UPDATE Professor
@@ -99,7 +104,7 @@ if (!isset($_SESSION['usuario'])) {
             }
         }
 
-
+    //Cadastra o professor
         $sql = "INSERT INTO Professor (Nome_professor,Telefone_professor,Email_professor,Senha_professor,Tipo_professor,Status_professor)
         VALUES (?, ?, ?, ?, ?,?)";
         $status = 'ATIVO';

@@ -1,3 +1,4 @@
+// Código desenvolvido com auxílio de inteligência artificial (ChatGPT).
 function alternarSenha(id, icone) {
     const campo = document.getElementById(id);
 

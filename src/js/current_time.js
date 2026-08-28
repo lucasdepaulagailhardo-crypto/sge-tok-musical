@@ -1,3 +1,5 @@
+// Código desenvolvido com auxílio de inteligência artificial (ChatGPT).
+
 const referencia = document.getElementById("referencia");
 
 if (referencia) {

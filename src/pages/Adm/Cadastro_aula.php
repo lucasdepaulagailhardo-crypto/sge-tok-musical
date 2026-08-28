@@ -532,7 +532,7 @@ LIMIT 1
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
 <!--Script que ativa o tom select no campo de aluno -->
-<!--Script pego de uma IA-->
+<!--Script desenvolvido com auxílio de inteligência artificial (ChatGPT)-->
     <script>
   new TomSelect("#aluno", {
     placeholder: "Selecione o aluno...",

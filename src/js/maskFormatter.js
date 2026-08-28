@@ -1,3 +1,4 @@
+// Código desenvolvido com auxílio de inteligência artificial (ChatGPT).
 const telefones = [
     document.getElementById("tel"),
     document.getElementById("telr")

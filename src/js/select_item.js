@@ -1,3 +1,4 @@
+// Código desenvolvido com auxílio de inteligência artificial (Claude).
 document.addEventListener('DOMContentLoaded', function () {
 
     const container = document.querySelector('[data-selecionavel]');

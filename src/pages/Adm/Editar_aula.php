@@ -5,6 +5,7 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+// Busca os dados da aula pelo ID, junto com o nome do aluno, professor e curso relacionados.
 include('../../php/conexao.php');
 $id = $_GET['id'];
 
@@ -46,11 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $inicioHora = new DateTime($inicio);
     $finalHora = new DateTime($final);
 
+    // Calcula a duração da aula em horas e minutos e depois converte tudo para minutos.
     $duracao = $inicioHora->diff($finalHora);
 
     $minutos = ($duracao->h * 60) + $duracao->i;
 
-
+    //Se os minutos forem diferente de 50 da erro
     if ($minutos != 50) {
 
         $_SESSION['mensagem'] =
@@ -59,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: Editar_aula.php?id=" . $id);
         exit();
     }
-
+    //Verifica se os horarios não colidem (professor)
     $sql = "SELECT ID_aula
         FROM Aula
         WHERE COD_professor = ?
@@ -94,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
 
-
+     //Verifica se os horarios não colidem (aluno)
     $sql = "SELECT ID_aula
         FROM Aula
         WHERE COD_aluno = ?
@@ -130,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
 
-
+    //Atualiza os dados da aula
     $sql = "UPDATE Aula
         SET COD_aluno = ?,
         COD_professor = ?,
@@ -233,6 +235,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                     <select name="aluno">
 
+    <!-- Mostra o aluno da aula no select, usando o ID como valor e o nome como texto. -->
                         <option value="<?= $dadosaula['COD_aluno']; ?>">
                             <?= $dadosaula['Nome_aluno']; ?>
                         </option>
@@ -247,8 +250,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <select name="professor" id="professor" required>
                         <option value="">Selecione o professor</option>
 
+                        
 
                         <?php
+     // Busca os professores ativos e mostra todos no select, deixando selecionado o professor atual da aula.
                         $sql = "SELECT ID_professor, Nome_professor FROM Professor WHERE Status_professor='ATIVO'";
                         $resultado = $conexao->query($sql);
 
@@ -257,8 +262,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             $selected = ($professor['ID_professor'] == $dadosaula['COD_professor']) ? "selected" : "";
 
                             echo "<option value='{$professor['ID_professor']}'$selected>
-    {$professor['Nome_professor']}
-    </option>";
+                            {$professor['Nome_professor']}
+                                 </option>";
                         }
                         ?>
 
@@ -274,6 +279,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <option value="">Selecione o instrumento</option>
 
                         <?php
+            // Busca os cursos ativos e mostra todos no select, deixando selecionado o curso atual da aula.            
                         $sql = "SELECT ID_curso, Nome_curso FROM Curso WHERE Status_curso='ATIVO'";
                         $resultado = $conexao->query($sql);
 
@@ -282,8 +288,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             $selected = ($curso['ID_curso'] == $dadosaula['COD_curso']) ? "selected" : "";
 
                             echo "<option value='{$curso['ID_curso']}'$selected>
-    {$curso['Nome_curso']}
-    </option>";
+                           {$curso['Nome_curso']}
+                                 </option>";
                         }
                         ?>
                     </select>
@@ -295,7 +301,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <select name="dia" id="dia" required>
 
                         <?php
-
+    // Percorre os dias da semana e deixa selecionado o dia atual da aula.
                         $dias = [
                             "Segunda-feira",
                             "Terça-feira",

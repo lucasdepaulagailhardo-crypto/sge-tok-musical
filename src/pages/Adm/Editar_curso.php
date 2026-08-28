@@ -9,6 +9,7 @@ if (!isset($_SESSION['usuario'])) {
 include('../../php/conexao.php');
 $id = $_GET['id'];
 
+// Busca os dados do curso pelo ID recebido pela URL e armazena as informações encontradas.
 $sql = "SELECT * FROM Curso WHERE ID_curso =?";
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
@@ -19,6 +20,7 @@ $dadoscurso = $stmt->get_result()->fetch_assoc();
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $curso = htmlspecialchars($_POST['curso']);
 
+    //Atualiza o nome do curso
     $sql =  "UPDATE Curso
         SET Nome_curso = ?
         WHERE ID_curso = ?";

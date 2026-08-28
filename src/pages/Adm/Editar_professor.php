@@ -7,7 +7,7 @@ if (!isset($_SESSION['usuario'])) {
 }
 include('../../php/conexao.php');
 $id = $_GET['id'];
-
+// Busca os dados do professor pelo ID recebido pela URL e armazena as informações encontradas.
 $sql = "SELECT * FROM Professor WHERE ID_professor = ?";
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $tipo = "PROF";
     }
 
-
+    //Atualiza os dados do professor
     $sql = "UPDATE Professor
             SET Nome_professor = ?,
                 Telefone_professor = ?,

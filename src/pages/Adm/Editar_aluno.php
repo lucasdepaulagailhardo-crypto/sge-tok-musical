@@ -6,8 +6,10 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 include('../../php/conexao.php');
+// Pega o ID enviado pela URL através do parâmetro "id".
 $id = $_GET['id'];
 
+// Busca no banco os dados do aluno usando o ID recebido e armazena as informações encontradas na variável $dadosaluno.
 $sql = "SELECT * FROM Aluno WHERE ID_aluno = ?";
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("i", $id);
@@ -45,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         exit();
     }
 
+    //Atualiza os dados do aluno
     $sql = "UPDATE Aluno
         SET Nome_aluno = ?,
         Telefone_aluno = ?,

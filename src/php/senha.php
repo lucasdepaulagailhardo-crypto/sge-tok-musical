@@ -1,3 +1,7 @@
+<?php
+session_start();
+include('processo_trocar_senha.php');
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -32,13 +36,13 @@
                     echo "<p class='error' id='erro_login'>Email inválido!</p>";
                     unset($_SESSION['nao_autenticado']);
                 }
-                else if (isset($_SESSION['nao_autenticado'])) {
-                    echo "<p class='error' id='erro_login'>Email inválido!</p>";
-                    unset($_SESSION['nao_autenticado']);
+                else if (isset($_SESSION['nao_autenticado_hash_nulo'])) {
+                    echo "<p class='error' id='erro_login'>!</p>";
+                    unset($_SESSION['nao_autenticado_hash_nulo']);
                 }
-                else if (isset($_SESSION['nao_autenticado'])) {
-                    echo "<p class='error' id='erro_login'>Email inválido!</p>";
-                    unset($_SESSION['nao_autenticado']);
+                else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
+                    echo "<p class='error' id='erro_login'>A senha não foi alterada porque após o prazo de expiração!</p>";
+                    unset($_SESSION['nao_autenticado_hash_expiracao']);
                 }
                 ?>
 

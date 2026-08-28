@@ -2,7 +2,6 @@
 session_start();
 
 include('conexao.php');
-include('processo_trocar_senha.php');
 
 $email = $_POST["email"];
 
@@ -36,10 +35,9 @@ $stmt->execute();
 if ($professor['Email_professor'] != $email) {
 
         $_SESSION['nao_autenticado'] = true;
-
         header("Location: senha.php");
         exit();
-    }
+}
 
 if ($conexao->affected_rows) {
 
@@ -85,7 +83,7 @@ if ($conexao->affected_rows) {
     <main class="container">
         <i class="bx bx-user wrapper"></i>
         <form method="POST">
-            <h1>Mensagem Enviada! Verifique seu Email!</h1>
+            <h1>Mensagem Enviada! Verifique seu Email! Você tem 15 Minutos para Alterar a Senha!</h1>
 
             <div class="logo"> </div>
             <div class="input-box">

@@ -29,11 +29,12 @@ if (!isset($_SESSION['usuario'])) {
     include('../../php/conexao.php');
 
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
         $curso = htmlspecialchars($_POST['curso']);
 
 
 
-
+    // Busca no banco o ID e o status do curso que possui o nome informado.
         $sql = "SELECT ID_curso, Status_curso
         FROM Curso
         WHERE Nome_curso = ?";
@@ -42,6 +43,7 @@ if (!isset($_SESSION['usuario'])) {
         $stmt->bind_param("s", $curso);
         $stmt->execute();
 
+    // Verifica se o curso foi encontrado e, caso tenha sido, pega seus dados para confirmar se ele está ativo.
         $resultado = $stmt->get_result();
 
         if ($resultado->num_rows > 0) {
@@ -51,6 +53,8 @@ if (!isset($_SESSION['usuario'])) {
             if ($dados['Status_curso'] == 'ATIVO') {
 
                 $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Este curso já está cadastrado!</p>";
+
+                //Caso encontra-lo reativa
             } else {
 
                 $sql = "UPDATE Curso
@@ -67,7 +71,7 @@ if (!isset($_SESSION['usuario'])) {
             header("Location: Cadastro_curso.php");
             exit();
         }
-
+    //Cadastra o curso
         $sql = "INSERT INTO Curso (Nome_curso, Status_curso)
         VALUES (?, ?)";
         $status = "ATIVO";

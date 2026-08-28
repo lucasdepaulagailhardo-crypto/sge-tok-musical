@@ -16,7 +16,6 @@ $sql = "SELECT * FROM Professor WHERE Email_professor = ?";
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("s", $email);
 $stmt->execute();
-
 $retorno = $stmt->get_result();
 
 if ($retorno->num_rows > 0) {

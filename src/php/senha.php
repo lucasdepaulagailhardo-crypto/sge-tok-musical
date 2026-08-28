@@ -1,10 +1,23 @@
 <?php
 session_start();
-include('processo_trocar_senha.php');
+
+$mensagem_erro = "";
+
+if (isset($_SESSION['nao_autenticado'])) {
+    $mensagem_erro = "Email inválido!";
+    unset($_SESSION['nao_autenticado']);
+}
+else if (isset($_SESSION['nao_autenticado_hash_nulo'])) {
+    $mensagem_erro = "Troca de senha foi inválidada!";
+    unset($_SESSION['nao_autenticado_hash_nulo']);
+}
+else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
+    $mensagem_erro = "A senha não foi alterada porque após o prazo de expiração!";
+    unset($_SESSION['nao_autenticado_hash_expiracao']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,19 +45,9 @@ include('processo_trocar_senha.php');
             <div class="input-box">
 
                 <?php
-                if (isset($_SESSION['nao_autenticado'])) {
-                    echo "<p class='error' id='erro_login'>Email inválido!</p>";
-                    unset($_SESSION['nao_autenticado']);
-                }
-                else if (isset($_SESSION['nao_autenticado_hash_nulo'])) {
-                    echo "<p class='error' id='erro_login'>!</p>";
-                    unset($_SESSION['nao_autenticado_hash_nulo']);
-                }
-                else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
-                    echo "<p class='error' id='erro_login'>A senha não foi alterada porque após o prazo de expiração!</p>";
-                    unset($_SESSION['nao_autenticado_hash_expiracao']);
-                }
-                ?>
+                if ($mensagem_erro !== "") { ?>
+                    <p class='error' id='erro_login'><?= htmlspecialchars($mensagem_erro) ?></p>
+                <?php } ?>
 
                 <label class="labels" for="email"><b>Email</b></label>
                 <input placeholder="Digite seu email" type="email" id="email" name="email" required>
@@ -57,6 +60,7 @@ include('processo_trocar_senha.php');
 
         </form>
     </main>
+    <script src="../js/ocult.js"></script>
 </body>
 
 </html>

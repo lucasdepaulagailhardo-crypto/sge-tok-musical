@@ -24,21 +24,19 @@ if ($usuario == null) {
     exit();
 }
 
-if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
+else if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
 
     $_SESSION['nao_autenticado_hash_expiracao'] = true;
     header("Location: senha.php");
     exit();
 }
 
-echo "O Token é valido e não foi Expirado";
-
-if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
+else if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
 
     $_SESSION['nao_autenticado'] = true;
     header("Location: troca_senha.php");
     exit();
-}
+} else {
 
 $senha_hash = password_hash($_POST["senha"], PASSWORD_DEFAULT);
 
@@ -52,6 +50,34 @@ $stmt = $conexao->prepare($sql);
 
 $stmt->bind_param("ss", $senha_hash, $usuario["ID_professor"]);
 $stmt->execute();
-
-echo "Senha Atualizada. Você Consegue Logar Agora.";
+}
 ?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processor Para Trocar a Senha</title>
+    <link
+        href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+        rel='stylesheet'>
+    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="stylesheet" href="../styles/Login.css">
+
+</head>
+
+<body>
+
+
+    <main class="container">
+        <i class="bx bx-user wrapper"></i>
+        <form method="POST">
+            <h1>Senha Atualizada! Você Consegue Logar Agora!</h1>
+
+            <div class="logo"> </div>
+            <div class="input-box">
+            </div>
+        </form>
+    </main>
+</body>
+</html>

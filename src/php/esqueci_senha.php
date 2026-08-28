@@ -21,7 +21,7 @@ if (!$professor) {
 
 $token = bin2hex(random_bytes(16));
 $token_hash = hash("sha256", $token);
-$expiracao = date("Y-m-d H:i:s", time() + 60 * 10);
+$expiracao = date("Y-m-d H:i:s", time() + 60 * 1);
 
 $sql = "UPDATE Professor
         SET    token_hash = ?,
@@ -83,7 +83,7 @@ if ($conexao->affected_rows) {
     <main class="container">
         <i class="bx bx-user wrapper"></i>
         <form method="POST">
-            <h1>Mensagem Enviada! Verifique seu Email! Você tem 15 Minutos para Alterar a Senha!</h1>
+            <h1>Mensagem Enviada! Verifique seu Email! Você tem 10 Minutos para Alterar a Senha!</h1>
 
             <div class="logo"> </div>
             <div class="input-box">

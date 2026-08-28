@@ -18,11 +18,7 @@ $resultado = $stmt->get_result();
 $usuario = $resultado->fetch_assoc();
 
 if ($usuario == null) {
-    die("token não encontrado");
-}
-
-if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
-    die("token foi Expirado");
+    die("Token não encontrado");
 }
 ?>
 

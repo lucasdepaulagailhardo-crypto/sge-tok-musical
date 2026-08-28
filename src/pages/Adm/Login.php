@@ -30,7 +30,7 @@
                 <?php
                 session_start();
                 if (isset($_SESSION['nao_autenticado'])) {
-                    echo "<p class='error' id='erro_login'>Email ou senha inválidos.</p>";
+                    echo "<p class='error' id='erro_login'>Email ou senha inválidos!</p>";
                     unset($_SESSION['nao_autenticado']);
                 }
                 ?>

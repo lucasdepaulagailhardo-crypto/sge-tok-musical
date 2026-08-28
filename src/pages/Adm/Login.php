@@ -26,17 +26,15 @@
 
             <div class="logo"> </div>
             <div class="input-box">
+
                 <?php
                 session_start();
-
                 if (isset($_SESSION['nao_autenticado'])) {
                     echo "<p class='error' id='erro_login'>Email ou senha inválidos.</p>";
                     unset($_SESSION['nao_autenticado']);
                 }
-
-
-
                 ?>
+                
                 <label class="labels" for="email"><b>Email </b></label>
                 <input placeholder="Digite seu email" type="email" id="email" name="email" required>
                 <i class="bx bx-envelope"></i>

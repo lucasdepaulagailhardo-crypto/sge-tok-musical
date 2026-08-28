@@ -53,7 +53,12 @@ if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
 
             <div class="logo"> </div>
             <div class="input-box">
-
+                <?php
+                if (isset($_SESSION['nao_autenticado'])) {
+                    echo "<p class='error' id='erro_login'>As Senhas Prencisam ser iguais!</p>";
+                    unset($_SESSION['nao_autenticado']);
+                }
+                ?>
                 <label class="labels" for="senha"><b>Nova Senha</b></label>
                 <input placeholder="Digite sua nova senha" type="password" id="senha" name="senha" required>
                 <i class="bx bx-lock-alt"></i>

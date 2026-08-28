@@ -1,18 +1,3 @@
-<?php
-session_start();
-
-include('conexao.php');
-
-$sql = "SELECT Email_professor
-        FROM   Professor";
-
-$stmt = $conexao->prepare($sql);
-$stmt->execute();
-$retorno = $stmt->get_result();
-$professor = $retorno->fetch_assoc();
-
-$_SESSION['email'] = $professor['Email_professor'];
-?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -33,7 +18,7 @@ $_SESSION['email'] = $professor['Email_professor'];
 
     <main class="container">
         <i class="bx bx-user wrapper"></i>
-        <form action="../../php/esqueci_senha.php" method="POST">
+        <form action="esqueci_senha.php" method="POST">
             <h1>Recuperação de Senha</h1>
             <h5>Preencha o Campo de Email Abaixo para Continuar</h5>
 
@@ -43,9 +28,17 @@ $_SESSION['email'] = $professor['Email_professor'];
             <div class="input-box">
 
                 <?php
-                if (isset($_SESSION['email'])) {
+                if (isset($_SESSION['nao_autenticado'])) {
                     echo "<p class='error' id='erro_login'>Email inválido!</p>";
-                    unset($_SESSION['email']);
+                    unset($_SESSION['nao_autenticado']);
+                }
+                else if (isset($_SESSION['nao_autenticado'])) {
+                    echo "<p class='error' id='erro_login'>Email inválido!</p>";
+                    unset($_SESSION['nao_autenticado']);
+                }
+                else if (isset($_SESSION['nao_autenticado'])) {
+                    echo "<p class='error' id='erro_login'>Email inválido!</p>";
+                    unset($_SESSION['nao_autenticado']);
                 }
                 ?>
 

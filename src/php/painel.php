@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 include("conexao.php");
 
 if (empty($_POST['email']) || empty($_POST['senha'])) {

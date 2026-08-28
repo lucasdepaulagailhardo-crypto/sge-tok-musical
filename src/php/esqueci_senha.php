@@ -2,12 +2,27 @@
 session_start();
 
 include('conexao.php');
+include('processo_trocar_senha.php');
 
 $email = $_POST["email"];
+
+$sqlVerifica = "SELECT Email_professor FROM Professor WHERE Email_professor = ?";
+$stmtVerifica = $conexao->prepare($sqlVerifica);
+$stmtVerifica->bind_param("s", $email);
+$stmtVerifica->execute();
+$resultado = $stmtVerifica->get_result();
+$professor = $resultado->fetch_assoc();
+
+if (!$professor) {
+
+    $_SESSION['nao_autenticado'] = true;
+    header("Location: senha.php");
+    exit();
+}
+
 $token = bin2hex(random_bytes(16));
 $token_hash = hash("sha256", $token);
-
-$expiracao = date("Y-m-d H:i:s", time() + 60 * 1);
+$expiracao = date("Y-m-d H:i:s", time() + 60 * 10);
 
 $sql = "UPDATE Professor
         SET    token_hash = ?,
@@ -15,17 +30,14 @@ $sql = "UPDATE Professor
         WHERE  Email_professor = ?";
 
 $stmt = $conexao->prepare($sql);
-
 $stmt->bind_param("sss", $token_hash, $expiracao, $email);
 $stmt->execute();
-$retorno = $stmt->get_result();
-$professor = $retorno->fetch_assoc();
 
 if ($professor['Email_professor'] != $email) {
 
         $_SESSION['nao_autenticado'] = true;
 
-        header("Location: ../pages/Adm/senha.php");
+        header("Location: senha.php");
         exit();
     }
 
@@ -55,7 +67,6 @@ if ($conexao->affected_rows) {
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,8 +84,8 @@ if ($conexao->affected_rows) {
 
     <main class="container">
         <i class="bx bx-user wrapper"></i>
-        <form action="../../php/esqueci_senha.php" method="POST">
-            <h1>Mensagem Enviada! Verifique a Inbox do seu Email!</h1>
+        <form method="POST">
+            <h1>Mensagem Enviada! Verifique seu Email!</h1>
 
             <div class="logo"> </div>
             <div class="input-box">

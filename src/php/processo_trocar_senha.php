@@ -18,17 +18,26 @@ $resultado = $stmt->get_result();
 $usuario = $resultado->fetch_assoc();
 
 if ($usuario == null) {
-    die("token não encontrado");
+
+    $_SESSION['nao_autenticado_hash_nulo'] = true;
+    header("Location: senha.php");
+    exit();
 }
 
 if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
-    die("token foi Expirado");
+
+    $_SESSION['nao_autenticado_hash_expiracao'] = true;
+    header("Location: senha.php");
+    exit();
 }
 
 echo "O Token é valido e não foi Expirado";
 
 if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
-    die("As Senhas Prencisam ser iguais");
+
+    $_SESSION['nao_autenticado'] = true;
+    header("Location: troca_senha.php");
+    exit();
 }
 
 $senha_hash = password_hash($_POST["senha"], PASSWORD_DEFAULT);
@@ -45,3 +54,4 @@ $stmt->bind_param("ss", $senha_hash, $usuario["ID_professor"]);
 $stmt->execute();
 
 echo "Senha Atualizada. Você Consegue Logar Agora.";
+?>

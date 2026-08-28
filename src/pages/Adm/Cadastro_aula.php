@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $inicio = $_POST['inicio'];
     $final = $_POST['final'];
 
+    //Faz um select nos alunos ativos
     $sql = "SELECT ID_aluno
         FROM Aluno
         WHERE ID_aluno = ?
@@ -35,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $resultado = $stmt->get_result();
 
     if ($resultado->num_rows == 0) {
+        //Guarda os dados das aulas para não perder quando recarregar
         $_SESSION['dados_aula'] = $_POST;
 
         $_SESSION['mensagem'] =
@@ -58,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
 
-
+    // Converte os horários de início e fim para DateTime e calcula a duração da aula em minutos
     $inicioHora = new DateTime($inicio);
     $finalHora = new DateTime($final);
 
@@ -78,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
 
-
+    // Verifica se já existe uma aula inativa com o mesmo aluno, professor, dia e horário
     $sql = "
 SELECT ID_aula
 FROM Aula
@@ -115,7 +117,7 @@ LIMIT 1
 
 
 
-
+    //Reativa a aula caso esteja inativa
         $sql = "
     UPDATE Aula
     SET Status_aula='ATIVO', COD_curso=?
@@ -148,7 +150,7 @@ LIMIT 1
 
 
 
-
+   // Verifica se os horários das aulas se sobrepõem para os professores
     $sql = "SELECT ID_aula
         FROM Aula
         WHERE COD_professor = ?
@@ -183,7 +185,7 @@ LIMIT 1
     }
 
 
-
+ // Verifica se os horários das aulas se sobrepõem para os alunos
     $sql = "SELECT ID_aula
         FROM Aula
         WHERE COD_aluno = ?
@@ -221,6 +223,7 @@ LIMIT 1
 
 
 
+    //Cadastra a aula
 
     $sql = "INSERT INTO Aula
     (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final,Status_aula)
@@ -315,6 +318,7 @@ LIMIT 1
             <h1>Cadastro de Aula</h1>
             <h5>Preencha os dados das aulas</h5>
 
+            <!--Mostra as mensagens de sucesso ou erro-->
             <?php
             if (isset($_SESSION['mensagem'])) {
                 echo $_SESSION['mensagem'];
@@ -341,7 +345,8 @@ LIMIT 1
 
                             <?php
 
-                            $sql = "
+        //Mostra todos os alunos ativos em ordem alfabetica
+            $sql = "
             SELECT ID_aluno, Nome_aluno
             FROM Aluno
             WHERE Status_aluno = 'ATIVO'
@@ -349,6 +354,9 @@ LIMIT 1
         ";
 
                             $resultado = $conexao->query($sql);
+
+    // Percorre os alunos encontrados no banco e cria uma opção no select para cada aluno,
+    //usando o ID como valor e o nome como texto.   
 
                             while ($aluno = $resultado->fetch_assoc()) {
 
@@ -384,8 +392,8 @@ LIMIT 1
 
                         while ($professor = $resultado->fetch_assoc()) {
                             echo "<option value='{$professor['ID_professor']}'>
-    {$professor['Nome_professor']}
-    </option>";
+                        {$professor['Nome_professor']}
+                                  </option>";
                         }
                         ?>
 
@@ -405,7 +413,7 @@ LIMIT 1
                         <?php
                         $sql = "SELECT ID_curso, Nome_curso FROM Curso WHERE Status_curso='ATIVO'";
                         $resultado = $conexao->query($sql);
-
+            // Percorre os cursos encontrados no banco e deixa selecionado o curso que foi escolhido anteriormente, se houver.
                         while ($curso = $resultado->fetch_assoc()) {
 
                             $selecionado = ($inf['curso'] ?? '') == $curso['ID_curso']
@@ -425,10 +433,12 @@ LIMIT 1
 
                 <div class="input-box">
 
+<!-- Percorre todos os dias da semana e deixa selecionado caso a pagina recarregue -->
+
                     <label class="labels" for="dia"><b>Dia da semana</b></label>
 
                     <select name="dia" id="dia" required>
-
+            
                         <option value="">Selecione o dia</option>
 
                         <option value="Segunda-feira"
@@ -518,8 +528,11 @@ LIMIT 1
     <script src="../../js/ocult.js"></script>
 
 
+  <!-- Importa a blibioteca tom select -->
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
+<!--Script que ativa o tom select no campo de aluno -->
+<!--Script pego de uma IA-->
     <script>
   new TomSelect("#aluno", {
     placeholder: "Selecione o aluno...",

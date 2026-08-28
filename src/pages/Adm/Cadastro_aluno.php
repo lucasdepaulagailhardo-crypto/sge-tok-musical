@@ -1,9 +1,11 @@
 <?php
+//Iniciando a sessão e salvando os dados do aluno
 session_start();
 $dados = $_SESSION['dados_aluno'] ?? [];
 
 unset($_SESSION['dados_aluno']);
 
+// Verifica se o usuário está logado; caso contrário, redireciona para o login
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
@@ -41,7 +43,7 @@ if (!isset($_SESSION['usuario'])) {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
-
+    //Iniciando variáveis
         $aluno = htmlspecialchars($_POST['aluno']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $cpf = htmlspecialchars($_POST['cpf']);
@@ -55,9 +57,9 @@ if (!isset($_SESSION['usuario'])) {
         $dataMatricula = new DateTime($datam);
         $dataNascimento = new DateTime($datan);
 
-
+ //Se a data matricula for menor que o nascimento da erro
         if ($dataMatricula < $dataNascimento) {
-
+        //Salva os dados do aluno para não perder os dados ao recarregar paginas
             $_SESSION['dados_aluno'] = $_POST;
 
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
@@ -65,16 +67,18 @@ if (!isset($_SESSION['usuario'])) {
             exit();
         }
 
-
+    //calcula quantos anos a pessoa tinha na data da matrícula
+   
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
+    //Se o aluno tiver a idade menor que 5 da erro
         if ($idade < 5) {
             $_SESSION['dados_aluno'] = $_POST;
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
             header("Location: Cadastro_aluno.php");
             exit();
         }
-
+    //Verifica de o RG e o CPF já existem no banco
         $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE RG_aluno = ? OR Cpf_aluno = ?";
         $stmt = $conexao->prepare($sql);
         $stmt->bind_param("ss", $rg, $cpf);
@@ -128,7 +132,7 @@ if (!isset($_SESSION['usuario'])) {
             }
         }
 
-
+        //Cadastra aluno
         $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $status = "ATIVO";
@@ -169,7 +173,7 @@ if (!isset($_SESSION['usuario'])) {
     }
 
     ?>
-
+   <!-- Este menu <nav> foi baseado e adaptado a partir de um vídeo do YouTube. -->
     <nav>
         <a class="logo" href="Dashboard_adm.php">T<span class="orange">o</span>k Musical</a>
         <div class="mobile-menu">
@@ -209,7 +213,7 @@ if (!isset($_SESSION['usuario'])) {
             }
             ?>
 
-
+        
             <div class="form-grid">
                 <div class="input-box">
                     <label class="labels" for="nome"><b>Nome do aluno </b></label>

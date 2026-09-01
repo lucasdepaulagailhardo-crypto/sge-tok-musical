@@ -3,7 +3,12 @@ session_start();
 
 include('conexao.php');
 
-$email = $_POST["email"];
+// Se o professor estiver logado, usa o email da sessão 
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email'];
+} else {
+    $email = $_POST["email"];
+}
 
 $sqlVerifica = "SELECT Email_professor FROM Professor WHERE Email_professor = ?";
 $stmtVerifica = $conexao->prepare($sqlVerifica);
@@ -21,7 +26,7 @@ if (!$professor) {
 
 $token = bin2hex(random_bytes(16));
 $token_hash = hash("sha256", $token);
-$expiracao = date("Y-m-d H:i:s", time() + 60 * 1);
+$expiracao = date("Y-m-d H:i:s", time() + 60 * 10);
 
 $sql = "UPDATE Professor
         SET    token_hash = ?,
@@ -72,7 +77,7 @@ if ($conexao->affected_rows) {
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
         rel='stylesheet'>
-    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
     <link rel="stylesheet" href="../styles/Login.css">
 
 </head>

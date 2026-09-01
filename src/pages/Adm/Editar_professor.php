@@ -133,9 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input type="checkbox" id="adm" name="tipo" value="ADM" <?php echo ($dadosprofessor['Tipo_professor'] == 'ADM') ? 'checked' : ''; ?>>
             </div>
 
-            <div class="remember-forgot">
-                <a href="../../php/senha.php">Alterar a senha </a>
-            </div>
+           
 
 
             <button type="submit" class="register wrapper">Salvar

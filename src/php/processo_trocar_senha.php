@@ -31,11 +31,14 @@ else if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
     exit();
 }
 
-else if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
+
+
+    else if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
 
     $_SESSION['nao_autenticado'] = true;
-    header("Location: troca_senha.php");
+    header("Location: troca_senha.php?token=" . urlencode($token));
     exit();
+
 } else {
 
 $senha_hash = password_hash($_POST["senha"], PASSWORD_DEFAULT);
@@ -51,6 +54,17 @@ $stmt = $conexao->prepare($sql);
 $stmt->bind_param("ss", $senha_hash, $usuario["ID_professor"]);
 $stmt->execute();
 }
+
+if (isset($_SESSION['tipo']) && $_SESSION['tipo'] == 'ADM') {
+    $link_voltar = "../pages/Adm/Dashboard_adm.php";
+    $texto_voltar = "Voltar ao início";
+} else if (isset($_SESSION['tipo'])) {
+    $link_voltar = "../pages/Prof/Dashboard_professor.php";
+    $texto_voltar = "Voltar ao início";
+} else {
+    $link_voltar = "../pages/Adm/Login.php";
+    $texto_voltar = "Voltar ao login";
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -61,8 +75,14 @@ $stmt->execute();
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
         rel='stylesheet'>
-    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
     <link rel="stylesheet" href="../styles/Login.css">
+
+    <style>
+        .container form {
+            width: 100%;
+        }
+    </style>
 
 </head>
 
@@ -72,7 +92,10 @@ $stmt->execute();
     <main class="container">
         <i class="bx bx-user wrapper"></i>
         <form method="POST">
-            <h1>Senha Atualizada! Você Consegue Logar Agora!</h1>
+            <h1>Senha Atualizada!</h1>
+             <div class="back-to-login">
+            <a href="<?= htmlspecialchars($link_voltar) ?>"><?= htmlspecialchars($texto_voltar) ?></a>
+        </div>
 
             <div class="logo"> </div>
             <div class="input-box">

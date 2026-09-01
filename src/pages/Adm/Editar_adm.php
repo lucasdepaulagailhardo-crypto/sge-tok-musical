@@ -15,23 +15,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $professor = htmlspecialchars($_POST['professor']);
     $telefone = htmlspecialchars($_POST['telefone']);
     $email = htmlspecialchars($_POST['email']);
-    $senha = htmlspecialchars($_POST['senha']);
+   
 
     //Atualiza os dados do professor (Adm)
     $sql = "UPDATE Professor
             SET Nome_professor = ?,
                 Telefone_professor = ?,
-                Email_professor = ?,
-                Senha_professor = ?
+                Email_professor = ?
             WHERE ID_professor = ?";
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-        "ssssi",
+        "sssi",
         $professor,
         $telefone,
         $email,
-        $senha,
         $_SESSION['id_professor']
     );
 
@@ -41,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['usuario'] = $professor;
         $_SESSION['telefone'] = $telefone;
         $_SESSION['email'] = $email;
-        $_SESSION['senha'] = $senha;
+    
 
         $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
     } else {
@@ -59,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Professor</title>
+    <title>Editar Administrador</title>
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
         rel='stylesheet'>
@@ -130,12 +128,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input name="email" value="<?php echo $_SESSION['email']; ?>" type="email" id="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
-            <div class="input-box">
-                <label class="labels" for="senha"><b>Senha</b></label>
-                <input name="senha" value="<?php echo $_SESSION['senha']; ?>" type="password" id="senha" required minlength="6">
-                <i class="bx bx-lock-alt"></i>
-                <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
+         
+                <div class="remember-forgot">
+                <a href="../../php/senha.php">Alterar senha </a>
             </div>
+            
 
 
 

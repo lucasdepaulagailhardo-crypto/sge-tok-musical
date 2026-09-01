@@ -161,6 +161,25 @@ body {
   text-decoration: underline;
 }
 
+.back-to-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 2rem 0;
+  color: #303030;
+  text-align: center;
+}
+
+.back-to-login a {
+  color: #2706fb;
+  text-decoration: none;
+}
+
+.back-to-login a:hover {
+  text-decoration: underline;
+}
+
 .remember-forgot label input {
   accent-color: #a2a2a2;
   margin-right: 5px;
@@ -208,6 +227,7 @@ body {
   font-weight: bold;
   transition: opacity 0.5s;
 }
+
 
 .error.ocultar {
   opacity: 0;

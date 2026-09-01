@@ -1,6 +1,7 @@
 <?php
 session_start();
 
+
 $mensagem_erro = "";
 
 if (isset($_SESSION['nao_autenticado'])) {
@@ -15,17 +16,36 @@ else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
     $mensagem_erro = "A senha não foi alterada porque após o prazo de expiração!";
     unset($_SESSION['nao_autenticado_hash_expiracao']);
 }
+
+$email_preenchido = "";
+$campo_bloqueado = false;
+
+if (isset($_SESSION['email'])) { 
+    $email_preenchido = $_SESSION['email'];
+    $campo_bloqueado = true;
+}
+
+if ($campo_bloqueado) {
+    $titulo = "Alteração de Senha";
+    $subtitulo = "Confirme seu email para receber o link de alteração";
+    $topo = "Alteração de Senha";
+} else {
+    $titulo = "Recuperação de Senha";
+    $subtitulo = "Preencha o campo de email abaixo para continuar";
+    $topo = "Recuperação de Senha";
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperação de Senha</title>
+    <title><?= htmlspecialchars($topo) ?></title>
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
         rel='stylesheet'>
-    <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
+    <link rel="icon" type="image/png" href="../assets/images/LogoBranco.png">
     <link rel="stylesheet" href="../styles/Login.css">
 
 </head>
@@ -36,8 +56,8 @@ else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
     <main class="container">
         <i class="bx bx-user wrapper"></i>
         <form action="esqueci_senha.php" method="POST">
-            <h1>Recuperação de Senha</h1>
-            <h5>Preencha o Campo de Email Abaixo para Continuar</h5>
+            <h1><?= htmlspecialchars($titulo) ?></h1>
+            <h5><?= htmlspecialchars($subtitulo) ?></h5>
 
 
 
@@ -50,7 +70,14 @@ else if (isset($_SESSION['nao_autenticado_hash_expiracao'])) {
                 <?php } ?>
 
                 <label class="labels" for="email"><b>Email</b></label>
-                <input placeholder="Digite seu email" type="email" id="email" name="email" required>
+                <input
+                    placeholder="Digite seu email"
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?= htmlspecialchars($email_preenchido) ?>"
+                    <?= $campo_bloqueado ? 'readonly' : '' ?>
+                    required>
                 <i class="bx bx-envelope"></i>
             </div>
 

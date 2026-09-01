@@ -28,7 +28,7 @@ if ($usuario == null) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Esqueci Minha Senha</title>
+    <title>Troca de Senha</title>
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
         rel='stylesheet'>
@@ -51,19 +51,19 @@ if ($usuario == null) {
             <div class="input-box">
                 <?php
                 if (isset($_SESSION['nao_autenticado'])) {
-                    echo "<p class='error' id='erro_login'>As Senhas Prencisam ser iguais!</p>";
+                    echo "<p class='error' id='erro_login'>As senhas precisam ser iguais!</p>";
                     unset($_SESSION['nao_autenticado']);
                 }
                 ?>
                 <label class="labels" for="senha"><b>Nova Senha</b></label>
-                <input placeholder="Digite sua nova senha" type="password" id="senha" name="senha" required>
+                <input placeholder="Digite sua nova senha" type="password" id="senha" name="senha" required  required minlength="6">
                 <i class="bx bx-lock-alt"></i>
                 <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
             </div>
             <div class="input-box">
 
                 <label class="labels" for="senha_confirmacao"><b>Confirmação de Senha</b></label>
-                <input placeholder="Digite sua nova senha novamente" type="password" id="senha_confirmacao" name="senha_confirmacao" required>
+                <input placeholder="Digite sua nova senha novamente" type="password" id="senha_confirmacao" name="senha_confirmacao" required  required minlength="6">
                 <i class="bx bx-lock-alt"></i>
             </div>
 

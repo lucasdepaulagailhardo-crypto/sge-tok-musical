@@ -365,6 +365,22 @@ nav {
   padding: 1.5rem;
   backdrop-filter: blur(10px);
 }
+.remember-forgot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 2rem 0;
+  font-size:1.3rem;
+}
+
+.remember-forgot a {
+  color: #2706fb;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
 
 .panel h3 {
   display: flex;

@@ -47,7 +47,7 @@
 
             </div>
             <div class="remember-forgot">
-                <a href="senha.php">Esqueci a senha </a>
+                <a href="../../php/senha.php">Esqueci a senha </a>
             </div>
 
             <button type="submit" class="login wrapper">Entrar

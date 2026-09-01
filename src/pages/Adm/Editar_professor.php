@@ -19,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $professor = htmlspecialchars($_POST['professor']);
     $telefone = htmlspecialchars($_POST['telefone']);
     $email = htmlspecialchars($_POST['email']);
-    $senha = password_hash(htmlspecialchars($_POST['senha']), PASSWORD_DEFAULT);
 
     if (isset($_POST['tipo'])) {
         $tipo = "ADM";
@@ -32,17 +31,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             SET Nome_professor = ?,
                 Telefone_professor = ?,
                 Email_professor = ?,
-                Senha_professor = ?,
                 Tipo_professor = ?
             WHERE ID_professor = ?";
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-        "sssssi",
+        "ssssi",
         $professor,
         $telefone,
         $email,
-        $senha,
         $tipo,
         $id
     );
@@ -131,18 +128,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <input name="email" value="<?php echo $dadosprofessor['Email_professor']; ?>" type="email" id="email" required>
                 <i class="bx bx-envelope"></i>
             </div>
-            <div class="input-box">
-                <label class="labels" for="senha"><b>Senha</b></label>
-                <input name="senha" value="<?php echo $dadosprofessor['Senha_professor']; ?>" type="password" id="senha" required minlength="6">
-                <i class="bx bx-lock-alt"></i>
-                <i class="bx bx-hide toggle-senha" onclick="alternarSenha('senha', this)"></i>
-            </div>
-
             <div class="checkbox">
                 <label class="labels"><b>Habilitar como administrador</b></label>
                 <input type="checkbox" id="adm" name="tipo" value="ADM" <?php echo ($dadosprofessor['Tipo_professor'] == 'ADM') ? 'checked' : ''; ?>>
             </div>
 
+            <div class="remember-forgot">
+                <a href="../../php/senha.php">Alterar a senha </a>
+            </div>
 
 
             <button type="submit" class="register wrapper">Salvar

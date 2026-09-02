@@ -236,9 +236,9 @@ body {
 
 
 .wrapper {
-  background: linear-gradient(45deg, #3300ff, #fc713e, #ba35fd, #3301f8, #7f1dff, pink);
+  background:  #3300ff;
   background-size: 600% 100%;
-  animation: gradient 10s linear infinite alternate;
+ 
 }
 
 @keyframes gradient {

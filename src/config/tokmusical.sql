@@ -6,16 +6,16 @@ USE tokmusical;
 CREATE TABLE IF NOT EXISTS Curso (
 ID_curso INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Nome_curso VARCHAR(30) NOT NULL,
-Status_curso VARCHAR(7) NOT NULL
+Status_curso ENUM('ATIVO', 'INATIVO') NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS Professor (
 ID_professor INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-Senha_professor VARCHAR(255) NOT NULL,
+Senha_professor VARCHAR(256) NOT NULL,
 Email_professor VARCHAR(100) NOT NULL UNIQUE,
 Nome_professor VARCHAR(80) NOT NULL,
 Telefone_professor VARCHAR(15) NOT NULL,
-Status_professor VARCHAR(10) NOT NULL,
+Status_professor ENUM('ATIVO', 'INATIVO') NOT NULL,
 Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 );
 
@@ -29,7 +29,7 @@ Data_matricula DATE NOT NULL,
 Data_nascimento DATE NOT NULL,
 Telefone_responsavel VARCHAR(15),
 Nome_responsavel VARCHAR(80),
-Status_aluno VARCHAR(10) NOT NULL,
+Status_aluno ENUM('ATIVO', 'INATIVO') NOT NULL,
 Nome_aluno VARCHAR(80) NOT NULL
 );
 
@@ -40,7 +40,7 @@ ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Dia_semana VARCHAR(13) NOT NULL,
 Horario_final TIME NOT NULL,
 Horario_inicio TIME NOT NULL,
-Status_aula VARCHAR(10) NOT NULL,
+Status_aula ENUM('ATIVO', 'INATIVO') NOT NULL,
 COD_aluno INT NOT NULL,
 FOREIGN KEY (COD_aluno) REFERENCES Aluno(ID_aluno),
 COD_professor INT NOT NULL, 
@@ -55,7 +55,7 @@ Valor DECIMAL(10,2) NOT NULL,
 Data_vencimento DATE NOT NULL,
 Data_pagamento DATE NOT NULL,
 Mes_referencia DATE NOT NULL,
-Status_pagamento VARCHAR(10) NOT NULL,
+Status_pagamento ENUM('ATIVO', 'INATIVO') NOT NULL,
 COD_aula INT NOT NULL,
 FOREIGN KEY (COD_aula) REFERENCES Aula(ID_aula)
 )ENGINE=INNODB;

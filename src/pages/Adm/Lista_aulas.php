@@ -6,7 +6,7 @@ if (!isset($_SESSION['usuario'])) {
     exit();
 }
 include('../../php/conexao.php');
-
+//Pega os filtros de aluno, curso e professor
 $filtroAluno = isset($_GET['aluno']) ? trim($_GET['aluno']) : '';
 $filtroCurso = isset($_GET['curso']) ? trim($_GET['curso']) : '';
 $filtroProfessor = isset($_GET['professor']) ? trim($_GET['professor']) : '';
@@ -17,7 +17,7 @@ $pagina = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
 if ($pagina < 1) $pagina = 1;
 
 $inicio = ($pagina - 1) * $porPagina;
-
+//Cria consultas para buscar alunos ativos
 $sql = "
 SELECT DISTINCT
     Aluno.ID_aluno,
@@ -29,6 +29,7 @@ INNER JOIN Aluno
 ON Aula.COD_aluno = Aluno.ID_aluno
 WHERE Aula.Status_aula = 'ATIVO' ";
 
+// Conta a quantidade de alunos distintos que possuem pelo menos uma aula ativa
 $sqlTotal = "
 SELECT COUNT(DISTINCT Aluno.ID_aluno) as total
 FROM Aula
@@ -93,11 +94,16 @@ $resultadoProfessores = $conexao->query($sqlProfessores);
 
 $aulaSelecionada = null;
 
+// Verifica se foi informado o ID do aluno pela URL
 if (isset($_GET['id'])) {
 
     $id = $_GET['id'];
-
+    // Define o mês atual como referência para verificar o pagamento
     $referencia = date("Y-m-01");
+
+        // Busca as informações das aulas ativas do aluno,
+        // incluindo professor, curso, horários, data de matrícula
+        // e o pagamento referente ao mês atual
 
     $sqlInfo = "
 SELECT
@@ -266,8 +272,10 @@ ORDER BY Aula.Dia_semana, Aula.Horario_inicio
                        <?php while ($aula = $resultado->fetch_assoc()) { ?>
 
     <?php
+    // Monta o endereço da página de aulas mantendo o ID do aluno
 $urlAula = 'Lista_aulas.php?id=' . $aula['ID_aluno'];
 
+// Adiciona o filtro de aluno à URL, caso esteja preenchido
 if (!empty($filtroAluno)) {
     $urlAula .= '&aluno=' . urlencode($filtroAluno);
 }
@@ -280,7 +288,8 @@ if (!empty($filtroProfessor)) {
     $urlAula.= '&professor=' . urlencode($filtroProfessor);
 }
 ?>
-
+    <!-- Destaca o aluno selecionado e mantém os filtros e a página atual-->
+     
     <tr class="aula-item <?php echo (isset($_GET['id']) && $_GET['id'] == $aula['ID_aluno']) ? 'selecionado' : ''; ?>"
         onclick="window.location='<?php echo $urlAula; ?>&pagina=<?php echo $pagina; ?>'">
 
@@ -322,6 +331,8 @@ if (!empty($filtroProfessor)) {
                 <h2>Informações da aula <i class='bx bx-id-card'></i></h2>
 
                 <div class="data">
+
+                   <!--Código abaixo feito com auxílio de IA (ChatGpt) -->
 
                     <?php if (isset($resultadoAulas) && $resultadoAulas->num_rows > 0) { ?>
 

@@ -1,4 +1,7 @@
 <?php
+
+//Código feito com auxílio as aulas de programçao web na Etec
+
 session_start();
 include("conexao.php");
 

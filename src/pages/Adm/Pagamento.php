@@ -9,6 +9,8 @@ if (!isset($_SESSION['usuario'])) {
 include('../../php/conexao.php');
 $idProfessor = $_SESSION['id_professor'];
 
+// Busca os alunos ativos que possuem aulas ativas
+// vinculadas ao professor informado
 
 $sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
         FROM Aluno
@@ -177,6 +179,9 @@ $resultadoAlunos = $stmt->get_result();
     <script src="../../js/current_time.js"></script>
     <script src="../../js/clear.js"></script>
 
+
+
+    <!-- Script feito com auxílio de IA (Gpt)-->
     <script>
         const aluno = document.getElementById("aluno");
         const aula = document.getElementById("aula");
@@ -210,10 +215,11 @@ $resultadoAlunos = $stmt->get_result();
 
         });
     </script>
-
+    <!-- Script feito com auxílio de IA (Gpt)-->
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
     <script>
+        //TomSelect é a biblioteca importada para fazer os selects virarem pesquisa
         new TomSelect("#aluno", {
     placeholder: "Selecione o aluno...",
     searchField: ["text"],

@@ -100,6 +100,7 @@ include('../../php/conexao.php');
 
 
         try {
+            //Quando cadastrar vai automático para tela de cadastro de aula
             $stmt->execute();
             $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Cadastro realizado com sucesso!</p>";
 

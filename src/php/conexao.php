@@ -1,11 +1,13 @@
 <?php
 
+//Código feito com auxílio as aulas de programçao web na Etec
+
 $host = "localhost";
 $usuario = "root";
 $senha = "";
 $banco = "tokmusical";
 
-$conexao = new mysqli($host, $usuario, $senha, $banco, 3306);
+$conexao = new mysqli($host, $usuario, $senha, $banco, 3308);
 
 if ($conexao->connect_error) {
 

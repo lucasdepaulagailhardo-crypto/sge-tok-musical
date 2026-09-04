@@ -8,6 +8,7 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+// Busca os professores ativos, exceto o professor informado
 $sql = "SELECT * FROM Professor 
         WHERE Status_professor = 'ATIVO'
         AND ID_professor <> ?";

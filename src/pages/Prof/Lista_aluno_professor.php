@@ -1,5 +1,6 @@
 <?php
 session_start();
+//Esta lista é parecida com a do ADM, a diferença é que aqui aparece apenas alunos do prof logado
 
 if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");

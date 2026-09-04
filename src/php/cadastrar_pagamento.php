@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         : NULL;
 
 
-
+    // Define janeiro de 2026 como a menor referência permitida
     $minReferencia = '2026-01';
 
 
@@ -56,14 +56,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     }
 
 
-
+// Obtém o mês e o ano da data de pagamento para definir o período de referência
     $mesPagamento = date(
         'Y-m',
         strtotime($dataPagamento)
     );
 
 
-
+ // Impede que a referência seja posterior ao mês em que o pagamento foi realizado
     if ($referencia > $mesPagamento) {
 
         $_SESSION['mensagem'] =
@@ -80,12 +80,12 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         exit();
     }
 
-
+    // Converte a referência para o formato de data utilizado no banco de dados
     $mesReferencia = $referencia . "-01";
 
 
 
-
+  // Converte o valor recebido do formato monetário brasileiro para o formato numérico
     $valor = str_replace("R$", "", $valor);
     $valor = str_replace(".", "", $valor);
     $valor = str_replace(",", ".", $valor);
@@ -111,7 +111,7 @@ AND Aula.Status_aula = 'ATIVO'
     $dadosAluno = $stmt->get_result()->fetch_assoc();
 
 
-
+ // Obtém apenas o dia da matrícula para calcular a data de vencimento
     $diaMatricula = date(
         "d",
         strtotime($dadosAluno['Data_matricula'])

@@ -8,6 +8,7 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+// Define o mês e o ano selecionados ou utiliza o mês e ano atuais como padrão
 $mes = $_GET['mes'] ?? date('m');
 $ano = $_GET['ano'] ?? date('Y');
 
@@ -18,6 +19,7 @@ $sqlCursos = "SELECT ID_curso, Nome_curso
 
 $cursos = $conexao->query($sqlCursos);
 
+// Inicializa os valores utilizados para armazenar os totais
 $total = 0;
 $meuTotal = 0;
 
@@ -26,7 +28,7 @@ if (isset($_GET['curso']) && !empty($_GET['curso'])) {
     $idCurso = $_GET['curso'];
     $idProfessor = $_SESSION['id_professor'];
 
-
+    // Calcula o total dos pagamentos de um curso realizados no mês e ano selecionados
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
@@ -46,7 +48,7 @@ if (isset($_GET['curso']) && !empty($_GET['curso'])) {
     $dados = $stmt->get_result()->fetch_assoc();
     $total = $dados['total'] ?? 0;
 
-
+    // Calcula o total dos pagamentos de um curso realizados pelo professor no mês e ano selecionados
     $sql = "SELECT SUM(p.Valor) AS total
             FROM Pagamento p
             INNER JOIN Aula a ON p.COD_aula = a.ID_aula
@@ -90,7 +92,7 @@ if (isset($_GET['curso']) && !empty($_GET['curso'])) {
 
     $total = $dados['total'] ?? 0;
 
-
+// Obtém o ID do professor atualmente conectado e calcula o total dos pagamentos realizados por ele no mês e ano selecionados
     $idProfessor = $_SESSION['id_professor'];
 
     $sql = "SELECT SUM(p.Valor) AS total
@@ -247,7 +249,7 @@ if (isset($_GET['curso']) && !empty($_GET['curso'])) {
                                     while ($linha = $resultadoAno->fetch_assoc()) {
                                         $valorAno = $linha['ano'];
 
-                                        // Verifica se este ano é o que já está selecionado na busca (via GET)
+                                        // Verifica se este ano é o que já está selecionado na busca 
                                         $selected = (isset($_GET['ano']) && $_GET['ano'] == $valorAno) ? 'selected' : '';
 
                                         echo "<option value='" . $valorAno . "' $selected>"

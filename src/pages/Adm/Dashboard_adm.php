@@ -10,7 +10,7 @@ if (!isset($_SESSION['usuario'])) {
 include('../../php/conexao.php');
 
 
-
+// Conta a quantidade de alunos que estão com cadastro ativo
 $sql = "SELECT COUNT(*) AS total
         FROM Aluno
         WHERE Status_aluno = 'ATIVO'";
@@ -18,7 +18,7 @@ $sql = "SELECT COUNT(*) AS total
 $resultado = $conexao->query($sql);
 $alunos = $resultado->fetch_assoc()['total'];
 
-
+// Conta a quantidade de professores que estão com cadastro ativo
 $sql = "SELECT COUNT(*) AS total
         FROM Professor
         WHERE Status_professor = 'ATIVO'";
@@ -27,9 +27,9 @@ $resultado = $conexao->query($sql);
 $professores = $resultado->fetch_assoc()['total'];
 
 
-
+// Obtém o professor logado para calcular seus pagamentos
 $idProfessor = $_SESSION['id_professor'];
-
+// Calcula o total de pagamentos recebidos pelo professor no mês atual
 $sql = "SELECT SUM(p.Valor) AS total
         FROM Pagamento p
         INNER JOIN Aula a ON p.COD_aula = a.ID_aula
@@ -56,7 +56,7 @@ $diasSemana = [
     'Friday'    => 'Sexta-feira',
     'Saturday'  => 'Sábado'
 ];
-
+// Converte o dia da semana atual para o formato utilizado pelo sistema (Com auxílio de IA)
 $diaHoje = $diasSemana[date("l")];
 
 $sql = "
@@ -93,9 +93,10 @@ $stmt->execute();
 $horarios = $stmt->get_result();
 
 $idProfessor = $_SESSION['id_professor'];
-
+// Define o mês atual como referência para verificar os pagamentos
 $referencia = date("Y-m-01");
 
+// Busca as aulas do professor e verifica se existe pagamento
 $sql = "
 SELECT 
     a.ID_aula,
@@ -132,6 +133,8 @@ $resultado = $stmt->get_result();
 
 $atrasados = 0;
 
+// Percorre as aulas e define o dia de vencimento com base na data de matrícula
+// ajustando para o último dia do mês quando necessário (Com auxílio do GPT)
 
 while ($aula = $resultado->fetch_assoc()) {
 
@@ -146,7 +149,7 @@ while ($aula = $resultado->fetch_assoc()) {
         $dia = $ultimoDia;
     }
 
-
+ // Monta a data de vencimento e verifica se existem pagamentos atrasados
     $vencimento = $anoMes . "-" . str_pad($dia, 2, "0", STR_PAD_LEFT);
 
 
@@ -155,9 +158,9 @@ while ($aula = $resultado->fetch_assoc()) {
         $atrasados++;
     }
 }
-
+// Obtém o ID do professor logado para filtrar seus pagamentos
 $idProfessor = $_SESSION['id_professor'];
-
+// Busca os 3 pagamentos mais recentes do professor logado
 $sql = "
 SELECT 
     al.Nome_aluno,
@@ -194,11 +197,12 @@ $stmt->execute();
 
 $ultimosPagamentos = $stmt->get_result();
 
-
+// Define o professor logado e o mês de referência usado para verificar os pagamentos
 $idProfessor = $_SESSION['id_professor'];
 
 $referencia = date("Y-m-01");
-
+// Busca até 3 alunos ativos que ainda não possuem pagamento no mês de referência,
+// calculando a data de vencimento com base no dia da matrícula (Com Auxílio de IA (Claude)
 $sql = "
 SELECT 
     al.Nome_aluno,
@@ -404,6 +408,7 @@ $vencimentos = $stmt->get_result();
                     </tr>
                 </thead>
                 <tbody>
+             <!--Percorre os horários encontrados e exibe as informações de cada aula-->
                     <?php while ($aula = $horarios->fetch_assoc()) { ?>
                         <tr>
                             <td><?= $aula['Nome_aluno']; ?></td>
@@ -465,6 +470,7 @@ $vencimentos = $stmt->get_result();
     <?php } else { ?>
 
         <ul class="list">
+        <!--Percorre os alunos e calcula a data de vencimento com base no dia da matrícula-->
             <?php while ($vencimento = $vencimentos->fetch_assoc()) {
 
                 $dia = date("d", strtotime($vencimento['Data_matricula']));

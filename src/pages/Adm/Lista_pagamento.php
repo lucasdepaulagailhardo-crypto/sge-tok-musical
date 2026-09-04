@@ -242,7 +242,7 @@ WHERE Pagamento.ID_pagamento = ?";
                         while ($linha = $resultadoAno->fetch_assoc()) {
                             $valorAno = $linha['ano'];
 
-                            // Verifica se este ano é o que já está selecionado na busca (via GET)
+                            // Verifica se este ano é o que já está selecionado na busca 
                             $selected = (isset($_GET['ano']) && $_GET['ano'] == $valorAno) ? 'selected' : '';
 
                             echo "<option value='" . $valorAno . "' $selected>"

@@ -40,7 +40,6 @@ $sql = "SELECT SUM(p.Valor) AS total
         FROM Pagamento p
         INNER JOIN Aula a ON p.COD_aula = a.ID_aula
         WHERE a.COD_professor = ?
-        AND p.Status_pagamento = 'PAGO'
         AND MONTH(p.Data_pagamento) = MONTH(CURDATE())
         AND YEAR(p.Data_pagamento) = YEAR(CURDATE())";
 

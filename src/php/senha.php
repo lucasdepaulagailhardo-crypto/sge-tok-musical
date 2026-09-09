@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-
+// Mensagens que aparecem de acordo com o erro de autenticação
 $mensagem_erro = "";
 
 if (isset($_SESSION['nao_autenticado'])) {
@@ -36,6 +36,7 @@ if ($campo_bloqueado) {
 }
 
 ?>
+<!-- Parte do Frontend da tela de Troca de senha -->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -65,6 +66,7 @@ if ($campo_bloqueado) {
             <div class="input-box">
 
                 <?php
+                // Lugar onde as mensagens de erro aparacem
                 if ($mensagem_erro !== "") { ?>
                     <p class='error' id='erro_login'><?= htmlspecialchars($mensagem_erro) ?></p>
                 <?php } ?>

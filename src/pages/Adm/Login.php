@@ -29,6 +29,14 @@
 
                 <?php
                 session_start();
+              
+                session_unset();
+                session_destroy();
+                header("Refresh: 5; url=Login.php");
+
+
+                
+
                 if (isset($_SESSION['nao_autenticado'])) {
                     echo "<p class='error' id='erro_login'>Email ou senha inválidos!</p>";
                     unset($_SESSION['nao_autenticado']);
@@ -47,7 +55,7 @@
 
             </div>
             <div class="remember-forgot">
-                <a href="../../php/senha.php">Esqueci a senha </a>
+                <a href="../../php/senha.php"> Esqueci a senha </a>
             </div>
 
             <button type="submit" class="login wrapper">Entrar

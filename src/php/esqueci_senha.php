@@ -17,6 +17,7 @@ $stmtVerifica->execute();
 $resultado = $stmtVerifica->get_result();
 $professor = $resultado->fetch_assoc();
 
+// Verifica se o email existe no banco de dados
 if (!$professor) {
 
     $_SESSION['nao_autenticado'] = true;
@@ -24,6 +25,7 @@ if (!$professor) {
     exit();
 }
 
+// Lugar onde o token para trocar a senha é gerado
 $token = bin2hex(random_bytes(16));
 $token_hash = hash("sha256", $token);
 $expiracao = date("Y-m-d H:i:s", time() + 60 * 10);
@@ -36,13 +38,6 @@ $sql = "UPDATE Professor
 $stmt = $conexao->prepare($sql);
 $stmt->bind_param("sss", $token_hash, $expiracao, $email);
 $stmt->execute();
-
-if ($professor['Email_professor'] != $email) {
-
-        $_SESSION['nao_autenticado'] = true;
-        header("Location: senha.php");
-        exit();
-}
 
 if ($conexao->affected_rows) {
 
@@ -68,6 +63,7 @@ if ($conexao->affected_rows) {
     }
 }
 ?>
+<!-- Parte do Frontend onde aparece a mensagem para ir ao email trocar a senha-->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>

@@ -161,3 +161,63 @@ INSERT INTO Aula (
 
 -- Aula 7: 09:00 às 09:50 (50 min)
 ('Sábado',        '09:00:00', '09:50:00', 'ATIVO', 7, 3, 3);
+
+
+
+/*
+CREATE TABLE IF NOT EXISTS Curso (
+    ID_curso INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome_curso VARCHAR(30) NOT NULL,
+    Status_curso ENUM('ATIVO', 'INATIVO') NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Professor (
+    ID_professor INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Senha_professor VARCHAR(256) NOT NULL,
+    Email_professor VARCHAR(100) NOT NULL UNIQUE,
+    Nome_professor VARCHAR(80) NOT NULL,
+    Telefone_professor VARCHAR(15) NOT NULL,
+    Status_professor ENUM('ATIVO', 'INATIVO') NOT NULL,
+    Tipo_professor ENUM('ADM', 'PROF') NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Aluno (
+    ID_aluno INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    RG_aluno VARCHAR(12) NOT NULL UNIQUE,
+    Endereco_aluno VARCHAR(50) NOT NULL,
+    Cpf_aluno VARCHAR(14) NOT NULL UNIQUE,
+    Telefone_aluno VARCHAR(15) NOT NULL,
+    Data_matricula DATE NOT NULL,
+    Data_nascimento DATE NOT NULL,
+    Telefone_responsavel VARCHAR(15),
+    Nome_responsavel VARCHAR(80),
+    Status_aluno ENUM('ATIVO', 'INATIVO') NOT NULL,
+    Nome_aluno VARCHAR(80) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Aula (
+    ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Dia_semana VARCHAR(13) NOT NULL,
+    Horario_final TIME NOT NULL,
+    Horario_inicio TIME NOT NULL,
+    Status_aula ENUM('ATIVO', 'INATIVO') NOT NULL,
+    COD_aluno INT NOT NULL,
+    COD_professor INT NOT NULL,
+    COD_curso INT NOT NULL,
+
+    FOREIGN KEY (COD_aluno) REFERENCES Aluno(ID_aluno),
+    FOREIGN KEY (COD_professor) REFERENCES Professor(ID_professor),
+    FOREIGN KEY (COD_curso) REFERENCES Curso(ID_curso)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Pagamento (
+    ID_pagamento INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Valor DECIMAL(10,2) NOT NULL,
+    Data_vencimento DATE NOT NULL,
+    Data_pagamento DATE NOT NULL,
+    Mes_referencia DATE NOT NULL,
+    COD_aula INT NOT NULL,
+
+    FOREIGN KEY (COD_aula) REFERENCES Aula(ID_aula)
+) ENGINE=InnoDB;
+*/

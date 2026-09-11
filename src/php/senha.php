@@ -1,4 +1,5 @@
 <?php
+// Muito desse arquivo foi inspirado em um vídeo do Youtube
 session_start();
 
 // Mensagens que aparecem de acordo com o erro de autenticação

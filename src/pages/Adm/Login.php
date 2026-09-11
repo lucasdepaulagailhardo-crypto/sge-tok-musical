@@ -29,13 +29,10 @@
 
                 <?php
                 session_start();
-              
-                session_unset();
+
+                if (isset($_SESSION["usuario"])){
                 session_destroy();
-                header("Refresh: 5; url=Login.php");
-
-
-                
+                }
 
                 if (isset($_SESSION['nao_autenticado'])) {
                     echo "<p class='error' id='erro_login'>Email ou senha inválidos!</p>";

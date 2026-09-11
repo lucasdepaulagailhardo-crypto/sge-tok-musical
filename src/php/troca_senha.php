@@ -1,9 +1,10 @@
 <?php
+// Esse arquivo foi feito a partir de um vídeo do Youtube
 session_start();
 
 include('conexao.php');
 
-
+// Lugar onde o Token é pego e seleciona os dados do professor da tabela que ele foi gerado
 $token = $_GET["token"];
 $token_hash = hash("sha256", $token);
 
@@ -22,7 +23,7 @@ if ($usuario == null) {
     die("Token não encontrado");
 }
 ?>
-
+<!-- Parte do Frontend para efetuar a trocar a senha -->
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -51,6 +52,7 @@ if ($usuario == null) {
             <div class="logo"> </div>
             <div class="input-box">
                 <?php
+                // Lugar onde aparece o erro caso o campo da senha e da confirmação da senha sejam diferentes
                 if (isset($_SESSION['nao_autenticado'])) {
                     echo "<p class='error' id='erro_login'>As senhas precisam ser iguais!</p>";
                     unset($_SESSION['nao_autenticado']);

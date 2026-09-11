@@ -1,4 +1,5 @@
 <?php
+// Esse arquivo foi feito a partir de um vídeo do Youtube
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
@@ -8,7 +9,7 @@ require __DIR__ . "/../vendor/autoload.php";
 
 $mail = new PHPMailer(true);
 
-//$mail -> SMTPDebug = SMTP::DEBUG_SERVER;
+// $mail -> SMTPDebug = SMTP::DEBUG_SERVER;
 $mail->isSMTP();
 $mail->SMTPAuth = true;
 $mail->Host = "smtp.gmail.com";
@@ -19,3 +20,4 @@ $mail->Password = "mpzdyvsbmdvveydr";
 $mail->isHtml(true);
 
 return $mail;
+?>

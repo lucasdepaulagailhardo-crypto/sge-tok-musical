@@ -1,8 +1,10 @@
 <?php
+// Esse arquivo foi feito a partir de um vídeo do Youtube
 session_start();
 
 include('conexao.php');
 
+// Lugar que pega os dados da tabela onde o Token está para alterar a senha
 $token = $_POST["token"];
 $token_hash = hash("sha256", $token);
 
@@ -17,6 +19,7 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 $usuario = $resultado->fetch_assoc();
 
+// Verificações antes da senha trocar de fato
 if ($usuario == null) {
 
     $_SESSION['nao_autenticado_hash_nulo'] = true;
@@ -33,7 +36,7 @@ else if (strtotime($usuario["token_hash_expiracao"]) <= time()) {
 
 
 
-    else if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
+else if ($_POST["senha"] !== $_POST["senha_confirmacao"]) {
 
     $_SESSION['nao_autenticado'] = true;
     header("Location: troca_senha.php?token=" . urlencode($token));
@@ -55,6 +58,8 @@ $stmt->bind_param("ss", $senha_hash, $usuario["ID_professor"]);
 $stmt->execute();
 }
 
+/* Verificando se o usuário vai voltar para tela de login (Caso tenha trocado pelo "esqueci minha senha") 
+ou pro Dashboard do Adiministrador ou do Professor (Caso tenha sido trocado pelo "Alterar a senha") */ 
 if (isset($_SESSION['tipo']) && $_SESSION['tipo'] == 'ADM') {
     $link_voltar = "../pages/Adm/Dashboard_adm.php";
     $texto_voltar = "Voltar ao início";

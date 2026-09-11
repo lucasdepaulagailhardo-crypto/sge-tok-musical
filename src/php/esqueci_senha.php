@@ -1,4 +1,5 @@
 <?php
+// Esse arquivo foi feito a partir de um vídeo do Youtube
 session_start();
 
 include('conexao.php');
@@ -39,6 +40,7 @@ $stmt = $conexao->prepare($sql);
 $stmt->bind_param("sss", $token_hash, $expiracao, $email);
 $stmt->execute();
 
+// Parte responsável por enviar o email de recuperação de senha
 if ($conexao->affected_rows) {
 
     $mail = require __DIR__ . "/mailer.php";
@@ -63,7 +65,7 @@ if ($conexao->affected_rows) {
     }
 }
 ?>
-<!-- Parte do Frontend onde aparece a mensagem para ir ao email trocar a senha-->
+<!-- Parte do Frontend onde aparece a mensagem para ir ao email trocar a senha -->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>

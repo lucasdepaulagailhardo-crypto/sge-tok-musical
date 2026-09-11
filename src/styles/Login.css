@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url(../assets/images/background/Background.png) center/cover no-repeat;
+  padding: 2rem;
+
+}
+
+
+.logo {
+  width: 12vw;
+  max-width: 200px;
+  height: 18vw;
+  max-height: 150px;
+  position: absolute;
+  display: flex;
+  top: 1%;
+  left: 1%;
+  transition: 1s;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  transition: 1s;
+}
+
+
+.container {
+  width: 90%;
+  max-width: 750px;
+  height: auto;
+  max-height: none;
+  background-color: #ffffffde;
+  border: 0.2rem solid #2706fb;
+  border-radius: 1rem;
+  color: #2706fb;
+  padding: 2rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, .2);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 5rem;
+
+}
+
+
+.container h1 {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  text-align: center;
+  color: #160066;
+  margin-top: 10%;
+
+
+}
+
+.container h5 {
+  text-align: center;
+  color: #000000b0;
+}
+
+
+.container>i {
+  font-size: clamp(1.9vh, 6vw, 4vh);
+  position: absolute;
+  top: clamp(0.5vh, 4vh, 4vh);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgb(79, 22, 250);
+  color: #e3e3e3;
+  border-radius: 50%;
+  padding: 1rem;
+  transition: 1s;
+
+}
+
+.container>i:hover {
+  transform: scale(1.1) translateX(-50%);
+  color: black;
+}
+
+
+.input-box {
+  width: 100%;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 1rem 3rem 1rem 1rem;
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #000;
+  padding-left: 45px;
+}
+
+.input-box input:hover {
+  box-shadow: 0 0 8px #530fff;
+}
+
+.input-box input:focus {
+  border-color: #530fff;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff,
+    0 0 25px #530fff;
+}
+
+.input-box i {
+  position: absolute;
+  left: 0.5rem;
+  top: 60%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background-color: #5b24e857;
+  border-radius: 0.3rem;
+  pointer-events: none;
+}
+
+.input-box .toggle-senha {
+  left: auto;
+  right: 0.5rem;
+  pointer-events: auto;
+  cursor: pointer;
+  background-color: transparent;
+  border-radius: 0;
+  font-size: 1.6rem;
+}
+
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 2rem 0;
+  color: #303030;
+}
+
+.remember-forgot a {
+  color: #2706fb;
+  text-decoration: none;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+.back-to-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 2rem 0;
+  color: #303030;
+  text-align: center;
+}
+
+.back-to-login a {
+  color: #2706fb;
+  text-decoration: none;
+}
+
+.back-to-login a:hover {
+  text-decoration: underline;
+}
+
+.remember-forgot label input {
+  accent-color: #a2a2a2;
+  margin-right: 5px;
+}
+
+.labels {
+
+  color: #000000;
+
+}
+
+.login {
+  width: 100%;
+  height: 3rem;
+  border: none;
+  border-radius: 2rem;
+  background: #f18633;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: 1s;
+}
+
+.login:hover {
+  transform: scale(1.05);
+  color: #000;
+  transition: 1s;
+  cursor: pointer;
+}
+
+.error {
+  top: -50px;
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c80000;
+  background: #ffe5e5;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: opacity 0.5s;
+}
+
+
+.error.ocultar {
+  opacity: 0;
+}
+
+
+
+.wrapper {
+  background:  #3300ff;
+  background-size: 600% 100%;
+ 
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0%
+  }
+
+  100% {
+    background-position: 100%
+  }
+}
+
+
+@media (max-width: 768px) {
+  .container h1 {
+    margin-top: 5%;
+  }
+
+  .login {
+    font-size: 1rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 1.5rem;
+  }
+
+  .logo {
+    width: 25vw;
+    max-width: 120px;
+  }
+}
+
+.input-box input::placeholder {
+  font-size: clamp(0.8rem, 3vw, 1rem);
+}
+
+@media (max-width: 480px) {
+  .input-box input {
+    padding: 0.8rem 2rem 0.8rem 1rem;
+    padding-left: 45px;
+
+  }
+}

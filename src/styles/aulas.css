@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url(../assets/images/background/Background.png) center/cover no-repeat;
+  padding: 2rem;
+
+}
+
+.mensagem {
+  width: 100%;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.sucesso {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #28a745;
+}
+
+.erro {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #dc3545;
+}
+
+
+
+
+.aluno-pesquisa .ts-wrapper {
+  width: 100%;
+}
+
+.aluno-pesquisa .ts-control {
+  width: 100%;
+  min-height: 3.35rem;
+  padding: 1rem 1rem 1rem 2.8rem !important;
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328) !important;
+  border-radius: 0.5rem;
+  background: transparent !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+
+.aluno-pesquisa .ts-control:hover {
+  box-shadow: 0 0 8px #530fff !important;
+}
+
+.aluno-pesquisa .ts-control.focus {
+  border-color: #530fff !important;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff !important;
+}
+
+.aluno-pesquisa .ts-control input {
+  color: #000 !important;
+  font-size: 1rem;
+}
+
+.aluno-pesquisa .ts-control input::placeholder {
+  color: #000;
+  opacity: 0.6;
+}
+
+.aluno-pesquisa .ts-dropdown {
+  background: white !important;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328) !important;
+  border-radius: 0.5rem;
+  color: #000 !important;
+  z-index: 1000;
+}
+
+.aluno-pesquisa .ts-dropdown .option {
+  padding: 0.8rem 1rem;
+  color: #000 !important;
+}
+
+.aluno-pesquisa .ts-dropdown .option:hover,
+.aluno-pesquisa .ts-dropdown .active {
+  background: #eee !important;
+  color: #000 !important;
+}
+
+.aluno-pesquisa .ts-control .item {
+  color: #000 !important;
+}
+
+.container {
+  margin-top: 8vh;
+  width: 90%;
+  max-width: 750px;
+  height: auto;
+  max-height: none;
+  background-color: #ffffffde;
+  border: 0.2rem solid #2706fb;
+  border-radius: 1rem;
+  color: #2706fb;
+  padding: 2rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, .2);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 5rem;
+
+}
+
+
+
+.container h1 {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  text-align: center;
+  color: #160066;
+  margin-top: 4%;
+
+
+}
+
+.container h5 {
+  text-align: center;
+  color: #000000b0;
+}
+
+
+.container>i {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  position: absolute;
+  top: clamp(0.5rem, 2vw, 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgb(79, 22, 250);
+  color: #e3e3e3;
+  border-radius: 50%;
+  padding: 1rem;
+  transition: 1s;
+
+}
+
+.container>i:hover {
+  transform: scale(1.1) translateX(-50%);
+  color: black;
+}
+
+
+.input-box {
+  width: 100%;
+  margin: 1rem 0;
+  position: relative;
+}
+
+
+.input-box1 {
+  width: 100%;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.input-box1 i {
+  position: absolute;
+  left: 0.5rem;
+  top: 63%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background-color: #5b24e857;
+  border-radius: 0.3rem;
+  pointer-events: none;
+}
+
+.input-box1 select {
+  width: 100%;
+  height: 3.35rem;
+  padding: 1rem 2.5rem 1rem 2.8rem;
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.input-box1 select:hover {
+  box-shadow: 0 0 8px #530fff;
+}
+
+.input-box1 select:focus {
+  outline: none;
+  border-color: #530fff;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff;
+}
+
+.input-box1 select option {
+  color: black;
+}
+
+
+.input-box i {
+  position: absolute;
+  left: 0.5rem;
+  top: 63%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background-color: #5b24e857;
+  border-radius: 0.3rem;
+  pointer-events: none;
+}
+
+
+
+.labels {
+
+  color: #000000;
+
+}
+
+.register {
+  margin-top: 5%;
+  width: 65%;
+  height: 3rem;
+  border: none;
+  border-radius: 2rem;
+  background: #f18633;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: 1s;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: pointer;
+}
+
+.register:hover {
+  transform: scale(1.05);
+  color: #000;
+  transition: 1s;
+}
+
+.back {
+  margin-top: 2%;
+  width: 55%;
+  margin-left: auto;
+  margin-right: auto;
+  height: 3rem;
+  border: solid 0.1rem;
+  border-radius: 1rem;
+  background: transparent;
+  color: #5c24e8fd;
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: 1s;
+  white-space: nowrap;
+  overflow: hidden;
+
+}
+
+.back:hover {
+  transform: scale(1.05);
+  color: #000;
+  transition: 1s;
+}
+
+
+
+
+
+.wrapper {
+  background:  #3300ff;
+  background-size: 600% 100%;
+ 
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0%
+  }
+
+  100% {
+    background-position: 100%
+  }
+}
+
+
+
+.form-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem 1.5rem;
+  align-items: start;
+}
+
+
+
+.input-box select,
+.input-box input[type="text"],
+.input-box input[type="time"] {
+  width: 100%;
+  padding: 1rem 1rem 1rem 2.8rem;
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #000;
+  box-sizing: border-box;
+}
+
+
+.input-box select:hover,
+.input-box input[type="text"]:hover,
+.input-box input[type="time"]:hover {
+  box-shadow: 0 0 8px #530fff;
+}
+
+
+.input-box select:focus,
+.input-box input[type="text"]:focus,
+.input-box input[type="time"]:focus {
+  outline: none;
+  border-color: #530fff;
+  box-shadow:
+    0 0 5px #530fff,
+    0 0 15px #530fff;
+}
+
+
+.input-box select option {
+  color: black;
+}
+
+
+
+.input-box input[type="time"] {
+  width: 100%;
+  padding: 1rem 1rem 1rem 2.8rem;
+  font-size: 1rem;
+  border: 0.15rem solid rgba(55, 15, 255, 0.328);
+  border-radius: 0.5rem;
+  background: transparent;
+}
+
+
+
+@media (max-width: 768px) {
+  .container h1 {
+    margin-top: 5%;
+  }
+
+  .login {
+    font-size: 1rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 1.5rem;
+  }
+
+}
+
+.input-box input::placeholder {
+  font-size: clamp(0.8rem, 3vw, 1rem);
+}
+
+@media (max-width: 480px) {
+  .input-box input {
+    padding: 0.8rem 2rem 0.8rem 1rem;
+    padding-left: 45px;
+
+  }
+}
+
+@media(max-width:768px) {
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

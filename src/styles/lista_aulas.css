@@ -1,0 +1,286 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top,
+            rgba(45, 9, 152, 0.85),
+            rgb(6, 8, 40) 70%);
+    min-height: 100vh;
+}
+
+main {
+    padding: calc(8vh + 3rem) 3rem 3rem;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 150px;
+    height: 4px;
+    margin: 12px auto 0;
+    background: #ff8c00;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+}
+
+.paginas {
+    width: 100%;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 200px;
+
+}
+
+i {
+    color: rgb(223, 143, 44);
+}
+
+
+.table-students {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+
+.table-students tbody td {
+    padding: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    transition: .25s;
+}
+
+.table-students tbody tr {
+    transition: 0.25s;
+}
+
+.table-students tbody tr:hover {
+    background: rgba(190, 150, 255, .08);
+    color: rgba(231, 174, 61, 0.8);
+    transform: scale(1.01);
+    cursor: pointer;
+}
+
+.filtros {
+    width: 90%;
+    margin: 10px auto;
+}
+
+.filtros form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filtros input,
+.filtros select {
+    height: 32px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+
+}
+
+
+.filtros button {
+    height: 32px;
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #ff7a00;
+    color: white;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.filtros button i {
+    font-size: 16px;
+    color: black;
+}
+
+.filtros button:hover {
+    opacity: .85;
+}
+
+
+.container-students {
+    max-width: 1200px;
+    min-height: 300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.5fr 1fr;
+    gap: 30px;
+    padding-top: 70px;
+}
+
+.list,
+.info {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 18px;
+    padding: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .35);
+}
+
+.list h2,
+.info h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.data {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+
+}
+
+.data p {
+    color: white;
+    font-size: 1rem;
+}
+
+.data strong {
+    color: rgb(190, 150, 255);
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+
+
+.btn a {
+    width: 200px;
+    height: 3rem;
+    border: solid .1rem #5c24e8fd;
+    border-radius: 1rem;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+
+
+.add:hover {
+    background: #1a743f;
+    border-color: #2ecc71;
+}
+
+
+.edit:hover {
+
+    color: #ff9f1c;
+}
+
+.edit {
+
+    padding-right: 1.5rem;
+    font-size: 20px;
+
+}
+
+.delete {
+    padding-right: 1.5rem;
+    font-size: 20px;
+}
+
+
+.delete:hover {
+    color: #ff0015;
+
+}
+
+
+
+.aula-item.selecionado {
+
+    color: rgba(231, 174, 61, 0.8);
+    background-color: rgba(190, 150, 255, 0.431);
+
+}
+
+@media (max-width: 900px) {
+
+    main {
+        padding: calc(8vh + 2rem) 1.5rem 2rem;
+    }
+
+    .container-students {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 0;
+    }
+
+    .list,
+    .info {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    main {
+        padding: calc(8vh + 1.5rem) 1rem 2rem;
+    }
+
+    .container-students {
+        gap: 15px;
+    }
+
+    .list,
+    .info {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .list h2,
+    .info h2 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .table-students thead th,
+    .table-students td {
+        padding: 12px;
+        font-size: .9rem;
+    }
+
+    .data {
+        gap: 12px;
+    }
+
+    .data p {
+        font-size: .95rem;
+    }
+}

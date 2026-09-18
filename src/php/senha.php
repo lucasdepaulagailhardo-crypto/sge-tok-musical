@@ -88,6 +88,11 @@ if ($campo_bloqueado) {
                 <i class="bx bx-log-in "></i>
             </button>
 
+            <button type="button" class="exit wrapper" onclick="history.back()">
+    Voltar
+</button>
+
+
         </form>
     </main>
     <script src="../js/ocult.js"></script>

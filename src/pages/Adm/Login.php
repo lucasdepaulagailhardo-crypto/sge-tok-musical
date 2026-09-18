@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+
     <title>Login Usuário</title>
     <link
         href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
@@ -61,6 +64,15 @@
 
         </form>
     </main>
+    <!-- Script de recarragemnto de página (Adptado pelo ChatGPT) -->
+    <script>
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+</script>
+
     <script src="../../js/ocult.js"></script>
     <script src="../../js/password.js"></script>
 </body>

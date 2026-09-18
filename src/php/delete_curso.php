@@ -14,10 +14,10 @@ $stmt->bind_param("i", $id);
 
 if ($stmt->execute()) {
 
-    $_SESSION['mensagem'] = "Curso excluido com sucesso!";
+    $_SESSION['mensagem'] = "Curso desativado com sucesso!";
 } else {
 
-    $_SESSION['mensagem'] = "Erro ao excluir curso.";
+    $_SESSION['mensagem'] = "Erro ao desativar curso.";
 }
 
 header("Location: ../pages/Adm/Lista_cursos.php");

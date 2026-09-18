@@ -14,10 +14,10 @@ $stmt->bind_param("i", $id);
 
 if ($stmt->execute()) {
 
-    $_SESSION['mensagem'] = "Professor excluido com sucesso!";
+    $_SESSION['mensagem'] = "Professor desativado com sucesso!";
 } else {
 
-    $_SESSION['mensagem'] = "Erro ao excluir professor.";
+    $_SESSION['mensagem'] = "Erro ao desativar o professor.";
 }
 
 header("Location: ../pages/Adm/Lista_professores.php");

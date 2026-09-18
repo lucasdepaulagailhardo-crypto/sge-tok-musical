@@ -390,8 +390,8 @@ if (!empty($filtroProfessor)) {
 
                                 <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>"
                                     class="delete"
-                                    onclick="return confirm('Deseja excluir esta aula?');">
-                                    Excluir
+                                    onclick="return confirm('Deseja desativar esta aula?');">
+                                    Desativar
                                 </a>
 
                                 <hr>

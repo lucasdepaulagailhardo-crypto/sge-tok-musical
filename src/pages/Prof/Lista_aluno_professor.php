@@ -359,13 +359,13 @@ if (!empty($filtroProfessor)) {
                 <a href="../../php/delete_aluno.php?id=<?php echo $_GET['id']; ?>"
                     class="delete"
                     onclick="return confirm('Deseja desativar este aluno?');">
-                    Excluir aluno
+                    Desativar aluno
                 </a>
 
             <?php } else { ?>
 
                 <a href="#" class="delete" onclick="alert('Selecione um aluno primeiro!'); return false;">
-                    Excluir aluno
+                    Desativar aluno
                 </a>
 
             <?php } ?>

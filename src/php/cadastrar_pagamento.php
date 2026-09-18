@@ -186,12 +186,11 @@ AND Aula.Status_aula = 'ATIVO'
         Mes_referencia,
         Data_vencimento,
         Data_pagamento,
-        Status_pagamento,
         COD_aula
     )
 
     VALUES
-    (?,?,?,?,?,?)";
+    (?,?,?,?,?)";
 
 
 
@@ -199,12 +198,11 @@ AND Aula.Status_aula = 'ATIVO'
 
 
     $stmt->bind_param(
-        "dssssi",
+        "dsssi",
         $valor,
         $mesReferencia,
         $vencimento,
         $dataPagamento,
-        $status,
         $aula
     );
 

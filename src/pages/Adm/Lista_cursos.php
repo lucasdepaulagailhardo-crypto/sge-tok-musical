@@ -157,7 +157,7 @@ if (isset($_GET['id'])) {
                 data-url-template="../../php/delete_curso.php?id={id}"
                 data-confirm-msg="Deseja desativar este curso?"
                 <?php echo !isset($_GET['id']) ? "onclick=\"alert('Selecione um curso primeiro!'); return false;\"" : ''; ?>>
-                Excluir curso
+                Desativar curso
             </a>
         </div>
 

@@ -250,13 +250,13 @@ if (isset($_GET['id'])) {
                 <a href="../../php/delete_professor.php?id=<?php echo $_GET['id']; ?>"
                     class="delete"
                     onclick="return confirm('Deseja desativar este professor?');">
-                    Excluir professor
+                    Desativar professor
                 </a>
 
             <?php } else { ?>
 
                 <a href="#" class="delete" onclick="alert('Selecione um professor primeiro!'); return false;">
-                    Excluir professor
+                    Desativar professor
                 </a>
 
             <?php } ?>

@@ -161,10 +161,6 @@ $resultadoAlunos = $stmt->get_result();
                     <i class='bx bx-check-circle'></i>
                     Confirmar Pagamento
                 </button>
-                <button type="button" class="back" id="limpar">
-                    <i class='bx bx-eraser'></i>
-                    Limpar Campos
-                </button>
 
 
             </div>
@@ -177,7 +173,6 @@ $resultadoAlunos = $stmt->get_result();
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
-    <script src="../../js/clear.js"></script>
 
 
 

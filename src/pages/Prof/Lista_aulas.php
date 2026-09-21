@@ -136,6 +136,7 @@ AND Pagamento.Mes_referencia = ?
 
 WHERE Aula.COD_aluno = ?
 AND Aula.COD_professor = ?
+AND Aula.Status_aula = 'ATIVO'
 
 ORDER BY Aula.Dia_semana, Aula.Horario_inicio
 ";

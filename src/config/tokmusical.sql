@@ -68,13 +68,14 @@ INSERT INTO Professor (
     Tipo_professor
 )
 VALUES (
-    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
-    'miguel@email.com',
+    '$2y$10$l0w/d50WFMMmBw70s/lITehqSU6Wc7m/K2cz8Jmxan6cRjHLc1iq2',
+    'miguelamendolaa@gmail.com',
     'Miguel Amendola',
-    '(17)99999-9999',
+    '(17)99670-1986',
     'ATIVO',
     'ADM'
 );
+/*@Mig123qwer*/
 
 INSERT INTO Professor (
     Senha_professor,
@@ -85,13 +86,14 @@ INSERT INTO Professor (
     Tipo_professor
 )
 VALUES (
-    '$2y$10$xWP1vb8X4DUG5qgzSKPr7.yYgj8MzsC7cYOqIhN9f8Vf7jiEy1LTS',
+    '$2y$10$jrdRiSjWER3Pz79IC7rSmObK9bR9pF9lq8tH5e4Ht4sC24Wn5sPVq',
     'josesabinoddd04@gmail.com',
     'José Sabino',
     '(17)38576-3079',
     'ATIVO',
     'PROF'
 );
+/*04052009J*/
 
 /* Senha pós alteração de senha (Hash): 12345678 */
 

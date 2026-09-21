@@ -351,8 +351,12 @@ LIMIT 1
 
                             while ($aluno = $resultado->fetch_assoc()) {
 
+                             $selecionado = ($inf['aluno'] ?? '') == $aluno['ID_aluno']
+                                 ? 'selected'
+                                : '';
+
                                 echo "
-                <option value='{$aluno['ID_aluno']}'>
+                <option value='{$aluno['ID_aluno']}' $selecionado>
                     " . htmlspecialchars($aluno['Nome_aluno']) . "
                 </option>
             ";
@@ -372,6 +376,7 @@ LIMIT 1
 
                 <div class="input-box1">
                     <label class="labels" for="professor"><b>Professor responsável</b></label>
+                
 
                     <select name="professor" id="professor" required>
 
@@ -382,7 +387,10 @@ LIMIT 1
                         $resultado = $conexao->query($sql);
 
                         while ($professor = $resultado->fetch_assoc()) {
-                            echo "<option value='{$professor['ID_professor']}'>
+                            $selecionado = ($inf['professor'] ?? '') == $professor['ID_professor']
+                                ? 'selected'
+                                : '';
+                            echo "<option value='{$professor['ID_professor']}' $selecionado>
     {$professor['Nome_professor']}
     </option>";
                         }

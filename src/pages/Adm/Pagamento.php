@@ -149,10 +149,7 @@ $resultadoAlunos = $stmt->get_result();
                     <input type="date" id="dataPagamento" name="dataPagamento">
                     <i class='bx bx-calendar-check'></i>
                 </div>
-                <a
-                    href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
-
-                </a>
+              
 
             </div>
 
@@ -161,7 +158,10 @@ $resultadoAlunos = $stmt->get_result();
                     <i class='bx bx-check-circle'></i>
                     Confirmar Pagamento
                 </button>
+      <a
+                    href="Lista_pagamento.php" class="back"> <i class='bx bx-list-ul'></i> Lista de pagamentos
 
+                </a>
 
             </div>
 

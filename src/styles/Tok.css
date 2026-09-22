@@ -32,12 +32,13 @@ a:hover {
   white-space: nowrap;
   left: 50%;
   transform: translateX(-50%);
-  color: #c80000;
-  background: #000000;
+  color: #9d0808;
+  background: #ffffff;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
+  box-shadow: 0 0 16px rgba(226, 126, 5, 0.866);
 }
 
 .error.ocultar {
@@ -153,25 +154,24 @@ nav {
   font-size: 1rem;
 }
 
+
 .tabela-horarios {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     margin-top: 10px;
-     grid-column: 1 / -1;
 }
 
 .tabela-horarios th,
 .tabela-horarios td {
-    padding: 10px;
-    text-align: left;
+    width: 16.66%;
+    padding: 10px 6px;
+    text-align: center;
+    vertical-align: top;
     border-bottom: 1px solid #e0e0e0;
-    color:white;
-     
+    color: white;
+    word-wrap: break-word;
 }
-.panel-horario{
-   grid-column: 1 / -1;
-}
-
 
 .tabela-horarios th {
     font-weight: 600;
@@ -179,21 +179,61 @@ nav {
 }
 
 .tabela-horarios tbody tr:hover {
-    background-color: rgb(170, 99, 12);
+    background-color: transparent;
+}
+
+.aula:hover {
+    background-color: rgba(63, 39, 172, 0.427);
+    cursor:context-menu;
+}
+.tabela-horarios thead th {
+    position: sticky;
+    top: 0;
+    background: #1a1245;
+    z-index: 2;
+}
+
+.panel-horario {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.tabela-scroll {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 .sem-aulas {
   color: rgba(255, 255, 255, 0.6);
   font-size: 0.9rem;
   padding: 0.5rem 0;
 }
-.tabela-scroll {
-  max-height: 250px;
-  overflow-y: auto;
+
+.aula {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    overflow: hidden;
 }
-.tabela-horarios thead th {
-  position: sticky;
-  top: 0;
-  background: #1a1245; 
+
+.aula strong {
+    color: #ff9d2e;
+}
+
+.aula small {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.aula-adm {
+  
+    border: 2px solid #a77405;
 }
 
 
@@ -448,11 +488,12 @@ nav {
   left: 50%;
   transform: translateX(-50%);
   color: #1eb143;
-  background: #000000;
+  background: #fffefe;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
+   box-shadow: 0 0 16px rgba(226, 126, 5, 0.866);
 }
 
 .ok.ocultar {
@@ -584,7 +625,47 @@ nav {
     border-radius: 6px;
   }
 
+}
 
+@media (max-width: 768px) {
 
+    .panel-horario {
+        width: 100%;
+        overflow: hidden;
+    }
 
+    .tabela-scroll {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabela-horarios {
+        min-width: 900px;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tabela-horarios th,
+    .tabela-horarios td {
+        width: 150px;
+        min-width: 150px;
+        padding: 8px 5px;
+        font-size: 0.8rem;
+    }
+
+    .aula {
+        padding: 8px 5px;
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+    }
+
+    .aula strong {
+        font-size: 0.8rem;
+    }
+
+    .aula small {
+        font-size: 0.72rem;
+    }
 }

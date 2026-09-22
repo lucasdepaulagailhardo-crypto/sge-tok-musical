@@ -257,6 +257,82 @@ nav {
   background: linear-gradient(135deg, #e107f1, #83079b);
 }
 
+.tabela-horarios {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabela-horarios th,
+.tabela-horarios td {
+    width: 16.66%;
+    padding: 10px 6px;
+    text-align: center;
+    vertical-align: top;
+    border-bottom: 1px solid #e0e0e0;
+    color: white;
+    word-wrap: break-word;
+}
+
+.tabela-horarios th {
+    font-weight: 600;
+    color: #a77405;
+}
+
+.tabela-horarios tbody tr:hover {
+    background-color: transparent;
+}
+
+.aula:hover {
+    background-color: rgba(63, 39, 172, 0.427);
+    cursor:context-menu;
+}
+.tabela-horarios thead th {
+    position: sticky;
+    top: 0;
+    background: #1a1245;
+    z-index: 2;
+}
+
+.panel-horario {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.tabela-scroll {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.sem-aulas {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+.aula {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    overflow: hidden;
+}
+
+.aula strong {
+    color: #ff9d2e;
+}
+
+.aula small {
+    color: rgba(255, 255, 255, 0.65);
+}
+
 
 .summary-info {
   display: flex;

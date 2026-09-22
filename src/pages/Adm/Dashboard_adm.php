@@ -51,6 +51,7 @@ $recebidoMes = $dados['total'] ?? 0;
 
 $sql = "
 SELECT 
+    a.COD_professor,
     a.Dia_semana,
     a.Horario_inicio,
     a.Horario_final,
@@ -398,12 +399,12 @@ $vencimentos = $stmt->get_result();
        
     <div class="panel panel-horario">
          <div class="tabela-scroll">
-       <div class="panel panel-horario">
-    <div class="tabela-scroll">
+       
+    
 
-        <div class="panel panel-horario">
+        
 
-    <div class="tabela-scroll">
+  
 
         <h3><i class='bx bx-time-five'></i> Aulas da semana</h3>
 
@@ -427,7 +428,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Segunda-feira'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -441,6 +442,8 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+
+                                  <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
                         <?php } ?>
@@ -450,7 +453,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Terça-feira'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -464,6 +467,8 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+
+                                  <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
                         <?php } ?>
@@ -473,7 +478,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Quarta-feira'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -487,6 +492,8 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+
+                                  <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
                         <?php } ?>
@@ -496,7 +503,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Quinta-feira'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -510,6 +517,7 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+                                <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
                         <?php } ?>
@@ -519,7 +527,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Sexta-feira'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -533,6 +541,8 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+
+                                <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
                         <?php } ?>
@@ -542,7 +552,7 @@ $vencimentos = $stmt->get_result();
                     <td>
                         <?php foreach ($aulasSemana['Sábado'] as $aula) { ?>
 
-                            <div class="aula">
+                            <div class="aula <?= ($aula['COD_professor'] == $_SESSION['id_professor']) ? 'aula-adm' : ''; ?>">
                                 <strong>
                                     <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
                                     -
@@ -556,6 +566,9 @@ $vencimentos = $stmt->get_result();
                                 <br>
 
                                 <small><?= $aula['Nome_curso']; ?></small>
+
+                                  <small><?= $aula['Nome_professor']; ?></small>
+
                             </div>
 
                         <?php } ?>
@@ -569,10 +582,8 @@ $vencimentos = $stmt->get_result();
     </div>
 
 </div>
-    </div>
-       </div>
-         </div>
-    </div>
+   
+     
 
 
             <div class="panel">

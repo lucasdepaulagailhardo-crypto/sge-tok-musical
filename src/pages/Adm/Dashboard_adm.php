@@ -47,17 +47,7 @@ $dados = $resultado->fetch_assoc();
 
 $recebidoMes = $dados['total'] ?? 0;
 
-$diasSemana = [
-    'Sunday'    => 'Domingo',
-    'Monday'    => 'Segunda-feira',
-    'Tuesday'   => 'Terça-feira',
-    'Wednesday' => 'Quarta-feira',
-    'Thursday'  => 'Quinta-feira',
-    'Friday'    => 'Sexta-feira',
-    'Saturday'  => 'Sábado'
-];
-// Converte o dia da semana atual para o formato utilizado pelo sistema (Com auxílio de IA)
-$diaHoje = $diasSemana[date("l")];
+
 
 $sql = "
 SELECT 
@@ -67,30 +57,49 @@ SELECT
     al.Nome_aluno,
     p.Nome_professor,
     c.Nome_curso
-
 FROM Aula a
-
 INNER JOIN Aluno al
-ON a.COD_aluno = al.ID_aluno
-
+    ON a.COD_aluno = al.ID_aluno
 INNER JOIN Professor p
-ON a.COD_professor = p.ID_professor
-
+    ON a.COD_professor = p.ID_professor
 INNER JOIN Curso c
-ON a.COD_curso = c.ID_curso
-
+    ON a.COD_curso = c.ID_curso
 WHERE a.Status_aula = 'ATIVO'
 AND al.Status_aluno = 'ATIVO'
-AND a.Dia_semana = ?
-
-ORDER BY a.Horario_inicio
+ORDER BY 
+    FIELD(
+        a.Dia_semana,
+        'Domingo',
+        'Segunda-feira',
+        'Terça-feira',
+        'Quarta-feira',
+        'Quinta-feira',
+        'Sexta-feira',
+        'Sábado'
+    ),
+    a.Horario_inicio
 ";
 
 $stmt = $conexao->prepare($sql);
-$stmt->bind_param("s", $diaHoje);
 $stmt->execute();
 
+
 $horarios = $stmt->get_result();
+
+$aulasSemana = [
+    'Segunda-feira' => [],
+    'Terça-feira' => [],
+    'Quarta-feira' => [],
+    'Quinta-feira' => [],
+    'Sexta-feira' => [],
+    'Sábado' => []
+];
+
+while ($aula = $horarios->fetch_assoc()) {
+    if (isset($aulasSemana[$aula['Dia_semana']])) {
+        $aulasSemana[$aula['Dia_semana']][] = $aula;
+    }
+}
 
 $idProfessor = $_SESSION['id_professor'];
 // Define o mês atual como referência para verificar os pagamentos
@@ -389,41 +398,180 @@ $vencimentos = $stmt->get_result();
        
     <div class="panel panel-horario">
          <div class="tabela-scroll">
-        <h3><i class='bx bx-time-five'></i> Aulas de Hoje (<?= $diaHoje; ?>)</h3>
+       <div class="panel panel-horario">
+    <div class="tabela-scroll">
 
-        <?php if ($horarios->num_rows === 0) { ?>
+        <div class="panel panel-horario">
 
-            <p class="sem-aulas">Nenhuma aula agendada para hoje.</p>
+    <div class="tabela-scroll">
 
-        <?php } else { ?>
+        <h3><i class='bx bx-time-five'></i> Aulas da semana</h3>
 
-            <table class="tabela-horarios">
-                <thead>
-                    <tr>
-                        <th>Aluno</th>
-                        <th>Início</th>
-                        <th>Fim</th>
-                        <th>Professor</th>
-                        <th>Curso</th>
-                    </tr>
-                </thead>
-                <tbody>
-             <!--Percorre os horários encontrados e exibe as informações de cada aula-->
-                    <?php while ($aula = $horarios->fetch_assoc()) { ?>
-                        <tr>
-                            <td><?= $aula['Nome_aluno']; ?></td>
-                            <td><?= date("H:i", strtotime($aula['Horario_inicio'])); ?></td>
-                            <td><?= date("H:i", strtotime($aula['Horario_final'])); ?></td>
-                            <td><?= $aula['Nome_professor']; ?></td>
-                            <td><?= $aula['Nome_curso']; ?></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
+        <table class="tabela-horarios">
 
-        <?php } ?>
+            <thead>
+                <tr>
+                    <th>Segunda</th>
+                    <th>Terça</th>
+                    <th>Quarta</th>
+                    <th>Quinta</th>
+                    <th>Sexta</th>
+                    <th>Sábado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+
+                    <!-- Segunda -->
+                    <td>
+                        <?php foreach ($aulasSemana['Segunda-feira'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                    <!-- Terça -->
+                    <td>
+                        <?php foreach ($aulasSemana['Terça-feira'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                    <!-- Quarta -->
+                    <td>
+                        <?php foreach ($aulasSemana['Quarta-feira'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                    <!-- Quinta -->
+                    <td>
+                        <?php foreach ($aulasSemana['Quinta-feira'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                    <!-- Sexta -->
+                    <td>
+                        <?php foreach ($aulasSemana['Sexta-feira'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                    <!-- Sábado -->
+                    <td>
+                        <?php foreach ($aulasSemana['Sábado'] as $aula) { ?>
+
+                            <div class="aula">
+                                <strong>
+                                    <?= date("H:i", strtotime($aula['Horario_inicio'])); ?>
+                                    -
+                                    <?= date("H:i", strtotime($aula['Horario_final'])); ?>
+                                </strong>
+
+                                <br>
+
+                                <?= $aula['Nome_aluno']; ?>
+
+                                <br>
+
+                                <small><?= $aula['Nome_curso']; ?></small>
+                            </div>
+
+                        <?php } ?>
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
 
     </div>
+
+</div>
+    </div>
+       </div>
+         </div>
     </div>
 
 

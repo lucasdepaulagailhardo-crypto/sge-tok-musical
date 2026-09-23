@@ -422,6 +422,7 @@ $vencimentos = $stmt->get_result();
             </thead>
 
             <tbody>
+              
                 <tr>
 
                     <!-- Segunda -->
@@ -573,6 +574,8 @@ $vencimentos = $stmt->get_result();
 
                         <?php } ?>
                     </td>
+
+                   
 
                 </tr>
             </tbody>

@@ -32,13 +32,13 @@ a:hover {
   white-space: nowrap;
   left: 50%;
   transform: translateX(-50%);
-  color: #9d0808;
-  background: #ffffff;
+  color: #9e0808;
+  background: #e6b1b19c;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
-  box-shadow: 0 0 16px rgba(226, 126, 5, 0.866);
+  box-shadow: 0 0 16px rgba(36, 8, 147, 0.833);
 }
 
 .error.ocultar {
@@ -202,9 +202,33 @@ nav {
 
 .tabela-scroll {
     width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
+    max-height: 310px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+
+    scrollbar-width: thin;
+    scrollbar-color: #a77405 transparent;
 }
+
+
+.tabela-scroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+.tabela-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.tabela-scroll::-webkit-scrollbar-thumb {
+    background: #a77405;
+    border-radius: 10px;
+}
+
+.tabela-scroll::-webkit-scrollbar-thumb:hover {
+    background: #d8950a;
+}
+
 .sem-aulas {
   color: rgba(255, 255, 255, 0.6);
   font-size: 0.9rem;

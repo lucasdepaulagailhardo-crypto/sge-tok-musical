@@ -400,11 +400,6 @@ $vencimentos = $stmt->get_result();
     <div class="panel panel-horario">
          <div class="tabela-scroll">
        
-    
-
-        
-
-  
 
         <h3><i class='bx bx-time-five'></i> Aulas da semana</h3>
 

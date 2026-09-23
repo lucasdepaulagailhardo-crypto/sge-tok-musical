@@ -64,7 +64,7 @@ include('../../php/conexao.php');
 
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
-        if ($idade < 18 && $responsaveln == null && $responsavelt == null) {
+        if ($idade < 18 && $responsaveln == null || $responsavelt == null) {
             $_SESSION['dados_aluno'] = $_POST;
 
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";

@@ -108,7 +108,7 @@ ALTER TABLE Professor
 INSERT INTO Curso (Nome_curso, Valor_curso, Status_curso) VALUES
 ('Violão', 200.00, 'ATIVO'),
 ('Piano', 300.00, 'ATIVO'),
-('Bateria', 400.00 'ATIVO'),
+('Bateria', 400.00, 'ATIVO'),
 ('Canto', 100.00, 'ATIVO');
 
 -- 2. Inserindo Professores (3 novos professores para somar aos que você já criou)

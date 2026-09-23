@@ -437,7 +437,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> // </small>
 
                                   <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
@@ -462,7 +462,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> //</small>
 
                                   <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
@@ -487,7 +487,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> // </small>
 
                                   <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
@@ -512,7 +512,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> // </small>
                                 <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
 
@@ -536,7 +536,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> // </small>
 
                                 <small> <?= $aula['Nome_professor']; ?></small>
                             </div>
@@ -561,7 +561,7 @@ $vencimentos = $stmt->get_result();
 
                                 <br>
 
-                                <small><?= $aula['Nome_curso']; ?></small>
+                                <small><?= $aula['Nome_curso']; ?> // </small>
 
                                   <small><?= $aula['Nome_professor']; ?></small>
 

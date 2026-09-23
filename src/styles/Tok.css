@@ -511,13 +511,13 @@ nav {
   white-space: nowrap;
   left: 50%;
   transform: translateX(-50%);
-  color: #1eb143;
-  background: #fffefe;
+  color: #024d15;
+  background: #63ffaf84;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
-   box-shadow: 0 0 16px rgba(226, 126, 5, 0.866);
+  box-shadow: 0 0 16px rgba(36, 8, 147, 0.833);
 }
 
 .ok.ocultar {

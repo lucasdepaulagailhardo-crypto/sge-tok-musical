@@ -389,11 +389,20 @@ if (!empty($filtroProfessor)) {
                                     Editar
                                 </a>
 
-                                <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>"
-                                    class="delete"
-                                    onclick="return confirm('Deseja desativar esta aula?');">
-                                    Desativar
-                                </a>
+                              <?php if ($status == "PENDENTE" || $status == "ATRASADO"): ?>
+
+    <a class="delete" href="#"
+       onclick="abrirModal(<?= $aula['ID_aula']; ?>, '<?= $status; ?>'); return false;">
+        Desativar
+    </a>
+
+<?php else: ?>
+
+    <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>">
+        Desativar
+    </a>
+
+<?php endif; ?>
 
                                 <hr>
 
@@ -417,6 +426,68 @@ if (!empty($filtroProfessor)) {
 
         </div>
     </main>
+
+    <div id="modalDesativar" class="modal-desativar">
+
+    <div class="modal-conteudo">
+
+        <h2> Atenção</h2>
+
+        <p id="mensagemDesativar"></p>
+
+        <div class="botoes-modal">
+
+         <a id="confirmarDesativacao" href="#">
+                Sim, desativar
+            </a>
+
+            <button type="button" onclick="fecharModal()">
+                Cancelar
+            </button>
+
+           
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function abrirModal(idAula, status) {
+
+    const modal = document.getElementById("modalDesativar");
+    const mensagem = document.getElementById("mensagemDesativar");
+    const confirmar = document.getElementById("confirmarDesativacao");
+
+    if (status === "ATRASADO") {
+
+        mensagem.innerHTML =
+            "O aluno possui um pagamento <strong>atrasado</strong>.<br><br>" +
+            "Tem certeza que deseja desativar esta aula?";
+
+    } else {
+
+        mensagem.innerHTML =
+            "O aluno possui um pagamento <strong>pendente</strong>.<br><br>" +
+            "Tem certeza que deseja desativar esta aula?";
+
+    }
+
+    confirmar.href = "../../php/delete_aula.php?id=" + idAula;
+
+    modal.style.display = "flex";
+}
+
+
+function fecharModal() {
+
+    document.getElementById("modalDesativar").style.display = "none";
+
+}
+
+</script>
 
 
     <script src="../../js/mobile-navbar.js"></script>

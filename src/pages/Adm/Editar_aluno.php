@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $aluno = htmlspecialchars($_POST['aluno']);
     $telefone = htmlspecialchars($_POST['telefone']);
     $cpf = htmlspecialchars($_POST['cpf']);
+    $cep = htmlspecialchars($_POST['cep']);
     $rg = htmlspecialchars($_POST['rg']);
     $datam = htmlspecialchars($_POST['datam']);
     $datan = htmlspecialchars($_POST['datan']);
@@ -33,16 +34,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
     if ($dataMatricula < $dataNascimento) {
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento!</p>";
         header("Location: Lista_alunos.php?id=" . $id);
         exit();
     }
 
-
     $idade = $dataNascimento->diff($dataMatricula)->y;
 
+    if ($idade < 18 && $responsaveln == null && $responsavelt == null) {
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
+        header("Location: Lista_alunos.php?id=" . $id);
+        exit();
+    }
+
     if ($idade < 5) {
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula!</p>";
         header("Location: Lista_alunos.php?id=" . $id);
         exit();
     }
@@ -54,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         RG_aluno = ?,
         Endereco_aluno = ?,
         Cpf_aluno = ?,
+        Cep_aluno = ?,
         Data_matricula = ?,
         Data_nascimento = ?,
         Telefone_responsavel = ?,
@@ -63,12 +70,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt = $conexao->prepare($sql);
 
     $stmt->bind_param(
-        "sssssssssi",
+        "ssssssssssi",
         $aluno,
         $telefone,
         $rg,
         $endereco,
         $cpf,
+        $cep,
         $datam,
         $datan,
         $responsavelt,
@@ -151,6 +159,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <input name="aluno" value="<?php echo $dadosaluno['Nome_aluno']; ?>" type="text" id="nome" required pattern="[A-Za-zÀ-ÿ\s]+">
                     <i class='bx bx-edit-alt'></i>
                 </div>
+
                 <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
                     <input name="telefone" value="<?php echo $dadosaluno['Telefone_aluno']; ?>" type="tel" id="tel" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
@@ -163,11 +172,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         max="<?= date('Y-m-d') ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
+                
                 <div class="input-box">
                     <label class="labels" for="born"><b>Data de Nascimento</b></label>
                     <input name="datan" value="<?php echo $dadosaluno['Data_nascimento']; ?>" type="date" required id="born" min="1900-01-01" max="<?= date('Y-m-d') ?>">
                     <i class='bx bx-calendar'></i>
                 </div>
+
+                <div class="input-box">
+                    <label class="labels" for="cep"><b>CEP</b></label>
+                    <input placeholder="Digite o CEP do endereço do aluno" type="text" name="cep" id="cep" value="<?php echo $dadosaluno['Cep_aluno']; ?>" inputmode="numeric"
+                        maxlength="9"
+                        pattern="\d{5}-\d{3}" required>
+                    <i class='bx bx-id-card'></i>
+                </div>
+
                 <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
                     <input name="endereco" value="<?php echo $dadosaluno['Endereco_aluno']; ?>" type="text" id="end" required>

@@ -317,6 +317,10 @@ if (!empty($filtroProfessor)) {
                             <?= $alunoSelecionado['Cpf_aluno']; ?>
                         </p>
 
+                        <p><strong>CEP:</strong>
+                            <?= $alunoSelecionado['Cep_aluno']; ?>
+                        </p>
+
                         <p><strong>Endereço:</strong>
                             <?= $alunoSelecionado['Endereco_aluno']; ?>
                         </p>

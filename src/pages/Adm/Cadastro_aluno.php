@@ -47,6 +47,7 @@ if (!isset($_SESSION['usuario'])) {
         $aluno = htmlspecialchars($_POST['aluno']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $cpf = htmlspecialchars($_POST['cpf']);
+        $cep = htmlspecialchars($_POST['cep']);
         $rg = htmlspecialchars($_POST['rg']);
         $datam = htmlspecialchars($_POST['datam']);
         $datan = htmlspecialchars($_POST['datan']);
@@ -62,7 +63,7 @@ if (!isset($_SESSION['usuario'])) {
         //Salva os dados do aluno para não perder os dados ao recarregar paginas
             $_SESSION['dados_aluno'] = $_POST;
 
-            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento.</p>";
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>A data da matrícula não pode ser anterior à data de nascimento!</p>";
             header("Location: Cadastro_aluno.php");
             exit();
         }
@@ -71,10 +72,19 @@ if (!isset($_SESSION['usuario'])) {
    
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
+    //Se o aluno for menor de idade e não tiver os dados dos responsáveis cadastrados dá erro
+        if ($idade < 18 && $responsaveln == null && $responsavelt == null) {
+            $_SESSION['dados_aluno'] = $_POST;
+
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
     //Se o aluno tiver a idade menor que 5 da erro
         if ($idade < 5) {
             $_SESSION['dados_aluno'] = $_POST;
-            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+            
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula!</p>";
             header("Location: Cadastro_aluno.php");
             exit();
         }
@@ -98,6 +108,7 @@ if (!isset($_SESSION['usuario'])) {
                     Status_aluno = 'ATIVO',
                     Endereco_aluno = ?,
                     Cpf_aluno = ?,
+                    Cep_aluno = ?,
                     Data_matricula = ?,
                     Data_nascimento = ?,
                     Telefone_responsavel = ?,
@@ -106,12 +117,13 @@ if (!isset($_SESSION['usuario'])) {
 
                 $stmt = $conexao->prepare($sql);
                 $stmt->bind_param(
-                    "sssssssssi",
+                    "ssssssssssi",
                     $aluno,
                     $telefone,
                     $rg,
                     $endereco,
                     $cpf,
+                    $cep,
                     $datam,
                     $datan,
                     $responsavelt,
@@ -133,20 +145,21 @@ if (!isset($_SESSION['usuario'])) {
         }
 
         //Cadastra aluno
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Cep_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $status = "ATIVO";
 
         $stmt = $conexao->prepare($sql);
 
         $stmt->bind_param(
-            "ssssssssss",
+            "sssssssssss",
             $aluno,
             $telefone,
             $rg,
             $status,
             $endereco,
             $cpf,
+            $cep,
             $datam,
             $datan,
             $responsavelt,
@@ -223,6 +236,7 @@ if (!isset($_SESSION['usuario'])) {
 
                     <i class='bx bx-edit-alt'></i>
                 </div>
+
                 <div class="input-box">
                     <label class="labels" for="tel"><b>Telefone</b></label>
                     <input placeholder="(11) 99999-9999" type="tel" id="tel" name="telefone" value="<?= htmlspecialchars($dados['telefone'] ?? '') ?>" required maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
@@ -235,11 +249,21 @@ if (!isset($_SESSION['usuario'])) {
                         max="<?= date('Y-m-d') ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
+
                 <div class="input-box">
                     <label class="labels" for="born"><b>Data de Nascimento</b></label>
                     <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($dados['datan'] ?? '') ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
+
+                <div class="input-box">
+                    <label class="labels" for="cep"><b>CEP</b></label>
+                    <input placeholder="Digite o CEP do endereço do aluno" type="text" name="cep" id="cep" value="<?= htmlspecialchars($dados['cep'] ?? '') ?>" inputmode="numeric"
+                        maxlength="9"
+                        pattern="\d{5}-\d{3}" required>
+                    <i class='bx bx-id-card'></i>
+                </div>
+                
                 <div class="input-box">
                     <label class="labels" for="end"><b>Endereço</b></label>
                     <input placeholder="Digite o endereço do aluno" type="text" id="end" value="<?= htmlspecialchars($dados['endereco'] ?? '') ?>" name="endereco" required>

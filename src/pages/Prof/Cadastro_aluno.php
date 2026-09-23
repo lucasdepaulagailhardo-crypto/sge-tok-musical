@@ -40,6 +40,7 @@ include('../../php/conexao.php');
         $aluno = htmlspecialchars($_POST['aluno']);
         $telefone = htmlspecialchars($_POST['telefone']);
         $cpf = htmlspecialchars($_POST['cpf']);
+        $cep = htmlspecialchars($_POST['cep']);
         $rg = htmlspecialchars($_POST['rg']);
         $datam = htmlspecialchars($_POST['datam']);
         $datan = htmlspecialchars($_POST['datan']);
@@ -62,6 +63,14 @@ include('../../php/conexao.php');
 
 
         $idade = $dataNascimento->diff($dataMatricula)->y;
+
+        if ($idade < 18 && $responsaveln == null && $responsavelt == null) {
+            $_SESSION['dados_aluno'] = $_POST;
+
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
 
         if ($idade < 5) {
             $_SESSION['dados_aluno'] = $_POST;

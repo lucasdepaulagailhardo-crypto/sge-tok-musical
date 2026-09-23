@@ -46,6 +46,23 @@ if (cpf) {
     });
 }
 
+
+const cep = document.getElementById("cep");
+if (cep) {
+
+    cep.addEventListener("input", function () {
+        let valor = this.value.replace(/\D/g, "");
+
+        if (valor.length > 8) {
+            valor = valor.substring(0, 8);
+        }
+
+        valor = valor.replace(/(\d{5})(\d)/, "$1-$2");
+
+        this.value = valor;
+    });
+}
+
 const rg = document.getElementById("rg");
 if (rg) {
 

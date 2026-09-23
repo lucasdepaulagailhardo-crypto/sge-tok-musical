@@ -19,16 +19,24 @@ $dadoscurso = $stmt->get_result()->fetch_assoc();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $curso = htmlspecialchars($_POST['curso']);
+    $valor = htmlspecialchars($_POST['valor']);
 
-    //Atualiza o nome do curso
+    
+    //Atualiza os dados do curso
     $sql =  "UPDATE Curso
-        SET Nome_curso = ?
+        SET Nome_curso = ?,
+            Valor_curso = ?
         WHERE ID_curso = ?";
+
+$valor = str_replace("R$", "", $valor);
+$valor = str_replace(".", "", $valor);
+$valor = str_replace(",", ".", $valor);
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
-        "si",
+        "sdi",
         $curso,
+        $valor,
         $id
     );
 
@@ -99,6 +107,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <i class='bx bxs-piano'></i>
             </div>
 
+            <div class="input-box">
+                <label class='labels' for="valor"><b>Valor</b></label>
+                <input placeholder="R$ 0,00" type="text" name="valor" value="<?php echo $dadoscurso['Valor_curso']; ?>" id="valor" inputmode="decimal" required>
+                    <i class='bx bx-money'></i>
+            </div>
+
             <button type="submit" class="register wrapper">Salvar
                 <i class='bx bx-save'></i>
             </button>
@@ -108,6 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
     <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/logout.js"></script>
 
 </body>

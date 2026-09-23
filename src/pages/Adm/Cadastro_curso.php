@@ -31,6 +31,7 @@ if (!isset($_SESSION['usuario'])) {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         $curso = htmlspecialchars($_POST['curso']);
+        $valor = htmlspecialchars($_POST['valor']);
 
 
 
@@ -72,15 +73,20 @@ if (!isset($_SESSION['usuario'])) {
             exit();
         }
     //Cadastra o curso
-        $sql = "INSERT INTO Curso (Nome_curso, Status_curso)
-        VALUES (?, ?)";
+        $sql = "INSERT INTO Curso (Nome_curso, Valor_curso, Status_curso)
+        VALUES (?, ?, ?)";
         $status = "ATIVO";
 
         $stmt = $conexao->prepare($sql);
 
+        $valor = str_replace("R$", "", $valor);
+        $valor = str_replace(".", "", $valor);
+        $valor = str_replace(",", ".", $valor);
+
         $stmt->bind_param(
-            "ss",
+            "sds",
             $curso,
+            $valor,
             $status
 
         );
@@ -142,6 +148,12 @@ if (!isset($_SESSION['usuario'])) {
                 <i class='bx bxs-piano'></i>
             </div>
 
+            <div class="input-box">
+                <label class='labels' for="valor"><b>Valor</b></label>
+                <input placeholder="R$ 0,00" type="text" name="valor" id="valor" inputmode="decimal" required>
+                    <i class='bx bx-money'></i>
+            </div>
+
             <button type="submit" class="register wrapper">Registrar Curso
                 <i class='bx bx-save'></i>
             </button>
@@ -154,6 +166,7 @@ if (!isset($_SESSION['usuario'])) {
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/ocult.js"></script>
 </body>
 

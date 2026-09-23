@@ -6,6 +6,7 @@ USE tokmusical;
 CREATE TABLE IF NOT EXISTS Curso (
 ID_curso INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Nome_curso VARCHAR(30) NOT NULL,
+Valor_curso DECIMAL (10,2) NOT NULL,
 Status_curso ENUM('ATIVO', 'INATIVO') NOT NULL
 );
 
@@ -40,6 +41,7 @@ ID_aula INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 Dia_semana VARCHAR(13) NOT NULL,
 Horario_final TIME NOT NULL,
 Horario_inicio TIME NOT NULL,
+Valor_aula DECIMAL (10,2) NOT NULL,
 Status_aula ENUM('ATIVO', 'INATIVO') NOT NULL,
 COD_aluno INT NOT NULL,
 FOREIGN KEY (COD_aluno) REFERENCES Aluno(ID_aluno),
@@ -103,11 +105,11 @@ ALTER TABLE Professor
 	ADD UNIQUE (token_hash);
 
 -- 1. Inserindo Cursos (4 Cursos)
-INSERT INTO Curso (Nome_curso, Status_curso) VALUES
-('Violão', 'ATIVO'),
-('Piano', 'ATIVO'),
-('Bateria', 'ATIVO'),
-('Canto', 'ATIVO');
+INSERT INTO Curso (Nome_curso, Valor_curso, Status_curso) VALUES
+('Violão', 200.00, 'ATIVO'),
+('Piano', 300.00, 'ATIVO'),
+('Bateria', 400.00 'ATIVO'),
+('Canto', 100.00, 'ATIVO');
 
 -- 2. Inserindo Professores (3 novos professores para somar aos que você já criou)
 INSERT INTO Professor (
@@ -140,26 +142,26 @@ INSERT INTO Aluno (
 
 -- 4. Inserindo Aulas (7 Aulas com duração exata de 50 minutos)
 INSERT INTO Aula (
-    Dia_semana, Horario_inicio, Horario_final, Status_aula, 
+    Dia_semana, Horario_inicio, Horario_final, Valor_aula, Status_aula, 
     COD_aluno, COD_professor, COD_curso
 ) VALUES
 -- Aula 1: 08:00 às 08:50 (50 min)
-('Segunda-feira', '08:00:00', '08:50:00', 'ATIVO', 1, 1, 1),
+('Segunda-feira', '08:00:00', '08:50:00', 300.00, 'ATIVO', 1, 1, 1),
 
 -- Aula 2: 09:00 às 09:50 (50 min)
-('Segunda-feira', '09:00:00', '09:50:00', 'ATIVO', 2, 2, 2),
+('Segunda-feira', '09:00:00', '09:50:00', 300.00, 'ATIVO', 2, 2, 2),
 
 -- Aula 3: 10:00 às 10:50 (50 min)
-('Terça-feira',   '10:00:00', '10:50:00', 'ATIVO', 3, 3, 3),
+('Terça-feira',   '10:00:00', '10:50:00', 300.00, 'ATIVO', 3, 3, 3),
 
 -- Aula 4: 14:00 às 14:50 (50 min)
-('Quarta-feira',  '14:00:00', '14:50:00', 'ATIVO', 4, 4, 4),
+('Quarta-feira',  '14:00:00', '14:50:00', 300.00, 'ATIVO', 4, 4, 4),
 
 -- Aula 5: 15:00 às 15:50 (50 min)
-('Quinta-feira',  '15:00:00', '15:50:00', 'ATIVO', 5, 5, 1),
+('Quinta-feira',  '15:00:00', '15:50:00', 300.00, 'ATIVO', 5, 5, 1),
 
 -- Aula 6: 16:00 às 16:50 (50 min)
-('Sexta-feira',   '16:00:00', '16:50:00', 'ATIVO', 6, 1, 2),
+('Sexta-feira',   '16:00:00', '16:50:00', 300.00, 'ATIVO', 6, 1, 2),
 
 -- Aula 7: 09:00 às 09:50 (50 min)
-('Sábado',        '09:00:00', '09:50:00', 'ATIVO', 7, 3, 3);
+('Sábado',        '09:00:00', '09:50:00', 300.00, 'ATIVO', 7, 3, 3);

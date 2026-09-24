@@ -398,7 +398,8 @@ if (!empty($filtroProfessor)) {
 
 <?php else: ?>
 
-    <a href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>">
+    <a class="delete" href="../../php/delete_aula.php?id=<?= $aula['ID_aula']; ?>"
+       onclick="abrirModal(<?= $aula['ID_aula']; ?>, '<?= $status; ?>'); return false;">
         Desativar
     </a>
 
@@ -457,6 +458,8 @@ if (!empty($filtroProfessor)) {
 
 function abrirModal(idAula, status) {
 
+
+
     const modal = document.getElementById("modalDesativar");
     const mensagem = document.getElementById("mensagemDesativar");
     const confirmar = document.getElementById("confirmarDesativacao");
@@ -467,12 +470,16 @@ function abrirModal(idAula, status) {
             "O aluno possui um pagamento <strong>atrasado</strong>.<br><br>" +
             "Tem certeza que deseja desativar esta aula?";
 
-    } else {
+    } else if (status === "PENDENTE") {
 
         mensagem.innerHTML =
             "O aluno possui um pagamento <strong>pendente</strong>.<br><br>" +
             "Tem certeza que deseja desativar esta aula?";
 
+    }
+    else if (status === "PAGO") {
+        mensagem.innerHTML =
+            "Tem certeza que deseja desativar esta aula?";
     }
 
     confirmar.href = "../../php/delete_aula.php?id=" + idAula;

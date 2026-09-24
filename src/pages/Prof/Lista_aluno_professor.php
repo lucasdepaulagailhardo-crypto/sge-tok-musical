@@ -97,25 +97,41 @@ $stmtProfessores->execute();
 $resultadoProfessores = $stmtProfessores->get_result();
 
 $alunoSelecionado = null;
+$temAulaAtiva = false;
 
 if (isset($_GET['id'])) {
-    $id = $_GET['id'];
 
-    $sqlInfo = "
-SELECT DISTINCT Aluno.*
-FROM Aluno
-INNER JOIN Aula ON Aula.COD_aluno = Aluno.ID_aluno
-WHERE Aluno.ID_aluno = ?
-AND Aula.COD_professor = ?
-";
+    $id = (int) $_GET['id'];
 
+    // Busca o aluno selecionado
+    $sqlInfo = "SELECT * FROM Aluno WHERE ID_aluno = ?";
     $stmt = $conexao->prepare($sqlInfo);
-    $stmt->bind_param("ii", $id, $idProfessor);
+    $stmt->bind_param("i", $id);
     $stmt->execute();
 
     $alunoSelecionado = $stmt->get_result()->fetch_assoc();
-}
+    $stmt->close();
 
+
+    // Verifica se o aluno possui aula ativa
+    $sqlVerificaAula = "
+        SELECT COUNT(*) AS total
+        FROM Aula
+        WHERE COD_aluno = ?
+        AND Status_aula = 'ATIVO'
+    ";
+
+    $stmt = $conexao->prepare($sqlVerificaAula);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $resultadoAula = $stmt->get_result();
+    $dadosAula = $resultadoAula->fetch_assoc();
+
+    $temAulaAtiva = $dadosAula['total'] > 0;
+
+    $stmt->close();
+}
 ?>
 
 <!DOCTYPE html>
@@ -356,22 +372,100 @@ if (!empty($filtroProfessor)) {
 
             <?php if (isset($_GET['id'])) { ?>
 
-                <a href="../../php/delete_aluno.php?id=<?php echo $_GET['id']; ?>"
-                    class="delete"
-                    onclick="return confirm('Deseja desativar este aluno?');">
-                    Desativar aluno
-                </a>
+                <a class="delete"
+       href="#"
+       onclick="abrirModalAluno(
+           <?= $alunoSelecionado['ID_aluno']; ?>,
+           <?= $temAulaAtiva ? 'true' : 'false'; ?>
+       ); return false;">
+        Desativar
+    </a>
 
-            <?php } else { ?>
+<?php } else { ?>
 
-                <a href="#" class="delete" onclick="alert('Selecione um aluno primeiro!'); return false;">
-                    Desativar aluno
-                </a>
+    <a href="#"
+       class="delete"
+       onclick="alert('Selecione um aluno primeiro!'); return false;">
+        Desativar aluno
+    </a>
 
-            <?php } ?>
+<?php } ?>
+
+           
+
+
+            <div id="modalDesativar" class="modal-desativar">
+
+    <div class="modal-conteudo">
+
+        <h2> Atenção</h2>
+
+        <p id="mensagemDesativar"></p>
+
+        <div class="botoes-modal">
+
+         <a id="confirmarDesativacao" href="#">
+                Sim, desativar
+            </a>
+
+            <button type="button" onclick="fecharModal()">
+                Cancelar
+            </button>
+
+           
+
+        </div>
+
+    </div>
+
+</div>
         </div>
 
     </main>
+
+        <script>
+
+function abrirModalAluno(idAluno, temAulaAtiva) {
+
+    const modal = document.getElementById("modalDesativar");
+    const mensagem = document.getElementById("mensagemDesativar");
+    const confirmar = document.getElementById("confirmarDesativacao");
+
+    if (temAulaAtiva) {
+
+        mensagem.innerHTML =
+            "Não é possível desativar este aluno.<br><br>" +
+            "O aluno ainda está cadastrado em uma ou mais " +
+            "<strong>aulas ativas</strong>.";
+
+        // Esconde o botão de confirmação
+        confirmar.style.display = "none";
+
+    } else {
+
+        mensagem.innerHTML =
+            "Tem certeza que deseja desativar este aluno?";
+
+        // Mostra o botão de confirmação
+        confirmar.style.display = "inline-block";
+
+        confirmar.href =
+            "../../php/delete_aluno.php?id=" + idAluno;
+    }
+
+    modal.style.display = "flex";
+}
+
+
+function fecharModal() {
+
+    document.getElementById("modalDesativar").style.display = "none";
+
+    // Garante que o botão volte a aparecer
+    document.getElementById("confirmarDesativacao").style.display =
+        "inline-block";
+}
+</script>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>

@@ -249,7 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <div class="input-box">
                     <label class="labels" for="final"><b>Horário final</b></label>
-                    <input type="time" id="final" value="<?= htmlspecialchars($inf['final'] ?? '') ?>" name="final" required>
+                    <input type="time" id="final" value="<?= htmlspecialchars($inf['final'] ?? '') ?>" name="final" readonly required>
                     <i class='bx bx-time-five'></i>
                 </div>
             </div>

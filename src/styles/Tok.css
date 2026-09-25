@@ -33,12 +33,13 @@ a:hover {
   left: 50%;
   transform: translateX(-50%);
   color: #9e0808;
-  background: #e6b1b19c;
+  background: #e6b1b1;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
   box-shadow: 0 0 16px rgba(36, 8, 147, 0.833);
+  z-index: 99999;
 }
 
 .error.ocultar {
@@ -512,12 +513,13 @@ nav {
   left: 50%;
   transform: translateX(-50%);
   color: #024d15;
-  background: #63ffaf84;
+  background: #63ffae;
   padding: 8px 15px;
   border-radius: 5px;
   font-weight: bold;
   transition: opacity 0.5s;
   box-shadow: 0 0 16px rgba(36, 8, 147, 0.833);
+  z-index: 99999;
 }
 
 .ok.ocultar {

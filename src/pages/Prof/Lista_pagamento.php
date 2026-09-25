@@ -436,24 +436,76 @@ AND Aula.COD_professor = ?";
                 </a>
 
             <?php } ?>
+<?php if (isset($_GET['id'])) { ?>
 
-            <?php if (isset($_GET['id'])) { ?>
+    <a class="delete"
+       href="#"
+       onclick="abrirModalPagamento(
+           <?= (int)$_GET['id']; ?>
+       ); return false;">
+        Cancelar pagamento
+    </a>
 
-                <a href="../../php/delete_pagamento.php?id=<?php echo $_GET['id']; ?>"
-                    class="delete"
-                    onclick="return confirm('Tem certeza que deseja excluir este pagamento?\n\nEssa ação não pode ser desfeita.');">
-                    Cancelar pagamento
-                </a>
+<?php } else { ?>
 
-            <?php } else { ?>
+    <a href="#"
+       class="delete"
+       onclick="alert('Selecione um pagamento primeiro!'); return false;">
+        Cancelar pagamento
+    </a>
 
-                <a href="#" class="delete" onclick="alert('Selecione um pagamento primeiro!'); return false;">
-                    Cancelar pagamento
-                </a>
-
-            <?php } ?>
+<?php } ?>
         </div>
+
+        <div id="modalCancelarPagamento" class="modal-desativar">
+
+    <div class="modal-conteudo">
+
+        <h2>Atenção</h2>
+
+        <p id="mensagemCancelarPagamento"></p>
+
+        <div class="botoes-modal">
+
+            <a id="confirmarCancelamentoPagamento" href="#">
+                Sim, cancelar
+            </a>
+
+            <button type="button" onclick="fecharModalPagamento()">
+                Não 
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
     </main>
+
+ <script>
+function abrirModalPagamento(idPagamento) {
+
+    const modal = document.getElementById("modalCancelarPagamento");
+    const mensagem = document.getElementById("mensagemCancelarPagamento");
+    const confirmar = document.getElementById("confirmarCancelamentoPagamento");
+
+    mensagem.innerHTML =
+        "Tem certeza que deseja cancelar este pagamento?<br><br>" +
+        "Essa ação <strong>não pode</strong> ser desfeita.";
+
+    confirmar.href =
+        "../../php/delete_pagamento.php?id=" +
+        idPagamento +
+        "&pagina=<?php echo (int)$pagina; ?>";
+
+    modal.style.display = "flex";
+}
+
+function fecharModalPagamento() {
+    document.getElementById("modalCancelarPagamento").style.display = "none";
+}
+</script>
 
 
     <script src="../../js/mobile-navbar.js"></script>

@@ -148,14 +148,14 @@ if (!$pagamento) {
         <form method="POST" class="payment-form" id="formPagamento">
             <div class="form-left">
                 <h3><i class='bx bx-user'></i> Aluno</h3>
-                <div class="input-box">
+                <div class="input-box" >
                     <input type="hidden" name="id_pagamento" value="<?= $pagamento['ID_pagamento']; ?>">
-                    <input type="text" value="<?= htmlspecialchars($pagamento['Nome_aluno']); ?>" readonly>
+                    <input style="cursor:not-allowed;" type="text" value="<?= htmlspecialchars($pagamento['Nome_aluno']); ?>" readonly>
                 </div>
 
                 <h3><i class='bx bx-music'></i> Curso</h3>
                 <div class="input-box">
-                    <input type="text" value="<?= htmlspecialchars($pagamento['Nome_curso']); ?>" readonly>
+                    <input type="text" style="cursor:not-allowed"; value="<?= htmlspecialchars($pagamento['Nome_curso']); ?>" readonly>
                 </div>
             </div>
 

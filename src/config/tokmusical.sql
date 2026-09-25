@@ -23,8 +23,11 @@ Tipo_professor ENUM('ADM', 'PROF') NOT NULL
 CREATE TABLE IF NOT EXISTS Aluno (
 ID_aluno INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
 RG_aluno VARCHAR(12) NOT NULL UNIQUE,
-Endereco_aluno VARCHAR(50) NOT NULL,
 Cpf_aluno VARCHAR(14) NOT NULL UNIQUE,
+Cep_aluno VARCHAR(9) NOT NULL,
+Rua_aluno VARCHAR(80) NOT NULL,
+Bairro_aluno VARCHAR(60) NOT NULL,
+Cidade_aluno VARCHAR(33) NOT NULL,
 Telefone_aluno VARCHAR(15) NOT NULL,
 Data_matricula DATE NOT NULL,
 Data_nascimento DATE NOT NULL,
@@ -104,14 +107,12 @@ ALTER TABLE Professor
 	ADD token_hash_expiracao DATETIME DEFAULT NULL,
 	ADD UNIQUE (token_hash);
 
--- 1. Inserindo Cursos (4 Cursos)
 INSERT INTO Curso (Nome_curso, Valor_curso, Status_curso) VALUES
 ('Violão', 200.00, 'ATIVO'),
 ('Piano', 300.00, 'ATIVO'),
 ('Bateria', 400.00, 'ATIVO'),
 ('Canto', 100.00, 'ATIVO');
 
--- 2. Inserindo Professores (3 novos professores para somar aos que você já criou)
 INSERT INTO Professor (
     Senha_professor, 
     Email_professor, 
@@ -124,44 +125,34 @@ INSERT INTO Professor (
 ('$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O', 'mariana.piano@email.com', 'Mariana Costa', '(17) 98222-3344', 'ATIVO', 'PROF'),
 ('$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O', 'lucas.bateria@email.com', 'Lucas Ferreira', '(17) 98333-4455', 'ATIVO', 'PROF');
 
--- 3. Inserindo Alunos (9 Alunos)
 INSERT INTO Aluno (
-    RG_aluno, Endereco_aluno, Cpf_aluno, Telefone_aluno, 
-    Data_matricula, Data_nascimento, Telefone_responsavel, 
-    Nome_responsavel, Status_aluno, Nome_aluno
+    RG_aluno, Cpf_aluno, Cep_aluno, Rua_aluno, Bairro_aluno, Cidade_aluno, Telefone_aluno,
+    Data_matricula, Data_nascimento, Telefone_responsavel, Nome_responsavel, Status_aluno, Nome_aluno
 ) VALUES
-('11.111.111-1', 'Rua das Flores, 100', '111.111.111-11', '(17) 99101-0001', '2026-01-10', '2008-03-12', '(17)99101-0000', 'Roberto Silva', 'ATIVO', 'Lucas Silva'),
-('22.222.222-2', 'Av. Brasil, 250', '222.222.222-22', '(17) 99102-0002', '2026-01-15', '2010-06-25', '(17)99102-0000', 'Fernanda Oliveira', 'ATIVO', 'Beatriz Oliveira'),
-('33.333.333-3', 'Rua São Paulo, 80', '333.333.333-33', '(17) 99103-0003', '2026-01-20', '1998-11-05', NULL, NULL, 'ATIVO', 'Gabriel Souza'),
-('44.444.444-4', 'Rua Bahia, 55', '444.444.444-44', '(17) 99104-0004', '2026-02-01', '2009-01-18', '(17)99104-0000', 'Marcos Santos', 'ATIVO', 'Juliana Santos'),
-('55.555.555-5', 'Av. Central, 1200', '555.555.555-55', '(17) 99105-0005', '2026-02-03', '2007-09-30', '(17)99105-0000', 'Patrícia Lima', 'ATIVO', 'Enzo Lima'),
-('66.666.666-6', 'Rua do Café, 310', '666.666.666-66', '(17) 99106-0006', '2026-02-05', '1995-04-14', NULL, NULL, 'ATIVO', 'Camila Rocha'),
-('77.777.777-7', 'Rua Projetada, 12', '777.777.777-77', '(17) 99107-0007', '2026-02-10', '2011-12-01', '(17)99107-0000', 'Ricardo Almeida', 'ATIVO', 'Pedro Almeida'),
-('88.888.888-8', 'Av. Saudade, 400', '888.888.888-88', '(17) 99108-0008', '2026-02-12', '2002-07-22', NULL, NULL, 'ATIVO', 'Sofia Mendes'),
-('99.999.999-9', 'Rua Paraná, 95', '999.999.999-99', '(17) 99109-0009', '2026-02-15', '2012-08-10', '(17)99109-0000', 'Vanessa Martins', 'ATIVO', 'Matheus Martins');
+('11.111.111-1', '111.111.111-11', '15025-000', 'Rua das Flores, 100', 'Centro', 'São José do Rio Preto', '(17) 99101-0001', '2026-01-10', '2008-03-12', '(17) 99101-0000', 'Roberto Silva', 'ATIVO', 'Lucas Silva'),
+('22.222.222-2', '222.222.222-22', '15040-000', 'Av. Brasil, 250', 'Vila Redentora', 'São José do Rio Preto', '(17) 99102-0002', '2026-01-15', '2010-06-25', '(17) 99102-0000', 'Fernanda Oliveira', 'ATIVO', 'Beatriz Oliveira'),
+('33.333.333-3', '333.333.333-33', '15015-000', 'Rua São Paulo, 80', 'Boa Vista', 'São José do Rio Preto', '(17) 99103-0003', '2026-01-20', '1998-11-05', NULL, NULL, 'ATIVO', 'Gabriel Souza'),
+('44.444.444-4', '444.444.444-44', '15060-000', 'Rua Bahia, 55', 'Jardim Bela Vista', 'São José do Rio Preto', '(17) 99104-0004', '2026-02-01', '2009-01-18', '(17) 99104-0000', 'Marcos Santos', 'ATIVO', 'Juliana Santos'),
+('55.555.555-5', '555.555.555-55', '15085-000', 'Av. Central, 1200', 'Vila Toninho', 'São José do Rio Preto', '(17) 99105-0005', '2026-02-03', '2007-09-30', '(17) 99105-0000', 'Patrícia Lima', 'ATIVO', 'Enzo Lima'),
+('66.666.666-6', '666.666.666-66', '15026-000', 'Rua do Café, 310', 'Higienópolis', 'São José do Rio Preto', '(17) 99106-0006', '2026-02-05', '1995-04-14', NULL, NULL, 'ATIVO', 'Camila Rocha'),
+('77.777.777-7', '777.777.777-77', '15070-000', 'Rua Projetada, 12', 'Jardim Tarraf', 'São José do Rio Preto', '(17) 99107-0007', '2026-02-10', '2011-12-01', '(17) 99107-0000', 'Ricardo Almeida', 'ATIVO', 'Pedro Almeida'),
+('88.888.888-8', '888.888.888-88', '15090-000', 'Av. Saudade, 400', 'Jardim Tarraf II', 'São José do Rio Preto', '(17) 99108-0008', '2026-02-12', '2002-07-22', NULL, NULL, 'ATIVO', 'Sofia Mendes'),
+('99.999.999-9', '999.999.999-99', '15030-000', 'Rua Paraná, 95', 'Santa Rosa', 'São José do Rio Preto', '(17) 99109-0009', '2026-02-15', '2012-08-10', '(17) 99109-0000', 'Vanessa Martins', 'ATIVO', 'Matheus Martins');
 
--- 4. Inserindo Aulas (7 Aulas com duração exata de 50 minutos)
 INSERT INTO Aula (
     Dia_semana, Horario_inicio, Horario_final, Valor_aula, Status_aula, 
     COD_aluno, COD_professor, COD_curso
 ) VALUES
--- Aula 1: 08:00 às 08:50 (50 min)
 ('Segunda-feira', '08:00:00', '08:50:00', 300.00, 'ATIVO', 1, 1, 1),
 
--- Aula 2: 09:00 às 09:50 (50 min)
 ('Segunda-feira', '09:00:00', '09:50:00', 300.00, 'ATIVO', 2, 2, 2),
 
--- Aula 3: 10:00 às 10:50 (50 min)
-('Terça-feira',   '10:00:00', '10:50:00', 300.00, 'ATIVO', 3, 3, 3),
+('Terça-feira', '10:00:00', '10:50:00', 300.00, 'ATIVO', 3, 3, 3),
 
--- Aula 4: 14:00 às 14:50 (50 min)
-('Quarta-feira',  '14:00:00', '14:50:00', 300.00, 'ATIVO', 4, 4, 4),
+('Quarta-feira', '14:00:00', '14:50:00', 300.00, 'ATIVO', 4, 4, 4),
 
--- Aula 5: 15:00 às 15:50 (50 min)
-('Quinta-feira',  '15:00:00', '15:50:00', 300.00, 'ATIVO', 5, 5, 1),
+('Quinta-feira', '15:00:00', '15:50:00', 300.00, 'ATIVO', 5, 5, 1),
 
--- Aula 6: 16:00 às 16:50 (50 min)
-('Sexta-feira',   '16:00:00', '16:50:00', 300.00, 'ATIVO', 6, 1, 2),
+('Sexta-feira',  '16:00:00', '16:50:00', 300.00, 'ATIVO', 6, 1, 2),
 
--- Aula 7: 09:00 às 09:50 (50 min)
-('Sábado',        '09:00:00', '09:50:00', 300.00, 'ATIVO', 7, 3, 3);
+('Sábado', '09:00:00', '09:50:00', 300.00, 'ATIVO', 7, 3, 3);

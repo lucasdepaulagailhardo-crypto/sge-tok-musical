@@ -132,10 +132,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         
-        $valor = str_replace("R$", "", $valor);
-        $valor = str_replace(".", "", $valor);
-        $valor = str_replace(",", ".", $valor);
-        $valor = trim($valor);
+        $valor = preg_replace('/[^\d,]/', '',$valor); // Remove tudo que não for dígito ou vírgula
+    $valor = str_replace(',', '.',$valor);        // Converte vírgula para ponto decimal
+    $valor = floatval($valor);
 
     //Atualiza os dados da aula
     $sql = "UPDATE Aula

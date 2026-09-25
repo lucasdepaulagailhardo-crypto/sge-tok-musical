@@ -48,10 +48,12 @@ if (!isset($_SESSION['usuario'])) {
         $telefone = htmlspecialchars($_POST['telefone']);
         $cpf = htmlspecialchars($_POST['cpf']);
         $cep = htmlspecialchars($_POST['cep']);
+        $rua = htmlspecialchars($_POST['rua']);
+        $bairro = htmlspecialchars($_POST['bairro']);
+        $cidade = htmlspecialchars($_POST['cidade']);
         $rg = htmlspecialchars($_POST['rg']);
         $datam = htmlspecialchars($_POST['datam']);
         $datan = htmlspecialchars($_POST['datan']);
-        $endereco = htmlspecialchars($_POST['endereco']);
         $responsaveln = htmlspecialchars($_POST['responsaveln']);
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
@@ -73,7 +75,7 @@ if (!isset($_SESSION['usuario'])) {
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
     //Se o aluno for menor de idade e não tiver os dados dos responsáveis cadastrados dá erro
-        if ($idade < 18 && $responsaveln == null && $responsavelt == null) {
+        if ($idade < 18 && $responsaveln == null || $responsavelt == null) {
             $_SESSION['dados_aluno'] = $_POST;
 
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
@@ -106,9 +108,11 @@ if (!isset($_SESSION['usuario'])) {
                     Telefone_aluno = ?,
                     RG_aluno = ?,
                     Status_aluno = 'ATIVO',
-                    Endereco_aluno = ?,
                     Cpf_aluno = ?,
                     Cep_aluno = ?,
+                    Rua_aluno = ?,
+                    Bairro_aluno = ?,
+                    Cidade_aluno = ?,
                     Data_matricula = ?,
                     Data_nascimento = ?,
                     Telefone_responsavel = ?,
@@ -117,13 +121,15 @@ if (!isset($_SESSION['usuario'])) {
 
                 $stmt = $conexao->prepare($sql);
                 $stmt->bind_param(
-                    "ssssssssssi",
+                    "ssssssssssssi",
                     $aluno,
                     $telefone,
                     $rg,
-                    $endereco,
                     $cpf,
                     $cep,
+                    $rua,
+                    $bairro,
+                    $cidade,
                     $datam,
                     $datan,
                     $responsavelt,
@@ -145,21 +151,23 @@ if (!isset($_SESSION['usuario'])) {
         }
 
         //Cadastra aluno
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Cep_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Cpf_aluno,Cep_aluno,Rua_aluno,Bairro_aluno,Cidade_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $status = "ATIVO";
 
         $stmt = $conexao->prepare($sql);
 
         $stmt->bind_param(
-            "sssssssssss",
+            "sssssssssssss",
             $aluno,
             $telefone,
             $rg,
             $status,
-            $endereco,
             $cpf,
             $cep,
+            $rua,
+            $bairro,
+            $cidade,
             $datam,
             $datan,
             $responsavelt,
@@ -265,8 +273,20 @@ if (!isset($_SESSION['usuario'])) {
                 </div>
                 
                 <div class="input-box">
-                    <label class="labels" for="end"><b>Endereço</b></label>
-                    <input placeholder="Digite o endereço do aluno" type="text" id="end" value="<?= htmlspecialchars($dados['endereco'] ?? '') ?>" name="endereco" required>
+                    <label class="labels" for="rua"><b>Rua</b></label>
+                    <input placeholder="Digite o nome da rua que o aluno mora" type="text" id="rua" value="<?= htmlspecialchars($dados['rua'] ?? '') ?>" name="rua" required>
+                    <i class='bx bx-map'></i>
+                </div>
+
+                <div class="input-box">
+                    <label class="labels" for="bairro"><b>Bairro</b></label>
+                    <input placeholder="Digite o nome do bairro que o aluno mora" type="text" id="bairro" value="<?= htmlspecialchars($dados['bairro'] ?? '') ?>" name="bairro" required>
+                    <i class='bx bx-map'></i>
+                </div>
+
+                <div class="input-box">
+                    <label class="labels" for="cidade"><b>Cidade</b></label>
+                    <input placeholder="Digite o nome da cidade que o aluno mora" type="text" id="cidade" value="<?= htmlspecialchars($dados['cidade'] ?? '') ?>" name="cidade" required>
                     <i class='bx bx-map'></i>
                 </div>
 
@@ -311,10 +331,13 @@ if (!isset($_SESSION['usuario'])) {
         </form>
     </main>
 
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script>
+    <script src="../../js/api-cep.js"></script>
+    
 </body>
 
 </html>

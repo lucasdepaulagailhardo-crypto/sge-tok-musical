@@ -9,30 +9,55 @@ document.addEventListener('DOMContentLoaded', function () {
     const paramNome = container.dataset.paramNome || 'id';
 
     linhas.forEach(function (linha) {
+
         linha.addEventListener('click', function () {
+
             const id = this.dataset.id;
             if (!id) return;
-
 
             linhas.forEach(l => l.classList.remove('selecionado'));
             this.classList.add('selecionado');
 
-
             botoesComUrl.forEach(function (botao) {
-                const template = botao.dataset.urlTemplate;
-                botao.href = template.replace('{id}', id);
-                botao.removeAttribute('data-desabilitado');
 
+                const template = botao.dataset.urlTemplate;
+
+                botao.href = template.replace('{id}', id);
+
+                botao.removeAttribute('data-desabilitado');
                 botao.removeAttribute('onclick');
 
-                if (botao.dataset.confirmMsg) {
-                    botao.setAttribute('onclick', `return confirm('${botao.dataset.confirmMsg}');`);
+                /*
+                 * Botão de desativar curso
+                 */
+                if (botao.classList.contains('botao-desativar')) {
+
+                    botao.onclick = function (event) {
+
+                        event.preventDefault();
+
+                        abrirModalCurso();
+
+                    };
+
+                } else if (botao.dataset.confirmMsg) {
+
+                    botao.setAttribute(
+                        'onclick',
+                        `return confirm('${botao.dataset.confirmMsg}');`
+                    );
                 }
             });
 
             const url = new URL(window.location.href);
+
             url.searchParams.set(paramNome, id);
-            window.history.pushState({ [paramNome]: id }, '', url);
+
+            window.history.pushState(
+                { [paramNome]: id },
+                '',
+                url
+            );
         });
     });
 });

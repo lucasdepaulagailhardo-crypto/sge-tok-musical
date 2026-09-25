@@ -31,16 +31,39 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 
 $cursoSelecionado = null;
+$temAulaAtiva = false;
 
 if (isset($_GET['id'])) {
-    $id = $_GET['id'];
 
-    $sqlInfo = "SELECT * FROM Curso WHERE ID_curso = ?";
+    $id = (int) $_GET['id'];
+
+    $sqlInfo = "SELECT * FROM Curso 
+                WHERE ID_curso = ?";
+
     $stmt = $conexao->prepare($sqlInfo);
     $stmt->bind_param("i", $id);
     $stmt->execute();
 
     $cursoSelecionado = $stmt->get_result()->fetch_assoc();
+
+
+    // Verifica se o curso está sendo usado em alguma aula ativa
+    if ($cursoSelecionado) {
+
+        $sqlAula = "SELECT COUNT(*) AS total
+                    FROM Aula
+                    WHERE COD_curso = ?
+                    AND Status_aula = 'ATIVO'";
+
+        $stmtAula = $conexao->prepare($sqlAula);
+        $stmtAula->bind_param("i", $id);
+        $stmtAula->execute();
+
+        $resultadoAula = $stmtAula->get_result();
+        $dadosAula = $resultadoAula->fetch_assoc();
+
+        $temAulaAtiva = $dadosAula['total'] > 0;
+    }
 }
 ?>
 
@@ -160,17 +183,118 @@ if (isset($_GET['id'])) {
                 Editar curso
             </a>
 
-            <a href="<?php echo isset($_GET['id']) ? '../../php/delete_curso.php?id=' . $_GET['id'] : '#'; ?>"
-                class="delete"
-                data-url-template="../../php/delete_curso.php?id={id}"
-                data-confirm-msg="Deseja desativar este curso?"
-                <?php echo !isset($_GET['id']) ? "onclick=\"alert('Selecione um curso primeiro!'); return false;\"" : ''; ?>>
-                Desativar curso
-            </a>
+      <a href="#"
+   class="botao-desativar delete"
+   data-url-template="Desativar_curso.php?id={id}"
+   onclick="return verificarSelecaoCurso(event);">
+    Desativar curso
+</a>
+
         </div>
+<script>
+        function verificarSelecaoCurso(event) {
+
+    const cursoSelecionado = document.querySelector(
+        ".curso-item.selecionado"
+    );
+
+    if (!cursoSelecionado) {
+
+        event.preventDefault();
+
+        alert("Selecione um curso primeiro!");
+
+        return false;
+    }
+  
+
+    // Se tiver selecionado, deixa o select_item.js
+    // chamar o modal normalmente.
+    return true;
+}  
+</script>
+
+        <div id="modalDesativarCurso" class="modal-desativar">
+
+    <div class="modal-conteudo">
+
+        <h2>Atenção</h2>
+
+        <p id="mensagemDesativarCurso"></p>
+
+        <div class="botoes-modal">
+
+            <a id="confirmarDesativacaoCurso" href="#">
+                Sim, desativar
+            </a>
+
+            <button type="button" onclick="fecharModalCurso()">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
     </main>
 
+   <script>
+
+function abrirModalCurso() {
+
+    const cursoSelecionado = document.querySelector(
+        ".curso-item.selecionado"
+    );
+
+    if (!cursoSelecionado) {
+
+        alert("Selecione um curso primeiro!");
+        return;
+    }
+
+    const idCurso = cursoSelecionado.dataset.id;
+
+    // Verifica se esse curso possui aula ativa
+    fetch("../../php/verificar_aula_curso.php?id=" + idCurso)
+        .then(response => response.json())
+        .then(data => {
+
+            const modal = document.getElementById("modalDesativarCurso");
+            const mensagem = document.getElementById("mensagemDesativarCurso");
+            const confirmar = document.getElementById("confirmarDesativacaoCurso");
+
+            if (data.temAulaAtiva) {
+
+                mensagem.innerHTML =
+                    "Este curso está sendo utilizado em uma <strong>aula ativa</strong>.<br><br>" +
+                    "Não é possível desativar este curso enquanto ele estiver sendo utilizado.";
+
+                confirmar.style.display = "none";
+
+            } else {
+
+                mensagem.innerHTML =
+                    "Deseja realmente desativar este curso?";
+
+                confirmar.style.display = "inline-block";
+
+                confirmar.href =
+                    "../../php/delete_curso.php?id=" + idCurso;
+            }
+
+            modal.style.display = "flex";
+        });
+}
+
+
+function fecharModalCurso() {
+
+    document.getElementById("modalDesativarCurso").style.display = "none";
+}
+
+</script>
 
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>

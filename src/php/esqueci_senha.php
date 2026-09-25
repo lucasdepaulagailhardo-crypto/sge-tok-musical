@@ -47,7 +47,7 @@ if ($conexao->affected_rows) {
 
     $mail->setFrom("josesabinoddd04@gmail.com");
     $mail->addAddress($email);
-    $mail->Assunto = "Recuperação de Senha";
+    $mail->Subject = "Recuperação de Senha";
     $mail->Body = <<<END
 
     Clique <a href="localhost/sge-tok-musical/src/php/troca_senha.php?token=$token">AQUI</a>

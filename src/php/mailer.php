@@ -10,6 +10,8 @@ require __DIR__ . "/../vendor/autoload.php";
 $mail = new PHPMailer(true);
 
 // $mail -> SMTPDebug = SMTP::DEBUG_SERVER;
+$mail->CharSet = 'UTF-8';
+$mail->Encoding = 'base64';
 $mail->isSMTP();
 $mail->SMTPAuth = true;
 $mail->Host = "smtp.gmail.com";

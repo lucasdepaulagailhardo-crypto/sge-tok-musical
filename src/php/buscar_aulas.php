@@ -11,6 +11,7 @@ SELECT
     Curso.Nome_curso,
     Professor.Nome_professor,
     Aula.Dia_semana,
+    Aula.Valor_aula,
     Aula.Horario_inicio,
     Aula.Horario_final
 
@@ -41,9 +42,10 @@ $resultado = $stmt->get_result();
 
 while ($aula = $resultado->fetch_assoc()) {
 
+    $valorFormatado = number_format($aula['Valor_aula'], 2, ',', '.');
 
     echo "
-<option value='{$aula['ID_aula']}'>
+<option value='{$aula['ID_aula']}' data-valor='{$valorFormatado}'>
 {$aula['Nome_curso']} - {$aula['Dia_semana']} 
 ({$aula['Horario_inicio']} às {$aula['Horario_final']})
 </option>

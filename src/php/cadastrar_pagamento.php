@@ -85,12 +85,20 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
 
 
-  // Converte o valor recebido do formato monetário brasileiro para o formato numérico
-    $valor = str_replace("R$", "", $valor);
-    $valor = str_replace(".", "", $valor);
-    $valor = str_replace(",", ".", $valor);
+  $valorBruto = $_POST['valor'] ?? '';
 
+    // 1. Remove qualquer caractere que NÃO seja número, vírgula ou ponto
+    // (Isso elimina "R$", espaços normais, espaços invisíveis/&nbsp;, etc.)
+    $valorLimpo = preg_replace('/[^\d,.]/', '', $valorBruto);
 
+    // 2. Trata o formato de moeda brasileira (1.234,56 -> 1234.56)
+    if (strpos($valorLimpo, ',') !== false) {
+        $valorLimpo = str_replace('.', '', $valorLimpo);  // Remove ponto de milhar
+        $valorLimpo = str_replace(',', '.', $valorLimpo);  // Transforma vírgula decimal em ponto
+    }
+
+    // 3. Converte explicitamente para float antes de passar para o banco
+    $valor = (float) $valorLimpo;
 
 
 

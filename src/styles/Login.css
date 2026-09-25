@@ -31,6 +31,12 @@ body {
   transition: 1s;
 }
 
+label:has(+ input:required)::after,
+label:has(+ select:required)::after {
+  content: " *";
+  color: red;
+}
+
 .logo:hover {
   transform: scale(1.1);
   transition: 1s;

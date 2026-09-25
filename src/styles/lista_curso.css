@@ -78,6 +78,58 @@ i {
 
 }
 
+.modal-desativar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+.modal-conteudo {
+    background: white;
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 15px 40px  rgba(45, 9, 152, 0.85),
+}
+
+.botoes-modal {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.botoes-modal button,
+.botoes-modal a {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.botoes-modal button {
+    background: #ccc;
+}
+
+.botoes-modal a {
+    background: #d9534f;
+    color: white;
+}
+
+
 
 
 

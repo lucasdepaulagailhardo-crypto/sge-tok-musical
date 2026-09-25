@@ -301,26 +301,35 @@ $vencimentos = $stmt->get_result();
 
 
         <div class="summary-grid">
+            <a href="Lista_alunos.php">
             <div class="summary-card">
                 <div class="summary-icon icon-blue">
                     <i class='bx bx-group'></i>
                 </div>
+                
+                
                 <div class="summary-info">
                     <span class="summary-number"><?php echo $alunos; ?></span>
                     <span class="summary-label">Alunos Ativos</span>
                 </div>
+                   
             </div>
-
+             </a>
+        <a href="Lista_professores.php">
             <div class="summary-card">
+                
                 <div class="summary-icon icon-purple">
                     <i class='bx bx-chalkboard'></i>
                 </div>
+                
                 <div class="summary-info">
                     <span class="summary-number"><?php echo $professores; ?></span>
-                    <span class="summary-label">Professores</span>
+                    <span class="summary-label">Professores Ativos</span>
                 </div>
+                
             </div>
-
+            </a>
+    <a href="Relatorio.php">
             <div class="summary-card">
                 <div class="summary-icon icon-green">
                     <i class='bx bx-check-circle'></i>
@@ -330,7 +339,8 @@ $vencimentos = $stmt->get_result();
                     <span class="summary-label">Recebido no Mês</span>
                 </div>
             </div>
-
+            </a>
+        <a href="Lista_aulas.php">
             <div class="summary-card">
                 <div class="summary-icon icon-red">
                     <i class='bx bx-error-circle'></i>
@@ -340,6 +350,7 @@ $vencimentos = $stmt->get_result();
                     <span class="summary-label">Pagamentos Atrasados</span>
                 </div>
             </div>
+            </a>
         </div>
 
 

@@ -176,40 +176,7 @@ $resultadoAlunos = $stmt->get_result();
 
 
 
-    <!-- Script feito com auxílio de IA (Gpt)-->
-    <script>
-        const aluno = document.getElementById("aluno");
-        const aula = document.getElementById("aula");
-
-
-        aluno.addEventListener("change", function() {
-
-
-            let idAluno = this.value;
-
-
-            aula.innerHTML =
-                '<option value="">Carregando aulas...</option>';
-
-
-
-            fetch("../../php/buscar_aulas.php?id=" + idAluno)
-
-                .then(resposta => resposta.text())
-
-                .then(dados => {
-
-
-                    aula.innerHTML =
-                        '<option value="">Selecione a aula</option>' +
-                        dados;
-
-
-                });
-
-
-        });
-    </script>
+    
     <!-- Script feito com auxílio de IA (Gpt)-->
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
@@ -223,6 +190,54 @@ $resultadoAlunos = $stmt->get_result();
     hidePlaceholder: true
 });
     </script>
+
+    <script>
+    const aluno = document.getElementById("aluno");
+    const aula = document.getElementById("aula");
+    const inputValor = document.getElementById("valor");
+
+    // Evento quando o aluno é alterado
+    aluno.addEventListener("change", function() {
+        let idAluno = this.value;
+
+        aula.innerHTML = '<option value="">Carregando aulas...</option>';
+        inputValor.value = ''; // Limpa o valor da aula anterior
+
+        if (!idAluno) {
+            aula.innerHTML = '<option value="">Selecione a aula</option>';
+            return;
+        }
+
+        fetch("../../php/buscar_aulas.php?id=" + idAluno)
+            .then(resposta => resposta.text())
+            .then(dados => {
+                aula.innerHTML = '<option value="">Selecione a aula</option>' + dados;
+            });
+    });
+
+    // Evento quando a aula é alterada
+    aula.addEventListener("change", function () {
+        const optionSelected = this.options[this.selectedIndex];
+        const valorRaw = optionSelected.getAttribute('data-valor');
+
+        if (valorRaw) {
+            // Substitui vírgula por ponto para converter corretamente no JS
+            const valorTratado = valorRaw.replace('.', '').replace(',', '.');
+            const valorNumerico = parseFloat(valorTratado);
+
+            if (!isNaN(valorNumerico)) {
+                inputValor.value = valorNumerico.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                });
+            } else {
+                inputValor.value = 'R$ ' + valorRaw;
+            }
+        } else {
+            inputValor.value = '';
+        }
+    });
+</script>
 
 </body>
 

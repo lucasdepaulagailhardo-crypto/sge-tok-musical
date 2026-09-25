@@ -41,10 +41,12 @@ include('../../php/conexao.php');
         $telefone = htmlspecialchars($_POST['telefone']);
         $cpf = htmlspecialchars($_POST['cpf']);
         $cep = htmlspecialchars($_POST['cep']);
+        $rua = htmlspecialchars($_POST['rua']);
+        $bairro = htmlspecialchars($_POST['bairro']);
+        $cidade = htmlspecialchars($_POST['cidade']);
         $rg = htmlspecialchars($_POST['rg']);
         $datam = htmlspecialchars($_POST['datam']);
         $datan = htmlspecialchars($_POST['datan']);
-        $endereco = htmlspecialchars($_POST['endereco']);
         $responsaveln = htmlspecialchars($_POST['responsaveln']);
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
@@ -241,10 +243,12 @@ include('../../php/conexao.php');
         </form>
     </main>
 
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <script src="../../js/mobile-navbar.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script>
+    <script src="../../js/api-cep.js"></script>
 
 </body>
 

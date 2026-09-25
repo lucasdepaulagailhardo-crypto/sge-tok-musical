@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 $valor = str_replace("R$", "", $valor);
 $valor = str_replace(".", "", $valor);
 $valor = str_replace(",", ".", $valor);
+$valor = trim($valor);
 
     $stmt = $conexao->prepare($sql);
     $stmt->bind_param(
@@ -109,7 +110,7 @@ $valor = str_replace(",", ".", $valor);
 
             <div class="input-box">
                 <label class='labels' for="valor"><b>Valor</b></label>
-                <input placeholder="R$ 0,00" type="text" name="valor" value="<?php echo $dadoscurso['Valor_curso']; ?>" id="valor" inputmode="decimal" required>
+                <input placeholder="R$ 0,00" type="text" name="valor" value="R$ <?= number_format($dadoscurso['Valor_curso'], 2, ",", "."); ?>" id="valor" inputmode="decimal" required>
                     <i class='bx bx-money'></i>
             </div>
 

@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $aluno = htmlspecialchars($_POST['aluno']);
     $professor = htmlspecialchars($_POST['professor']);
     $curso = htmlspecialchars($_POST['curso']);
+    $valor = htmlspecialchars($_POST['valor']);
     $dia = htmlspecialchars($_POST['dia']);
     $inicio = htmlspecialchars($_POST['inicio']);
     $final = htmlspecialchars($_POST['final']);
@@ -128,27 +129,34 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         header("Location: Editar_aula.php?id=.$id");
         exit();
-    }
-
-
+        }
+        
+        
+        $valor = str_replace("R$", "", $valor);
+        $valor = str_replace(".", "", $valor);
+        $valor = str_replace(",", ".", $valor);
+        $valor = trim($valor);
 
     //Atualiza os dados da aula
     $sql = "UPDATE Aula
         SET COD_aluno = ?,
         COD_professor = ?,
         COD_curso = ?,
+        Valor_aula = ?,
         Dia_semana = ?,
         Horario_inicio = ?,
         Horario_final = ?
         WHERE ID_aula = ?";
 
+
     $stmt = $conexao->prepare($sql);
 
     $stmt->bind_param(
-        "iiisssi",
+        "iiidsssi",
         $aluno,
         $professor,
         $curso,
+        $valor,
         $dia,
         $inicio,
         $final,
@@ -278,16 +286,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <select name="curso" id="curso" required>
                         <option value="">Selecione o instrumento</option>
 
-                        <?php
+                          <?php
             // Busca os cursos ativos e mostra todos no select, deixando selecionado o curso atual da aula.            
-                        $sql = "SELECT ID_curso, Nome_curso FROM Curso WHERE Status_curso='ATIVO'";
+                        $sql = "SELECT ID_curso, Nome_curso, Valor_curso FROM Curso WHERE Status_curso='ATIVO'";
                         $resultado = $conexao->query($sql);
 
                         while ($curso = $resultado->fetch_assoc()) {
 
                             $selected = ($curso['ID_curso'] == $dadosaula['COD_curso']) ? "selected" : "";
 
-                            echo "<option value='{$curso['ID_curso']}'$selected>
+                            echo "<option value='{$curso['ID_curso']}' data-valor='{$curso['Valor_curso']}' $selected>
                            {$curso['Nome_curso']}
                                  </option>";
                         }
@@ -329,7 +337,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                     <input
                         type="time"
-                        id="inicio"
+                        id="horarioInicio"
                         name="inicio"
                         value="<?= $dadosaula['Horario_inicio']; ?>"
                         required>
@@ -345,14 +353,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                     <input
                         type="time"
-                        id="final"
+                        id="horarioFinal"
                         name="final"
                         value="<?= $dadosaula['Horario_final']; ?>"
-                        required>
+                        readonly>
 
                     <i class='bx bx-time-five'></i>
 
                 </div>
+
+                <div class="input-box-centralizado">
+
+                <div class="input-box ">
+                <label class='labels' for="valor"><b>Valor</b></label>
+                <input placeholder="R$ 0,00" type="text" name="valor" value=" R$ <?= number_format($dadosaula['Valor_aula'], 2, ",", "."); ?>" id='valor' inputmode="decimal" required>
+                    <i class='bx bx-money'></i>
+                </div>
+
+            </div>
 
             </div>
 
@@ -365,8 +383,64 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     </main>
 
     <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
+
+    <!-- Feito com auxílio de Gemini -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const inputHorarioInicio = document.getElementById('horarioInicio');
+        const inputHorarioFinal = document.getElementById('horarioFinal');
+
+        inputHorarioInicio.addEventListener('change', function (){
+        const valorInicio = this.value;
+
+        if(valorInicio){
+            const [horas, minutos] = valorInicio.split(':').map(Number);
+
+            const data = new Date();
+            data.setHours(horas);
+            data.setMinutes(minutos + 50);
+
+            // Corrigido: '0' entre aspas no padStart
+            const horaFinal = String(data.getHours()).padStart(2, '0');
+            const minutoFinal = String(data.getMinutes()).padStart(2, '0');
+        
+            // Corrigido: uso de crases `` para interpolação da string
+            inputHorarioFinal.value = `${horaFinal}:${minutoFinal}`;
+        }
+    });
+});
+    </script>
+
+    <!-- Feito com auxílio do Gemini -->
+<script>
+    document.addEventListener('DOMContentLoaded', function (){
+        const selectedCurso = document.getElementById('curso');
+        const inputValor = document.getElementById('valor');
+
+        function valorPadraoCurso (){
+            const optionSelected = selectedCurso.options[selectedCurso.selectedIndex];
+            const valorCurso = optionSelected.getAttribute('data-valor');
+
+            if (valorCurso) {
+            const valorNumerico = parseFloat(valorCurso);
+
+            inputValor.value = valorNumerico.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        } else {
+            inputValor.value = '';
+        }
+    }
+
+    selectedCurso.addEventListener('change', valorPadraoCurso);
+
+    });
+</script>
+
 </body>
 
 </html>

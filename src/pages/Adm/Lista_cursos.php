@@ -116,9 +116,13 @@ if (isset($_GET['id'])) {
             <div class="list" data-selecionavel data-param-nome="id">
 
 
-                <h2> Cursos <i class='bx bx-library'></i></h2>
-
                 <table class="table-courses">
+                    <thead style="font-size: 24px; font-weight:bold";>
+    <tr>
+      <th><h3> Curso <i class='bx bx-library'></i></h3></th>
+      <th><h3> Valor <i class='bx bx-money'></i></h3></th>
+    </tr>
+  </thead>
                     <tbody>
                         <?php while ($curso = $resultado->fetch_assoc()) { ?>
 
@@ -127,6 +131,10 @@ if (isset($_GET['id'])) {
 
                                 <td>
                                     <?php echo $curso['Nome_curso']; ?>
+                                </td>
+
+                                <td style="text-align: right;">
+                                    R$ <?php echo number_format($curso['Valor_curso'], 2, ",", "."); ?>
                                 </td>
 
                             </tr>

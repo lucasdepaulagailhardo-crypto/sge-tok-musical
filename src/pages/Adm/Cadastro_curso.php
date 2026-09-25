@@ -82,6 +82,7 @@ if (!isset($_SESSION['usuario'])) {
         $valor = str_replace("R$", "", $valor);
         $valor = str_replace(".", "", $valor);
         $valor = str_replace(",", ".", $valor);
+        $valor = trim($valor);
 
         $stmt->bind_param(
             "sds",

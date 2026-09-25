@@ -166,6 +166,18 @@ body {
 }
 
 
+.input-box-centralizado {
+    grid-column: 1 / -1; 
+    display: flex;
+    justify-content: center; 
+}
+
+.input-box-centralizado .input-box {
+    width: 100%;
+    max-width: 50%; 
+    margin: 0.001rem 0;
+}
+
 .input-box1 {
   width: 100%;
   margin: 2rem 0;
@@ -212,6 +224,7 @@ body {
 }
 
 
+
 .input-box i {
   position: absolute;
   left: 0.5rem;
@@ -223,6 +236,14 @@ body {
   pointer-events: none;
 }
 
+input[readonly] {
+    cursor: not-allowed;        
+}
+
+input[readonly] + i {
+    background-color: #d1d5db;
+    color: #6c757d;
+}
 
 
 .labels {

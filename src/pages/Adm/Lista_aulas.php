@@ -113,6 +113,7 @@ SELECT
     Aula.Dia_semana,
     Aula.Horario_inicio,
     Aula.Horario_final,
+    Aula.Valor_aula,
     Aluno.Data_matricula,
     Pagamento.ID_pagamento
 
@@ -354,6 +355,10 @@ if (!empty($filtroProfessor)) {
 
                                 <p><strong>Horário:</strong>
                                     <?= $aula['Horario_inicio']; ?> às <?= $aula['Horario_final']; ?>
+                                </p>
+
+                                <p><strong>Valor da Aula:</strong>
+                                    R$ <?= number_format($aula['Valor_aula'], 2, ",", "."); ?>
                                 </p>
 
                                 <?php $dia = date("d", strtotime($aula['Data_matricula']));

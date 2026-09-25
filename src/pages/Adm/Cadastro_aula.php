@@ -20,8 +20,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $professor = $_POST['professor'];
     $curso = $_POST['curso'];
     $dia = $_POST['dia'];
+    $valor = $_POST['valor'];
     $inicio = $_POST['inicio'];
     $final = $_POST['final'];
+
+    $valor = str_replace("R$", "", $valor);
+    $valor = str_replace(".", "", $valor);
+    $valor = str_replace(",", ".", $valor);
+    $valor = trim($valor);
+
 
     //Faz um select nos alunos ativos
     $sql = "SELECT ID_aluno
@@ -87,6 +94,7 @@ FROM Aula
 WHERE COD_aluno = ?
 AND COD_professor = ?
 AND Dia_semana = ?
+AND Valor_aula = ?
 AND Horario_inicio = ?
 AND Horario_final = ?
 AND Status_aula = 'INATIVO'
@@ -97,10 +105,11 @@ LIMIT 1
     $stmt = $conexao->prepare($sql);
 
     $stmt->bind_param(
-        "iisss",
+        "iisdss",
         $aluno,
         $professor,
         $dia,
+        $valor,
         $inicio,
         $final
     );
@@ -226,20 +235,21 @@ LIMIT 1
     //Cadastra a aula
 
     $sql = "INSERT INTO Aula
-    (COD_aluno, COD_professor, COD_curso, Dia_semana, Horario_inicio, Horario_final,Status_aula)
+    (COD_aluno, COD_professor, COD_curso, Dia_semana, Valor_aula, Horario_inicio, Horario_final, Status_aula)
 
-    VALUES (?,?,?,?,?,?,?)";
+    VALUES (?,?,?,?,?,?,?,?)";
 
 
     $stmt = $conexao->prepare($sql);
 
     $status = "ATIVO";
     $stmt->bind_param(
-        "iiissss",
+        "iiisdsss",
         $aluno,
         $professor,
         $curso,
         $dia,
+        $valor,
         $inicio,
         $final,
         $status
@@ -422,7 +432,7 @@ LIMIT 1
 
 
                         <?php
-                        $sql = "SELECT ID_curso, Nome_curso FROM Curso WHERE Status_curso='ATIVO'";
+                        $sql = "SELECT ID_curso, Nome_curso, Valor_curso FROM Curso WHERE Status_curso='ATIVO'";
                         $resultado = $conexao->query($sql);
             // Percorre os cursos encontrados no banco e deixa selecionado o curso que foi escolhido anteriormente, se houver.
                         while ($curso = $resultado->fetch_assoc()) {
@@ -431,7 +441,7 @@ LIMIT 1
                                 ? 'selected'
                                 : '';
 
-                            echo "<option value='{$curso['ID_curso']}' $selecionado>
+                            echo "<option value='{$curso['ID_curso']}' data-valor='{$curso['Valor_curso']}' $selecionado>
     {$curso['Nome_curso']}
     </option>";
                         }
@@ -495,7 +505,7 @@ LIMIT 1
 
                     <input
                         type="time"
-                        id="inicio"
+                        id="horarioInicio"
                         value="<?= htmlspecialchars($inf['inicio'] ?? '') ?>"
                         name="inicio"
                         required>
@@ -511,10 +521,11 @@ LIMIT 1
 
                     <input
                         type="time"
-                        id="final"
+                        id="horarioFinal"
                         value="<?= htmlspecialchars($inf['final'] ?? '') ?>"
                         name="final"
-                        required>
+                        readonly
+                        >
 
                     <i class='bx bx-time-five'></i>
 
@@ -522,6 +533,15 @@ LIMIT 1
 
             </div>
 
+            <div class="input-box-centralizado">
+
+                <div class="input-box ">
+                <label class='labels' for="valor"><b>Valor</b></label>
+                <input placeholder="R$ 0,00" type="text" name="valor" value="<?= htmlspecialchars($inf['valor'] ?? '') ?>" id='valor' inputmode="decimal" required>
+                    <i class='bx bx-money'></i>
+                </div>
+
+            </div>
 
             <button type="submit" class="register wrapper">Registrar Aula
                 <i class='bx bx-save'></i>
@@ -535,6 +555,7 @@ LIMIT 1
     </main>
 
     <script src="../../js/mobile-navbar.js"></script>
+    <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/logout.js"></script>
     <script src="../../js/ocult.js"></script>
 
@@ -553,6 +574,64 @@ LIMIT 1
     hidePlaceholder: true
 });
     </script>
+
+<!-- Feito com auxílio de Gemini -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const inputHorarioInicio = document.getElementById('horarioInicio');
+        const inputHorarioFinal = document.getElementById('horarioFinal');
+
+        inputHorarioInicio.addEventListener('change', function (){
+        const valorInicio = this.value;
+
+        if(valorInicio){
+            const [horas, minutos] = valorInicio.split(':').map(Number);
+
+            const data = new Date();
+            data.setHours(horas);
+            data.setMinutes(minutos + 50);
+
+            // Corrigido: '0' entre aspas no padStart
+            const horaFinal = String(data.getHours()).padStart(2, '0');
+            const minutoFinal = String(data.getMinutes()).padStart(2, '0');
+        
+            // Corrigido: uso de crases `` para interpolação da string
+            inputHorarioFinal.value = `${horaFinal}:${minutoFinal}`;
+        }
+    });
+});
+    </script>
+
+<!-- Feito com auxílio do Gemini -->
+<script>
+    document.addEventListener('DOMContentLoaded', function (){
+        const selectedCurso = document.getElementById('curso');
+        const inputValor = document.getElementById('valor');
+
+        function valorPadraoCurso (){
+            const optionSelected = selectedCurso.options[selectedCurso.selectedIndex];
+            const valorCurso = optionSelected.getAttribute('data-valor');
+
+            if (valorCurso) {
+            const valorNumerico = parseFloat(valorCurso);
+
+            inputValor.value = valorNumerico.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        } else {
+            inputValor.value = '';
+        }
+    }
+
+    selectedCurso.addEventListener('change', valorPadraoCurso);
+
+    if (selectedCurso.value) {
+        valorPadraoCurso();
+    }
+
+    });
+</script>
 
 </body>
 

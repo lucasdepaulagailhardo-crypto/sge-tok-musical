@@ -327,8 +327,20 @@ if (!empty($filtroProfessor)) {
                             <?= $alunoSelecionado['Cpf_aluno']; ?>
                         </p>
 
-                        <p><strong>Endereço:</strong>
-                            <?= $alunoSelecionado['Endereco_aluno']; ?>
+                        <p><strong>CEP:</strong>
+                            <?= $alunoSelecionado['Cep_aluno']; ?>
+                        </p>
+
+                        <p><strong>Rua:</strong>
+                            <?= $alunoSelecionado['Rua_aluno']; ?>
+                        </p>
+
+                        <p><strong>Bairro:</strong>
+                            <?= $alunoSelecionado['Bairro_aluno']; ?>
+                        </p>
+
+                        <p><strong>Cidade:</strong>
+                            <?= $alunoSelecionado['Cidade_aluno']; ?>
                         </p>
 
                         <p><strong>Matrícula:</strong>

@@ -11,6 +11,47 @@ if (!isset($_SESSION['usuario'])) {
 
 include('../../php/conexao.php');
 
+// Validação do CPF
+function validarCpf(string $cpf): bool
+{
+    $cpf = preg_replace('/\D/', '', $cpf);
+ 
+    if (strlen($cpf) != 11) {
+        return false;
+    }
+ 
+    if (preg_match('/^(\d)\1{10}$/', $cpf)) {
+        return false;
+    }
+ 
+    for ($t = 9; $t < 11; $t++) {
+        $soma = 0;
+        for ($c = 0; $c < $t; $c++) {
+            $soma += ((int) $cpf[$c]) * (($t + 1) - $c);
+        }
+        $digito = ((10 * $soma) % 11) % 10;
+        if ((int) $cpf[$t] !== $digito) {
+            return false;
+        }
+    }
+ 
+    return true;
+}
+ 
+// Validação do RG
+function validarRg(string $rg): bool
+{
+    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
+        return false;
+    }
+ 
+    $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
+    if (preg_match('/^(\d)\1{7}$/', $numeros)) {
+        return false;
+    }
+ 
+    return true;
+}
 ?>
 
 <!DOCTYPE html>
@@ -50,6 +91,22 @@ include('../../php/conexao.php');
         $responsaveln = htmlspecialchars($_POST['responsaveln']);
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
+        if (!validarCpf($cpf)) {
+            $_SESSION['dados_aluno'] = $_POST;
+ 
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>CPF inválido!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
+ 
+        if (!validarRg($rg)) {
+            $_SESSION['dados_aluno'] = $_POST;
+ 
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG inválido!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
+
         $dataMatricula = new DateTime($datam);
         $dataNascimento = new DateTime($datan);
 
@@ -66,7 +123,7 @@ include('../../php/conexao.php');
 
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
-        if ($idade < 18 && $responsaveln == null || $responsavelt == null) {
+        if ($idade < 18 && $responsaveln == null || $idade < 18 && $responsavelt == null) {
             $_SESSION['dados_aluno'] = $_POST;
 
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
@@ -76,37 +133,40 @@ include('../../php/conexao.php');
 
         if ($idade < 5) {
             $_SESSION['dados_aluno'] = $_POST;
+
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
             header("Location: Cadastro_aluno.php");
             exit();
         }
 
-        $sql = "SELECT ID_aluno FROM Aluno WHERE RG_aluno = ?";
+        $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE RG_aluno = ? OR Cpf_aluno = ?";
         $stmt = $conexao->prepare($sql);
-        $stmt->bind_param("s", $rg);
+        $stmt->bind_param("ss", $rg, $cpf);
         $stmt->execute();
         $resultado = $stmt->get_result();
 
 
-        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Endereco_aluno,Cpf_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO Aluno (Nome_aluno,Telefone_aluno,RG_aluno,Status_aluno,Cpf_aluno,Cep_aluno,Rua_aluno,Bairro_aluno,Cidade_aluno,Data_matricula,Data_nascimento,Telefone_responsavel,Nome_responsavel)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $status = "ATIVO";
 
         $stmt = $conexao->prepare($sql);
 
         $stmt->bind_param(
-            "ssssssssss",
+            "sssssssssssss",
             $aluno,
             $telefone,
             $rg,
             $status,
-            $endereco,
             $cpf,
+            $cep,
+            $rua,
+            $bairro,
+            $cidade,
             $datam,
             $datan,
             $responsavelt,
             $responsaveln
-
         );
 
 
@@ -191,14 +251,36 @@ include('../../php/conexao.php');
                         max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($dados['datam'] ?? '') ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
+
                 <div class="input-box">
                     <label class="labels" for="born"><b>Data de Nascimento</b></label>
                     <input placeholder="dd/mm/aaaa" type="date" id="born" name="datan" min="1900-01-01" max="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($dados['datan'] ?? '') ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
+
                 <div class="input-box">
-                    <label class="labels" for="end"><b>Endereço</b></label>
-                    <input placeholder="Digite o endereço do aluno" type="text" id="end" name="endereco" value="<?= htmlspecialchars($dados['endereco'] ?? '') ?>" required>
+                    <label class="labels" for="cep"><b>CEP</b></label>
+                    <input placeholder="Digite o CEP do endereço do aluno" type="text" name="cep" id="cep" value="<?= htmlspecialchars($dados['cep'] ?? '') ?>" inputmode="numeric"
+                        maxlength="9"
+                        pattern="\d{5}-\d{3}" required>
+                    <i class='bx bx-id-card'></i>
+                </div>
+                
+                <div class="input-box">
+                    <label class="labels" for="rua"><b>Rua</b></label>
+                    <input placeholder="Digite o nome da rua que o aluno mora" type="text" id="rua" value="<?= htmlspecialchars($dados['rua'] ?? '') ?>" name="rua" required>
+                    <i class='bx bx-map'></i>
+                </div>
+
+                <div class="input-box">
+                    <label class="labels" for="bairro"><b>Bairro</b></label>
+                    <input placeholder="Digite o nome do bairro que o aluno mora" type="text" id="bairro" value="<?= htmlspecialchars($dados['bairro'] ?? '') ?>" name="bairro" required>
+                    <i class='bx bx-map'></i>
+                </div>
+
+                <div class="input-box">
+                    <label class="labels" for="cidade"><b>Cidade</b></label>
+                    <input placeholder="Digite o nome da cidade que o aluno mora" type="text" id="cidade" value="<?= htmlspecialchars($dados['cidade'] ?? '') ?>" name="cidade" required>
                     <i class='bx bx-map'></i>
                 </div>
 
@@ -213,7 +295,7 @@ include('../../php/conexao.php');
                 <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
                     <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg" inputmode="numeric" value="<?= htmlspecialchars($dados['rg'] ?? '') ?>"
-                        maxlength="14" required pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
+                        maxlength="14" pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
 
                     <i class='bx bxs-id-card'></i>
                 </div>
@@ -225,7 +307,7 @@ include('../../php/conexao.php');
                 </div>
 
                 <div class="input-box">
-                    <label class="labels" for="telr"><b>Telefone Responsável</b></label>
+                    <label class="labels" for="telr"><b>Telefone do Responsável</b></label>
                     <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt" maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}" value="<?= htmlspecialchars($dados['responsavelt'] ?? '') ?>">
                     <i class='bx bx-phone'></i>
                 </div>

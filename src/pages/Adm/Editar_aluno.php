@@ -9,6 +9,46 @@ include('../../php/conexao.php');
 // Pega o ID enviado pela URL através do parâmetro "id".
 $id = $_GET['id'];
 
+function validarCpf(string $cpf): bool
+{
+    $cpf = preg_replace('/\D/', '', $cpf);
+ 
+    if (strlen($cpf) != 11) {
+        return false;
+    }
+ 
+    if (preg_match('/^(\d)\1{10}$/', $cpf)) {
+        return false;
+    }
+ 
+    for ($t = 9; $t < 11; $t++) {
+        $soma = 0;
+        for ($c = 0; $c < $t; $c++) {
+            $soma += ((int) $cpf[$c]) * (($t + 1) - $c);
+        }
+        $digito = ((10 * $soma) % 11) % 10;
+        if ((int) $cpf[$t] !== $digito) {
+            return false;
+        }
+    }
+ 
+    return true;
+}
+ 
+function validarRg(string $rg): bool
+{
+    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
+        return false;
+    }
+ 
+    $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
+    if (preg_match('/^(\d)\1{7}$/', $numeros)) {
+        return false;
+    }
+ 
+    return true;
+}
+
 // Busca no banco os dados do aluno usando o ID recebido e armazena as informações encontradas na variável $dadosaluno.
 $sql = "SELECT * FROM Aluno WHERE ID_aluno = ?";
 $stmt = $conexao->prepare($sql);
@@ -31,6 +71,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $responsaveln = htmlspecialchars($_POST['responsaveln']);
     $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
+    if (!validarCpf($cpf)) {
+        $_SESSION['dados_aluno'] = $_POST;
+ 
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>CPF inválido!</p>";
+        header("Location: Cadastro_aluno.php");
+        exit();
+    }
+ 
+    if (!validarRg($rg)) {
+        $_SESSION['dados_aluno'] = $_POST;
+ 
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG inválido!</p>";
+        header("Location: Cadastro_aluno.php");
+        exit();
+    }
+
     $dataMatricula = new DateTime($datam);
     $dataNascimento = new DateTime($datan);
 
@@ -43,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $idade = $dataNascimento->diff($dataMatricula)->y;
 
-    if ($idade < 18 && $responsaveln == null || $responsavelt == null) {
+    if ($idade < 18 && $responsaveln == null || $idade < 18 && $responsavelt == null) {
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
         header("Location: Lista_alunos.php?id=" . $id);
         exit();
@@ -222,7 +278,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
                     <input name="rg" value="<?php echo $dadosaluno['RG_aluno']; ?>" type="text" id="rg" inputmode="numeric"
-                        maxlength="14" required>
+                        maxlength="14">
 
                     <i class='bx bxs-id-card'></i>
                 </div>
@@ -234,7 +290,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
 
                 <div class="input-box">
-                    <label class="labels" for="telr"><b>Telefone Responsável</b></label>
+                    <label class="labels" for="telr"><b>Telefone do Responsável</b></label>
                     <input name="responsavelt" value="<?php echo $dadosaluno['Telefone_responsavel']; ?>" type="tel" id="telr">
                     <i class='bx bx-phone'></i>
                 </div>

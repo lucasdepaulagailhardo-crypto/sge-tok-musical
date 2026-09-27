@@ -10,9 +10,49 @@ if (!isset($_SESSION['usuario'])) {
     header("Location:../Adm/Login.php");
     exit();
 }
+
+// Validação do CPF
+function validarCpf(string $cpf): bool
+{
+    $cpf = preg_replace('/\D/', '', $cpf);
+ 
+    if (strlen($cpf) != 11) {
+        return false;
+    }
+ 
+    if (preg_match('/^(\d)\1{10}$/', $cpf)) {
+        return false;
+    }
+ 
+    for ($t = 9; $t < 11; $t++) {
+        $soma = 0;
+        for ($c = 0; $c < $t; $c++) {
+            $soma += ((int) $cpf[$c]) * (($t + 1) - $c);
+        }
+        $digito = ((10 * $soma) % 11) % 10;
+        if ((int) $cpf[$t] !== $digito) {
+            return false;
+        }
+    }
+ 
+    return true;
+}
+ 
+// Validação do RG
+function validarRg(string $rg): bool
+{
+    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
+        return false;
+    }
+ 
+    $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
+    if (preg_match('/^(\d)\1{7}$/', $numeros)) {
+        return false;
+    }
+ 
+    return true;
+}
 ?>
-
-
 
 <!DOCTYPE html>
 
@@ -57,6 +97,22 @@ if (!isset($_SESSION['usuario'])) {
         $responsaveln = htmlspecialchars($_POST['responsaveln']);
         $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
+        if (!validarCpf($cpf)) {
+            $_SESSION['dados_aluno'] = $_POST;
+ 
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>CPF inválido!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
+ 
+        if (!validarRg($rg)) {
+            $_SESSION['dados_aluno'] = $_POST;
+ 
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG inválido!</p>";
+            header("Location: Cadastro_aluno.php");
+            exit();
+        }
+
         $dataMatricula = new DateTime($datam);
         $dataNascimento = new DateTime($datan);
 
@@ -75,7 +131,7 @@ if (!isset($_SESSION['usuario'])) {
         $idade = $dataNascimento->diff($dataMatricula)->y;
 
     //Se o aluno for menor de idade e não tiver os dados dos responsáveis cadastrados dá erro
-        if ($idade < 18 && $responsaveln == null || $responsavelt == null) {
+        if ($idade < 18 && $responsaveln == null || $idade < 18 && $responsavelt == null) {
             $_SESSION['dados_aluno'] = $_POST;
 
             $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
@@ -301,7 +357,7 @@ if (!isset($_SESSION['usuario'])) {
                 <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
                     <input placeholder="Digite o RG do aluno" type="text" name="rg" id="rg" value="<?= htmlspecialchars($dados['rg'] ?? '') ?>" inputmode="numeric"
-                        maxlength="14" required pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
+                        maxlength="14" pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
 
                     <i class='bx bxs-id-card'></i>
                 </div>
@@ -313,7 +369,7 @@ if (!isset($_SESSION['usuario'])) {
                 </div>
 
                 <div class="input-box">
-                    <label class="labels" for="telr"><b>Telefone Responsável</b></label>
+                    <label class="labels" for="telr"><b>Telefone do Responsável</b></label>
                     <input placeholder="(11) 99999-9999" type="tel" id="telr" name="responsavelt" value="<?= htmlspecialchars($dados['responsavelt'] ?? '') ?>" maxlength="15" pattern="\(\d{2}\)\s\d{5}-\d{4}">
                     <i class='bx bx-phone'></i>
                 </div>

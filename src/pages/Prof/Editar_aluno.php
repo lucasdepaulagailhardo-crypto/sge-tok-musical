@@ -286,7 +286,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
 
                 <div class="input-box">
-                    <label class="labels" for="telr"><b>Telefone Responsável</b></label>
+                    <label class="labels" for="telr"><b>Telefone do Responsável</b></label>
                     <input name="responsavelt" value="<?php echo $dadosaluno['Telefone_responsavel']; ?>" type="tel" id="telr">
                     <i class='bx bx-phone'></i>
                 </div>

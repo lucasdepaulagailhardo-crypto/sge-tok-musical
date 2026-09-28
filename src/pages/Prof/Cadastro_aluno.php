@@ -130,7 +130,7 @@ function validarRg(string $rg): bool
         if ($idade < 5) {
             $_SESSION['dados_aluno'] = $_POST;
 
-            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos para fazer a matrícula.</p>";
             header("Location: Cadastro_aluno.php");
             exit();
         }

@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['dados_aluno'] = $_POST;
  
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>CPF inválido!</p>";
-        header("Location: Cadastro_aluno.php");
+        header("Location: Lista_aluno_professor.php?id=" . $id);
         exit();
     }
  
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['dados_aluno'] = $_POST;
  
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG inválido!</p>";
-        header("Location: Cadastro_aluno.php");
+        header("Location: Lista_aluno_professor.php?id=" . $id);
         exit();
     }
 
@@ -100,12 +100,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($idade < 18 && $responsaveln == null || $idade < 18 && $responsavelt == null) {
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Menores de idade precisam ter os dados dos responsaveis preenchidos!</p>";
-        header("Location: Lista_alunos.php?id=" . $id);
+        header("Location: Lista_aluno_professor.php?id=" . $id);
         exit();
     }
 
     if ($idade < 5) {
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos na data da matrícula.</p>";
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>O aluno deve ter pelo menos 5 anos para fazer a matrícula.</p>";
         header("Location: Lista_aluno_professor.php?id=" . $id);
         exit();
     }

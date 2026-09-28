@@ -41,10 +41,6 @@ function validarCpf(string $cpf): bool
 // Validação do RG
 function validarRg(string $rg): bool
 {
-    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
-        return false;
-    }
- 
     $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
     if (preg_match('/^(\d)\1{7}$/', $numeros)) {
         return false;

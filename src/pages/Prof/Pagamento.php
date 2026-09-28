@@ -14,9 +14,12 @@ $sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
         FROM Aluno
         INNER JOIN Aula
             ON Aula.COD_aluno = Aluno.ID_aluno
+        LEFT JOIN Pagamento 
+            ON Pagamento.COD_aula = Aula.ID_aula
         WHERE Aluno.Status_aluno = 'ATIVO'
         AND Aula.Status_aula = 'ATIVO'
         AND Aula.COD_professor = ?
+        AND Pagamento.COD_aula IS NULL
         ORDER BY Aluno.Nome_aluno";
 
 $stmt = $conexao->prepare($sql);
@@ -171,7 +174,6 @@ $resultadoAlunos = $stmt->get_result();
     <script src="../../js/ocult.js"></script>
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/current_time.js"></script>
-    <script src="../../js/clear.js"></script>
 
      </script>
 
@@ -192,7 +194,7 @@ $resultadoAlunos = $stmt->get_result();
             return;
         }
 
-        fetch("../../php/buscar_aulas.php?id=" + idAluno)
+        fetch("../../php/buscar_aulas_professor.php?id=" + idAluno)
             .then(resposta => resposta.text())
             .then(dados => {
                 aula.innerHTML = '<option value="">Selecione a aula</option>' + dados;

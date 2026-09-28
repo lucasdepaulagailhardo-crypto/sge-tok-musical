@@ -16,13 +16,14 @@ $sql = "SELECT DISTINCT Aluno.ID_aluno, Aluno.Nome_aluno
         FROM Aluno
         INNER JOIN Aula
             ON Aula.COD_aluno = Aluno.ID_aluno
+        LEFT JOIN Pagamento 
+            ON Pagamento.COD_aula = Aula.ID_aula
         WHERE Aluno.Status_aluno = 'ATIVO'
         AND Aula.Status_aula = 'ATIVO'
-        AND Aula.COD_professor = ?
+        AND Pagamento.COD_aula IS NULL
         ORDER BY Aluno.Nome_aluno";
 
 $stmt = $conexao->prepare($sql);
-$stmt->bind_param("i", $idProfessor);
 $stmt->execute();
 
 $resultadoAlunos = $stmt->get_result();

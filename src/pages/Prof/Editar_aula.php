@@ -346,7 +346,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         id="final"
                         name="final"
                         value="<?= $dadosaula['Horario_final']; ?>"
-                        required>
+                        required readonly>
 
                     <i class='bx bx-time-five'></i>
 
@@ -406,29 +406,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <!-- Feito com auxílio do Gemini -->
 <script>
-    document.addEventListener('DOMContentLoaded', function (){
-        const selectedCurso = document.getElementById('curso');
-        const inputValor = document.getElementById('valor');
+document.addEventListener('DOMContentLoaded', function () {
 
-        function valorPadraoCurso (){
-            const optionSelected = selectedCurso.options[selectedCurso.selectedIndex];
-            const valorCurso = optionSelected.getAttribute('data-valor');
+    const inputHorarioInicio = document.getElementById('inicio');
+    const inputHorarioFinal = document.getElementById('final');
 
-            if (valorCurso) {
-            const valorNumerico = parseFloat(valorCurso);
+    inputHorarioInicio.addEventListener('change', function () {
 
-            inputValor.value = valorNumerico.toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-            });
-        } else {
-            inputValor.value = '';
+        const valorInicio = this.value;
+
+        if (valorInicio) {
+
+            const [horas, minutos] = valorInicio.split(':').map(Number);
+
+            const data = new Date();
+
+            data.setHours(horas);
+            data.setMinutes(minutos + 50);
+
+            const horaFinal = String(data.getHours()).padStart(2, '0');
+            const minutoFinal = String(data.getMinutes()).padStart(2, '0');
+
+            inputHorarioFinal.value = `${horaFinal}:${minutoFinal}`;
         }
-    }
-
-    selectedCurso.addEventListener('change', valorPadraoCurso);
-
     });
+
+});
 </script>
 
 </body>

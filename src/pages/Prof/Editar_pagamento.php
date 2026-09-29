@@ -16,6 +16,23 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $referencia = htmlspecialchars($_POST['referencia']);
     $dataPagamento = $_POST['dataPagamento'];
 
+    // Mês e ano em que o pagamento foi realizado
+$mesPagamento = date("Y-m", strtotime($dataPagamento));
+
+// Impede que a referência seja posterior ao mês do pagamento
+if ($referencia > $mesPagamento) {
+
+    $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>
+        A referência não pode ser posterior ao mês do pagamento.
+        </p>";
+
+    header("Location: Editar_pagamento.php?id=" . $id);
+    exit();
+}
+    
+
+
     // Tratamento do valor monetário para o padrão do banco de dados (decimal)
     $valor = str_replace("R$", "", $valor);
     $valor = str_replace(".", "", $valor);
@@ -94,9 +111,10 @@ $pagamento = $stmt->get_result()->fetch_assoc();
 if (!$pagamento) {
     header("Location:Lista_pagamento.php");
     exit();
-}
-?>
 
+}
+
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -147,32 +165,32 @@ if (!$pagamento) {
 
         <form method="POST" class="payment-form" id="formPagamento">
             <div class="form-left">
-                <h3><i class='bx bx-user'></i> Aluno</h3>
+                <h3><i class='bx bx-user'></i> Aluno <span class="obrigatorio"> *</span></h3>
                 <div class="input-box" >
                     <input type="hidden" name="id_pagamento" value="<?= $pagamento['ID_pagamento']; ?>">
                     <input style="cursor:not-allowed;" type="text" value="<?= htmlspecialchars($pagamento['Nome_aluno']); ?>" readonly>
                 </div>
 
-                <h3><i class='bx bx-music'></i> Curso</h3>
+                <h3><i class='bx bx-music'></i> Curso <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="text" style="cursor:not-allowed"; value="<?= htmlspecialchars($pagamento['Nome_curso']); ?>" readonly>
                 </div>
             </div>
 
             <div class="form-right">
-                <h3><i class='bx bx-money'></i> Valor</h3>
+                <h3><i class='bx bx-money'></i> Valor <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="text" name="valor" id="valor" value="R$ <?= number_format($pagamento['Valor'], 2, ",", "."); ?>" required>
                     <i class='bx bx-money'></i>
                 </div>
 
-                <h3><i class='bx bx-calendar'></i> Referência</h3>
+                <h3><i class='bx bx-calendar'></i> Referência <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="month" id="referencia" name="referencia" value="<?= date('Y-m', strtotime($pagamento['Mes_referencia'])); ?>" required>
                     <i class='bx bx-calendar'></i>
                 </div>
 
-                <h3><i class='bx bx-calendar-check'></i> Data do Pagamento</h3>
+                <h3><i class='bx bx-calendar-check'></i> Data do Pagamento <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="date" id="dataPagamento" name="dataPagamento" required value="<?= $pagamento['Data_pagamento']; ?>">
                     <i class='bx bx-calendar-check'></i>

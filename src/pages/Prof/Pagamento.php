@@ -128,7 +128,7 @@ $resultadoAlunos = $stmt->get_result();
             </div>
 
             <div class="form-right">
-                <h3><i class='bx bx-money'></i> Valor</h3>
+                <h3><i class='bx bx-money'></i> Valor <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input placeholder="R$ 0,00" type="text" name="valor" id="valor" inputmode="decimal" required>
                     <i class='bx bx-money'></i>
@@ -136,7 +136,7 @@ $resultadoAlunos = $stmt->get_result();
 
 
 
-                <h3><i class='bx bx-calendar'></i> Referência</h3>
+                <h3><i class='bx bx-calendar'></i> Referência <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="month" id="referencia" name="referencia" min="2026-01" required>
                     <i class='bx bx-calendar'></i>
@@ -144,7 +144,7 @@ $resultadoAlunos = $stmt->get_result();
 
 
 
-                <h3><i class='bx bx-calendar-check'></i> Data do Pagamento</h3>
+                <h3><i class='bx bx-calendar-check'></i> Data do Pagamento <span class="obrigatorio"> *</span></h3>
                 <div class="input-box">
                     <input type="date" id="dataPagamento" name="dataPagamento">
                     <i class='bx bx-calendar-check'></i>

@@ -89,7 +89,7 @@ $resultadoAlunos = $stmt->get_result();
                 <div class="input-box aluno-pesquisa">
 
                     <label class="labels" for="aluno">
-                        <h3><i class='bx bx-user'></i> Aluno</h3>
+                        <h3><i class='bx bx-user' ></i> Aluno <span class="obrigatorio"> *</span></h3>
                     </label>
 
                     <select name="aluno" id="aluno" required>
@@ -109,7 +109,7 @@ $resultadoAlunos = $stmt->get_result();
                 </div>
                 <h3>
                     <i class='bx bx-music'></i>
-                    Aula
+                    Aula<span class="obrigatorio"> *</span>
                 </h3>
 
 

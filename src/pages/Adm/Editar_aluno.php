@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $responsavelt = htmlspecialchars($_POST['responsavelt']);
 
     if (!validarCpf($cpf)) {
-        $_SESSION['dados_aluno'] = $_POST;
+        
  
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>CPF inválido!</p>";
         header("Location: Lista_alunos.php?id=" . $id);
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
  
     if (!validarRg($rg)) {
-        $_SESSION['dados_aluno'] = $_POST;
+       
  
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>RG inválido!</p>";
         header("Location: Lista_alunos.php?id=" . $id);
@@ -145,19 +145,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $responsaveln,
         $id
     );
-    if ($stmt->execute()) {
+ try {
 
+    $stmt->execute();
 
+    $_SESSION['mensagem'] =
+        "<p class='ok' id='erro_login'>Dados atualizados com sucesso!</p>";
 
-        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Dados atualizados com sucesso!</p>";
+} catch (mysqli_sql_exception $e) {
+
+    if ($e->getCode() == 1062) {
+
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>
+                RG ou CPF já cadastrado!
+            </p>";
+
     } else {
 
-        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao atualizar os dados.</p>";
+        $_SESSION['mensagem'] =
+            "<p class='error' id='erro_login'>
+                Erro ao atualizar os dados.
+            </p>";
     }
+}
 
     header("Location: Lista_alunos.php?id=" . $id);
     exit();
 }
+
 ?>
 
 

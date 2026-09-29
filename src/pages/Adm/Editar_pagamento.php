@@ -16,6 +16,22 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $referencia = htmlspecialchars($_POST['referencia']);
     $dataPagamento = $_POST['dataPagamento'];
 
+       // Mês e ano em que o pagamento foi realizado
+$mesPagamento = date("Y-m", strtotime($dataPagamento));
+
+// Impede que a referência seja posterior ao mês do pagamento
+if ($referencia > $mesPagamento) {
+
+    $_SESSION['mensagem'] =
+        "<p class='error' id='erro_login'>
+        A referência não pode ser posterior ao mês do pagamento.
+        </p>";
+
+    header("Location: Editar_pagamento.php?id=" . $id);
+    exit();
+}
+    
+
     // Tratamento do valor monetário para formato decimal (ex: 1500.00)
     $valor = str_replace("R$", "", $valor);
     $valor = str_replace(".", "", $valor);

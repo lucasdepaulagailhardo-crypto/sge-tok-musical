@@ -37,10 +37,7 @@ function validarCpf(string $cpf): bool
  
 function validarRg(string $rg): bool
 {
-    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
-        return false;
-    }
- 
+
     $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
     if (preg_match('/^(\d)\1{7}$/', $numeros)) {
         return false;
@@ -145,6 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $responsaveln,
         $id
     );
+    
     if ($stmt->execute()) {
 
 
@@ -158,6 +156,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location: Lista_alunos.php?id=" . $id);
     exit();
 }
+
+
 ?>
 
 
@@ -278,7 +278,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="input-box">
                     <label class="labels" for="rg"><b>RG</b></label>
                     <input name="rg" value="<?php echo $dadosaluno['RG_aluno']; ?>" type="text" id="rg" inputmode="numeric"
-                        maxlength="14">
+                        maxlength="14" pattern="\d{2}\.\d{3}\.\d{3}-[0-9Xx]">
 
                     <i class='bx bxs-id-card'></i>
                 </div>

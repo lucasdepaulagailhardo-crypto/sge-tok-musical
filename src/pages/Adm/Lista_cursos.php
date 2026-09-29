@@ -142,7 +142,7 @@ if (isset($_GET['id'])) {
                 <table class="table-courses">
                     <thead style="font-size: 24px; font-weight:bold";>
     <tr>
-      <th><h3> Curso <i class='bx bx-library'></i></h3></th>
+      <th><h3> Curso<i class='bx bx-library'></i></h3></th>
       <th><h3> Valor <i class='bx bx-money'></i></h3></th>
     </tr>
   </thead>

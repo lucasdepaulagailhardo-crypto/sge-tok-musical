@@ -36,10 +36,7 @@ function validarCpf(string $cpf): bool
  
 function validarRg(string $rg): bool
 {
-    if (!preg_match('/^\d{2}\.\d{3}\.\d{3}-[0-9Xx]$/', $rg)) {
-        return false;
-    }
- 
+
     $numeros = preg_replace('/\D/', '', substr($rg, 0, -1));
     if (preg_match('/^(\d)\1{7}$/', $numeros)) {
         return false;
@@ -143,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $responsaveln,
         $id
     );
+    
     if ($stmt->execute()) {
 
 
@@ -153,9 +151,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao atualizar os dados.</p>";
     }
 
-    header("Location: Lista_aluno_professor.php?id=" . $id);
+    header("Location: Lista_alunos.php?id=" . $id);
     exit();
 }
+
+
 ?>
 
 

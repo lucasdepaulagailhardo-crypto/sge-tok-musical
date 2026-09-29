@@ -21,7 +21,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $curso = htmlspecialchars($_POST['curso']);
     $valor = htmlspecialchars($_POST['valor']);
 
+    $sqlVerificacao = "SELECT ID_curso FROM Curso WHERE Nome_curso = ? AND ID_curso != ?";
+
+        $stmtVerificacao = $conexao->prepare($sqlVerificacao);
+        $stmtVerificacao->bind_param("si", $curso, $id);
+        $stmtVerificacao->execute();
+        $resultadoVerificacao = $stmtVerificacao->get_result();
+
+        if ($resultadoVerificacao -> num_rows > 0) {
+
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Já existe um curso com esse nome!</p>";
+            header("Location: Lista_cursos.php?id=" . $id);
+            exit();
+        }
     
+    else {
     //Atualiza os dados do curso
     $sql =  "UPDATE Curso
         SET Nome_curso = ?,
@@ -53,7 +67,7 @@ $valor = trim($valor);
     header("Location: Lista_cursos.php?id=" . $id);
     exit();
 }
-
+}
 ?>
 
 

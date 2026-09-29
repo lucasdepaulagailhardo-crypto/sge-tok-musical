@@ -26,6 +26,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $tipo = "PROF";
     }
 
+    $sqlVerificacao = "SELECT ID_professor FROM Professor WHERE Email_professor = ? AND ID_professor != ?";
+
+        $stmtVerificacao = $conexao->prepare($sqlVerificacao);
+        $stmtVerificacao->bind_param("si", $email, $id);
+        $stmtVerificacao->execute();
+        $resultadoVerificacao = $stmtVerificacao->get_result();
+
+        if ($resultadoVerificacao -> num_rows > 0) {
+
+            $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Já existe um professor com esse email!</p>";
+            header("Location: Lista_professores.php?id=" . $id);
+            exit();
+        }
+
+    else {
     //Atualiza os dados do professor
     $sql = "UPDATE Professor
             SET Nome_professor = ?,
@@ -55,7 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     header("Location: Lista_professores.php?id=" . $id);
     exit();
-} ?>
+} 
+}
+?>
 
 
 <!DOCTYPE html>

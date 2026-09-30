@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($stmt->get_result()->num_rows > 0) {
         $_SESSION['dados_aula'] =$_POST;
-        $_SESSION['mensagem'] = "<p class='error'>Esse aluno já possui uma aula nesse horário!</p>";
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Esse aluno já possui uma aula nesse horário!</p>";
         header("Location: Cadastro_aula.php");
         exit();
     }

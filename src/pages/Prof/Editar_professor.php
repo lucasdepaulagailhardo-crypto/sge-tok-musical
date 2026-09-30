@@ -52,9 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['telefone'] = $telefone;
         $_SESSION['email'] = $email;
 
-        $_SESSION['mensagem'] = "Dados atualizados com sucesso!";
+        $_SESSION['mensagem'] = "<p class='ok' id='erro_login'>Dados atualizados com sucesso!";
     } else {
-        $_SESSION['mensagem'] = "Erro ao atualizar os dados.";
+        $_SESSION['mensagem'] = "<p class='error' id='erro_login'>Erro ao atualizar os dados.";
     }
 
     header("Location: Editar_professor.php");

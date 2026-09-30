@@ -96,7 +96,6 @@ if (isset($_GET['id'])) {
         rel='stylesheet'>
     <link rel="icon" type="image/png" href="../../assets/images/LogoBranco.png">
     <link rel="stylesheet" href="../../styles/lista_aluno_professores.css">
-
     <link rel="stylesheet" href="../../styles/Tok.css">
 </head>
 
@@ -166,7 +165,7 @@ if (isset($_GET['id'])) {
 
         <?php
         if (isset($_SESSION['mensagem'])) {
-            echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+            echo $_SESSION['mensagem'];
             unset($_SESSION['mensagem']);
         }
         ?>

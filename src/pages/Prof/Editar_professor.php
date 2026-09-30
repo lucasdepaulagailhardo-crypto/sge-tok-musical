@@ -118,11 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
             <?php
-            if (isset($_SESSION['mensagem'])) {
-                echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
-                unset($_SESSION['mensagem']);
-            }
-            ?>
+        if (isset($_SESSION['mensagem'])) {
+            echo $_SESSION['mensagem'];
+            unset($_SESSION['mensagem']);
+        }
+        ?>
 
 
             <div class="input-box">

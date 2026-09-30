@@ -142,13 +142,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $responsaveln,
         $id
     );
-<<<<<<< HEAD
     
     if ($stmt->execute()) {
-=======
- try {
->>>>>>> 6060624393d167498fdd2ad66cea1b3827588c48
-
+ try{
     $stmt->execute();
 
     $_SESSION['mensagem'] =
@@ -175,11 +171,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location: Lista_alunos.php?id=" . $id);
     exit();
 }
+}
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 6060624393d167498fdd2ad66cea1b3827588c48
 ?>
 
 
@@ -333,5 +326,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/api-cep.js"></script>
 </body>
-
 </html>

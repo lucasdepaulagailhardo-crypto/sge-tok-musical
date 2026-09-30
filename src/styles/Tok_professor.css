@@ -13,6 +13,8 @@ a:hover {
   opacity: 0.7;
 }
 
+
+
 .logo {
   font-size: clamp(14px, 2.2vw, 24px);
   letter-spacing: clamp(1px, 0.3vw, 4px);
@@ -67,6 +69,21 @@ a:hover {
 
 .error.ocultar {
   opacity: 0;
+}
+
+.error {
+  position: absolute;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #9e0808;
+  background: #e6b1b1;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: opacity 0.5s;
+  box-shadow: 0 0 16px rgba(36, 8, 147, 0.833);
+  z-index: 99999;
 }
 
 

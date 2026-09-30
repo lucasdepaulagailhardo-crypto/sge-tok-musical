@@ -128,7 +128,7 @@ if (isset($_GET['id'])) {
         </div>
         <?php
         if (isset($_SESSION['mensagem'])) {
-            echo "<p class='ok' id='erro_login'>" . $_SESSION['mensagem'] . "</p>";
+            echo $_SESSION['mensagem'];
             unset($_SESSION['mensagem']);
         }
         ?>

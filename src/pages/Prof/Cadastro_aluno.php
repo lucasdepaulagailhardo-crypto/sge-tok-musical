@@ -328,6 +328,43 @@ function validarRg(string $rg): bool
     <script src="../../js/maskFormatter.js"></script>
     <script src="../../js/api-cep.js"></script>
 
+    <script>
+  function verificacaoIdade() {
+    const campoDataNascimento = document.getElementById("born");
+    const campoNomeResponsavel = document.getElementById("nomer");
+    const campoTelefoneResponsavel = document.getElementById("telr");
+
+    const dataNascimento = new Date(campoDataNascimento.value);
+    if (isNaN(dataNascimento.getTime())) return;
+
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - dataNascimento.getFullYear();
+    const mes = hoje.getMonth() - dataNascimento.getMonth();
+
+    if (mes < 0 || (mes === 0 && hoje.getDate() < dataNascimento.getDate())) {
+      idade--;
+    }
+
+    if (idade < 18) {
+      campoNomeResponsavel.required = true;
+      campoTelefoneResponsavel.required = true;
+    } else {
+      campoNomeResponsavel.required = false;
+      campoTelefoneResponsavel.required = false;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const campoDataNascimento = document.getElementById("born");
+
+    verificacaoIdade();
+
+    if (campoDataNascimento) {
+      campoDataNascimento.addEventListener("change", verificacaoIdade);
+    }
+  });
+</script>
+
 </body>
 
 </html>

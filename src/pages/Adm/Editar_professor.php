@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         $_SESSION['mensagem'] = "<p class='ok' id='erro_login'> Dados atualizados com sucesso!";
     } else {
-        $_SESSION['mensagem'] = " <p class='erro' id='erro_login'>Erro ao atualizar os dados.";
+        $_SESSION['mensagem'] = " <p class='error' id='erro_login'>Erro ao atualizar os dados.";
     }
 
     header("Location: Lista_professores.php?id=" . $id);

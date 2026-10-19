@@ -107,52 +107,297 @@ ALTER TABLE Professor
 	ADD token_hash_expiracao DATETIME DEFAULT NULL,
 	ADD UNIQUE (token_hash);
 
-INSERT INTO Curso (Nome_curso, Valor_curso, Status_curso) VALUES
+
+
+
+USE tokmusical;
+
+
+INSERT INTO Professor (
+    Senha_professor,
+    Email_professor,
+    Nome_professor,
+    Telefone_professor,
+    Status_professor,
+    Tipo_professor
+)
+VALUES
+(
+    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
+    'carlos.guitarra@email.com',
+    'Carlos Eduardo',
+    '(17) 98111-2233',
+    'ATIVO',
+    'PROF'
+),
+(
+    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
+    'mariana.piano@email.com',
+    'Mariana Costa',
+    '(17) 98222-3344',
+    'ATIVO',
+    'PROF'
+),
+(
+    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
+    'lucas.bateria@email.com',
+    'Lucas Ferreira',
+    '(17) 98333-4455',
+    'ATIVO',
+    'PROF'
+),
+(
+    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
+    'renata.teclado@email.com',
+    'Renata Oliveira',
+    '(17) 90000-0401',
+    'ATIVO',
+    'PROF'
+),
+(
+    '$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O',
+    'bruno.ukulele@email.com',
+    'Bruno Martins',
+    '(17) 90000-0402',
+    'ATIVO',
+    'PROF'
+);
+
+
+
+INSERT INTO Curso (
+    Nome_curso,
+    Valor_curso,
+    Status_curso
+)
+VALUES
 ('Violão', 200.00, 'ATIVO'),
 ('Piano', 300.00, 'ATIVO'),
 ('Bateria', 400.00, 'ATIVO'),
-('Canto', 100.00, 'ATIVO');
+('Canto', 100.00, 'ATIVO'),
+('Teclado', 180.00, 'ATIVO'),
+('Ukulele', 150.00, 'ATIVO'),
+('Musicalizacao', 120.00, 'ATIVO');
 
-INSERT INTO Professor (
-    Senha_professor, 
-    Email_professor, 
-    Nome_professor, 
-    Telefone_professor, 
-    Status_professor, 
-    Tipo_professor
-) VALUES
-('$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O', 'carlos.guitarra@email.com', 'Carlos Eduardo', '(17) 98111-2233', 'ATIVO', 'PROF'),
-('$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O', 'mariana.piano@email.com', 'Mariana Costa', '(17) 98222-3344', 'ATIVO', 'PROF'),
-('$2y$10$ExBweZNnx2deXiKlYtxEkOI4CYpCenBnJO67PnyqLHkjr0BoQIa5O', 'lucas.bateria@email.com', 'Lucas Ferreira', '(17) 98333-4455', 'ATIVO', 'PROF');
 
 INSERT INTO Aluno (
-    RG_aluno, Cpf_aluno, Cep_aluno, Rua_aluno, Bairro_aluno, Cidade_aluno, Telefone_aluno,
-    Data_matricula, Data_nascimento, Telefone_responsavel, Nome_responsavel, Status_aluno, Nome_aluno
-) VALUES
-('11.111.111-1', '111.111.111-11', '15025-000', 'Rua das Flores, 100', 'Centro', 'São José do Rio Preto', '(17) 99101-0001', '2026-01-10', '2008-03-12', '(17) 99101-0000', 'Roberto Silva', 'ATIVO', 'Lucas Silva'),
-('22.222.222-2', '222.222.222-22', '15040-000', 'Av. Brasil, 250', 'Vila Redentora', 'São José do Rio Preto', '(17) 99102-0002', '2026-01-15', '2010-06-25', '(17) 99102-0000', 'Fernanda Oliveira', 'ATIVO', 'Beatriz Oliveira'),
-('33.333.333-3', '333.333.333-33', '15015-000', 'Rua São Paulo, 80', 'Boa Vista', 'São José do Rio Preto', '(17) 99103-0003', '2026-01-20', '1998-11-05', NULL, NULL, 'ATIVO', 'Gabriel Souza'),
-('44.444.444-4', '444.444.444-44', '15060-000', 'Rua Bahia, 55', 'Jardim Bela Vista', 'São José do Rio Preto', '(17) 99104-0004', '2026-02-01', '2009-01-18', '(17) 99104-0000', 'Marcos Santos', 'ATIVO', 'Juliana Santos'),
-('55.555.555-5', '555.555.555-55', '15085-000', 'Av. Central, 1200', 'Vila Toninho', 'São José do Rio Preto', '(17) 99105-0005', '2026-02-03', '2007-09-30', '(17) 99105-0000', 'Patrícia Lima', 'ATIVO', 'Enzo Lima'),
-('66.666.666-6', '666.666.666-66', '15026-000', 'Rua do Café, 310', 'Higienópolis', 'São José do Rio Preto', '(17) 99106-0006', '2026-02-05', '1995-04-14', NULL, NULL, 'ATIVO', 'Camila Rocha'),
-('77.777.777-7', '777.777.777-77', '15070-000', 'Rua Projetada, 12', 'Jardim Tarraf', 'São José do Rio Preto', '(17) 99107-0007', '2026-02-10', '2011-12-01', '(17) 99107-0000', 'Ricardo Almeida', 'ATIVO', 'Pedro Almeida'),
-('88.888.888-8', '888.888.888-88', '15090-000', 'Av. Saudade, 400', 'Jardim Tarraf II', 'São José do Rio Preto', '(17) 99108-0008', '2026-02-12', '2002-07-22', NULL, NULL, 'ATIVO', 'Sofia Mendes'),
-('99.999.999-9', '999.999.999-99', '15030-000', 'Rua Paraná, 95', 'Santa Rosa', 'São José do Rio Preto', '(17) 99109-0009', '2026-02-15', '2012-08-10', '(17) 99109-0000', 'Vanessa Martins', 'ATIVO', 'Matheus Martins');
+    RG_aluno,
+    Cpf_aluno,
+    Cep_aluno,
+    Rua_aluno,
+    Bairro_aluno,
+    Cidade_aluno,
+    Telefone_aluno,
+    Data_matricula,
+    Data_nascimento,
+    Telefone_responsavel,
+    Nome_responsavel,
+    Status_aluno,
+    Nome_aluno
+)
+VALUES
+(
+    '60.123.456-7',
+    '381.604.729-78',
+    '15010-000',
+    'Rua Pedro Amaral, 2800',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0501',
+    '2026-06-01',
+    '2013-04-12',
+    '(17) 90000-0601',
+    'Fernanda Souza',
+    'ATIVO',
+    'Gabriel Henrique Souza'
+),
+(
+    '61.123.456-7',
+    '527.193.846-82',
+    '15015-000',
+    'Rua Prudente de Moraes, 2800',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0502',
+    '2026-06-05',
+    '2011-08-20',
+    '(17) 90000-0602',
+    'Patrícia Oliveira',
+    'ATIVO',
+    'Laura Beatriz Oliveira'
+),
+(
+    '62.123.456-7',
+    '164.827.395-55',
+    '15025-000',
+    'Rua Tiradentes, 2800',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0503',
+    '2026-06-10',
+    '2005-11-03',
+    NULL,
+    NULL,
+    'ATIVO',
+    'Pedro Lucas Martins'
+),
+(
+    '63.123.456-7',
+    '693.508.217-02',
+    '15010-000',
+    'Rua Siqueira Campos, 2800',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0504',
+    '2026-06-15',
+    '2014-02-18',
+    '(17) 90000-0604',
+    'Roberto Ferreira',
+    'ATIVO',
+    'Mariana Costa Ferreira'
+),
+(
+    '64.123.456-7',
+    '248.361.579-19',
+    '15015-000',
+    'Rua Jorge Tibiriçá, 2700',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0505',
+    '2026-07-01',
+    '2009-07-25',
+    '(17) 90000-0605',
+    'Juliana Lima',
+    'ATIVO',
+    'Rafael Augusto Lima'
+),
+(
+    '65.123.456-7',
+    '715.942.683-55',
+    '15025-000',
+    'Rua Silva Jardim, 2700',
+    'Centro',
+    'São José do Rio Preto',
+    '(17) 90000-0506',
+    '2026-07-10',
+    '2007-03-14',
+    NULL,
+    NULL,
+    'ATIVO',
+    'Beatriz Almeida Santos'
+);
+
+
 
 INSERT INTO Aula (
-    Dia_semana, Horario_inicio, Horario_final, Valor_aula, Status_aula, 
-    COD_aluno, COD_professor, COD_curso
-) VALUES
-('Segunda-feira', '08:00:00', '08:50:00', 300.00, 'ATIVO', 1, 1, 1),
+    Dia_semana,
+    Horario_inicio,
+    Horario_final,
+    Valor_aula,
+    Status_aula,
+    COD_aluno,
+    COD_professor,
+    COD_curso
+)
+VALUES
+(
+    'Segunda-feira', '10:00:00', '10:50:00', 180.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Gabriel Henrique Souza'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'renata.teclado@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Teclado')
+),
+(
+    'Terca-feira', '11:00:00', '11:50:00', 150.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Laura Beatriz Oliveira'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'bruno.ukulele@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Ukulele')
+),
+(
+    'Quarta-feira', '13:00:00', '13:50:00', 120.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Pedro Lucas Martins'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'renata.teclado@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Musicalizacao')
+),
+(
+    'Quinta-feira', '14:00:00', '14:50:00', 180.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Mariana Costa Ferreira'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'renata.teclado@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Teclado')
+),
+(
+    'Sexta-feira', '15:00:00', '15:50:00', 150.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Rafael Augusto Lima'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'bruno.ukulele@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Ukulele')
+),
+(
+    'Sabado', '09:00:00', '09:50:00', 120.00, 'ATIVO',
+    (SELECT ID_aluno FROM Aluno WHERE Nome_aluno = 'Beatriz Almeida Santos'),
+    (SELECT ID_professor FROM Professor WHERE Email_professor = 'renata.teclado@email.com'),
+    (SELECT ID_curso FROM Curso WHERE Nome_curso = 'Musicalizacao')
+);
 
-('Segunda-feira', '09:00:00', '09:50:00', 300.00, 'ATIVO', 2, 2, 2),
 
-('Terça-feira', '10:00:00', '10:50:00', 300.00, 'ATIVO', 3, 3, 3),
 
-('Quarta-feira', '14:00:00', '14:50:00', 300.00, 'ATIVO', 4, 4, 4),
-
-('Quinta-feira', '15:00:00', '15:50:00', 300.00, 'ATIVO', 5, 5, 1),
-
-('Sexta-feira',  '16:00:00', '16:50:00', 300.00, 'ATIVO', 6, 1, 2),
-
-('Sábado', '09:00:00', '09:50:00', 300.00, 'ATIVO', 7, 3, 3);
+INSERT INTO Pagamento (
+    Valor,
+    Data_vencimento,
+    Data_pagamento,
+    Mes_referencia,
+    COD_aula
+)
+VALUES
+(
+    180.00, '2026-10-10', '2026-10-08', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Gabriel Henrique Souza'
+    )
+),
+(
+    150.00, '2026-10-10', '2026-10-09', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Laura Beatriz Oliveira'
+    )
+),
+(
+    120.00, '2026-10-10', '2026-10-10', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Pedro Lucas Martins'
+    )
+),
+(
+    180.00, '2026-10-15', '2026-10-12', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Mariana Costa Ferreira'
+    )
+),
+(
+    150.00, '2026-10-15', '2026-10-13', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Rafael Augusto Lima'
+    )
+),
+(
+    120.00, '2026-10-15', '2026-10-14', '2026-10-01',
+    (
+        SELECT A.ID_aula
+        FROM Aula A
+        INNER JOIN Aluno Al ON A.COD_aluno = Al.ID_aluno
+        WHERE Al.Nome_aluno = 'Beatriz Almeida Santos'
+    )
+);

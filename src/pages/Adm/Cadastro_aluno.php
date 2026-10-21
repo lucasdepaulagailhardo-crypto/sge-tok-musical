@@ -143,14 +143,15 @@ function validarRg(string $rg): bool
             exit();
         }
     //Verifica de o RG e o CPF já existem no banco
-    if($rg != null){
+    if($rg == null){
+        $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE Cpf_aluno = ?";
+        $stmt = $conexao->prepare($sql);
+        $stmt->bind_param("s", $cpf);    
+    
+    }else{
         $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE RG_aluno = ? OR Cpf_aluno = ?";
         $stmt = $conexao->prepare($sql);
         $stmt->bind_param("ss", $rg, $cpf);
-    }else{
-        $sql = "SELECT ID_aluno, Status_aluno FROM Aluno WHERE Cpf_aluno = ?";
-        $stmt = $conexao->prepare($sql);
-        $stmt->bind_param("s", $cpf);
     }
         $stmt->execute();
         $resultado = $stmt->get_result();

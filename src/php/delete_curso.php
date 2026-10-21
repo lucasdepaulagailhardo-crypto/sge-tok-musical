@@ -14,10 +14,10 @@ $stmt->bind_param("i", $id);
 
 if ($stmt->execute()) {
 
-    $_SESSION['mensagem'] = "Curso desativado com sucesso!";
+    $_SESSION['mensagem'] = "<p class='ok' id='erro_login'> Curso desativado com sucesso! </p>";
 } else {
 
-    $_SESSION['mensagem'] = "Erro ao desativar curso.";
+    $_SESSION['mensagem'] = "<p class='error' id='erro_login'> Erro ao desativar curso. </p>";
 }
 
 header("Location: ../pages/Adm/Lista_cursos.php");
